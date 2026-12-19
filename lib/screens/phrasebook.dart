@@ -6,6 +6,7 @@ import '../core/i18n.dart';
 import '../core/theme.dart';
 import '../widgets/common.dart';
 import '../widgets/social_widgets.dart';
+import 'translator.dart';
 
 class PhraseLang {
   final String code, name, bn, tts;
@@ -124,6 +125,14 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
     const catLabel = {'all': 'All', 'basics': 'Basics', 'shopping': 'Shopping', 'food': 'Food', 'getting around': 'Getting around', 'emergency': 'Emergency'};
     return ScreenScaffold(
       title: tr('Phrasebook'),
+      actions: [
+        IconButton(
+          tooltip: tr('Voice translator'),
+          onPressed: () => go(context, TranslatorScreen(country: widget.country)),
+          icon: const Icon(Icons.g_translate_rounded),
+        ),
+        const SizedBox(width: 8),
+      ],
       body: !_ready || l == null
           ? const Center(child: CircularProgressIndicator())
           : ListView(padding: const EdgeInsets.all(16), children: [
@@ -173,12 +182,14 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                     child: Row(children: [
                       Expanded(
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                          // The phrase in the traveler's own language comes first and largest,
+                          // then the local-language version and how to say it, smaller.
                           Text(isBangla ? Phrasebook.phrases[i]['bn'] as String : Phrasebook.phrases[i]['en'] as String,
-                              style: const TextStyle(color: C.muted, fontSize: 12)),
+                              style: const TextStyle(color: C.ink, fontWeight: FontWeight.w800, fontSize: 18)),
                           const SizedBox(height: 4),
-                          SelectableText(l.rows[i].$1, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
+                          SelectableText(l.rows[i].$1, style: const TextStyle(color: C.muted, fontWeight: FontWeight.w600, fontSize: 13.5)),
                           const SizedBox(height: 2),
-                          Text(l.rows[i].$2, style: const TextStyle(color: C.primary, fontStyle: FontStyle.italic, fontSize: 13.5)),
+                          Text(l.rows[i].$2, style: const TextStyle(color: C.primary, fontStyle: FontStyle.italic, fontSize: 12.5)),
                         ]),
                       ),
                       IconButton(

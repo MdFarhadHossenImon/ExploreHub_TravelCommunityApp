@@ -75,7 +75,7 @@ class GroupsScreen extends StatelessWidget {
           GridView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: cols, mainAxisExtent: 226, crossAxisSpacing: 12, mainAxisSpacing: 12),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: cols, mainAxisExtent: 240, crossAxisSpacing: 12, mainAxisSpacing: 12),
             itemCount: social.discoverGroups.length,
             itemBuilder: (c, i) => GroupCard(social.discoverGroups[i]),
           ),

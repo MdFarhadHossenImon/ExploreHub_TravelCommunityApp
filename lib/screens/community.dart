@@ -73,8 +73,9 @@ class _CommunityScreenState extends State<CommunityScreen> {
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         if (!wide) ...[
           Row(children: [
-            const Logo(size: 20),
-            const Spacer(),
+            // On very narrow phones the logo shrinks so the buttons still fit.
+            const Expanded(child: Align(alignment: Alignment.centerLeft, child: FittedBox(fit: BoxFit.scaleDown, child: Logo(size: 20)))),
+            const SizedBox(width: 8),
             ...headerActions(context),
           ]),
           const SizedBox(height: 14),

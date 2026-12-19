@@ -121,6 +121,11 @@ class _SideRail extends StatelessWidget {
       width: 88,
       decoration: const BoxDecoration(color: C.card, border: Border(right: BorderSide(color: C.line))),
       child: SafeArea(
+        // Scrolls on short windows (e.g. a laptop at 700 px) instead of overflowing.
+        child: LayoutBuilder(builder: (context, box) => SingleChildScrollView(
+          child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight),
+          child: IntrinsicHeight(
         child: Column(children: [
           const SizedBox(height: 16),
           InkWell(
@@ -165,6 +170,9 @@ class _SideRail extends StatelessWidget {
           ),
           const SizedBox(height: 18),
         ]),
+        ),
+        ),
+        )),
       ),
     );
   }

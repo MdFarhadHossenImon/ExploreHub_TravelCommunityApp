@@ -230,7 +230,8 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
             value: _place,
-            items: [for (final p in places) DropdownMenuItem(value: p.id, child: Text('${p.name}, ${p.country}'))],
+            isExpanded: true,
+            items: [for (final p in places) DropdownMenuItem(value: p.id, child: Text('${p.name}, ${p.country}', maxLines: 1, overflow: TextOverflow.ellipsis))],
             onChanged: (v) => setState(() => _place = v ?? _place),
           ),
           const SizedBox(height: 14),
