@@ -128,6 +128,8 @@ class _ReelState extends State<_Reel> {
     final p = widget.post;
     final liked = s.likedPosts.contains(p.id);
     final place = p.placeId == null ? null : placeById(p.placeId as String);
+    final title = plainText(p.videoTitle ?? '').trim();
+    final caption = plainText(p.caption).trim();
     Widget action(IconData icon, String label, VoidCallback on, {Color color = Colors.white}) => Padding(
           padding: const EdgeInsets.only(bottom: 18),
           child: Column(children: [
@@ -197,9 +199,11 @@ class _ReelState extends State<_Reel> {
               ),
             ),
             const SizedBox(height: 10),
-            Text((p.videoTitle ?? '') as String, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600)),
-            const SizedBox(height: 4),
-            Text(plainText(p.caption as String), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white70, fontSize: 13)),
+            // Uploaded videos use the caption as their title: show it once, not twice.
+            if (title.isNotEmpty) Text(title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 17, fontWeight: FontWeight.w600)),
+            if (title.isNotEmpty && caption.isNotEmpty && caption != title) const SizedBox(height: 4),
+            if (caption.isNotEmpty && caption != title)
+              Text(caption, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white70, fontSize: 13)),
             if (place != null) ...[
               const SizedBox(height: 12),
               FilledButton.icon(

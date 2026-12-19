@@ -210,7 +210,7 @@ class Post {
       shareCount: (r['share_count'] as num?)?.toInt() ?? 0,
       edited: r['edited_at'] != null,
       audience: r['audience'] as String? ?? 'public',
-      locationLabel: r['location_name'] == null ? null : '${r['location_name']}, ${r['location_country'] ?? ''}',
+      locationLabel: r['location_name'] == null ? null : tidyPlace('${r['location_name']}, ${r['location_country'] ?? ''}'),
       time: ago(DateTime.parse(r['created_at'] as String).toLocal()),
       shared: r['shared_post_id'] == null || r['shared_caption'] == null
           ? null
@@ -514,3 +514,13 @@ class GuideApplication {
   const GuideApplication(this.id, this.status, this.fullName, this.row);
   factory GuideApplication.fromRow(Map<String, dynamic> r) => GuideApplication(r['id'] as String, r['status'] as String, r['full_name'] as String, r);
 }
+
+/// Tidies a typed place name: "Kaptai , Rangamati" -> "Kaptai, Rangamati", no double spaces or stray commas.
+String tidyPlace(String s) => s
+    .replaceAll(RegExp(r'\s+'), ' ')
+    .replaceAll(RegExp(r'\s+,'), ',')
+    .replaceAll(RegExp(r',(?=\S)'), ', ')
+    .replaceAll(RegExp(r'(,\s*)+$'), '')
+    .replaceAll(RegExp(r'^(\s*,)+'), '')
+    .replaceAll(RegExp(r'(,\s*){2,}'), ', ')
+    .trim();

@@ -99,8 +99,10 @@ class _FeedVideoState extends State<FeedVideo> {
     final c = VideoPlayerController.networkUrl(Uri.parse(widget.url), videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
     _c = c;
     try {
-      await c.initialize();
+      // A video that never loads (unsupported codec, broken link) shows a message instead of a black box.
+      await c.initialize().timeout(const Duration(seconds: 20));
       final sz = c.value.size;
+      if (sz.width <= 0 || sz.height <= 0) throw StateError('no picture'); // e.g. HEVC .mov: sound but no image
       if (sz.width > 0 && sz.height > 0 && videoAspects.value[widget.url] == null) {
         videoAspects.value = {...videoAspects.value, widget.url: sz.width / sz.height};
       }
@@ -219,8 +221,13 @@ class _FeedVideoState extends State<FeedVideo> {
       key: ValueKey('vid-${widget.url}'),
       onVisibilityChanged: _onVisibility,
       child: LayoutBuilder(builder: (context, box) {
-        return Stack(fit: StackFit.expand, children: [
-          const ColoredBox(color: Colors.black),
+        return ClipRect(child: Stack(fit: StackFit.expand, children: [
+          // Poster while the video loads: a soft gradient instead of a plain black box.
+          const DecoratedBox(
+            decoration: BoxDecoration(
+              gradient: LinearGradient(colors: [Color(0xFF2A4A48), Color(0xFF101C1B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+            ),
+          ),
           if (ready)
             FittedBox(
               fit: widget.smartFit ? (c.value.aspectRatio > 1 ? BoxFit.contain : BoxFit.cover) : widget.fit,
@@ -308,7 +315,7 @@ class _FeedVideoState extends State<FeedVideo> {
               ),
             ),
           ],
-        ]);
+        ]));
       }),
     );
   }

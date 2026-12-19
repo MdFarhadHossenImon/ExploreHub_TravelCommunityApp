@@ -776,11 +776,13 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
       compressed = true;
     }
     final name = f.name.toLowerCase();
-    final ext = compressed ? 'mp4' : (name.contains('.') ? name.split('.').last : (_video ? 'mp4' : 'jpg'));
+    var ext = compressed ? 'mp4' : (name.contains('.') ? name.split('.').last : (_video ? 'mp4' : 'jpg'));
+    // iPhone .mov files use the same container as MP4; saved as .mp4 / video/mp4 so every browser tries to play them.
+    if (_video && (ext == 'mov' || ext == 'qt' || ext == 'm4v')) ext = 'mp4';
     setState(() {
       _bytes = bytes;
       _ext = ext;
-      _mime = _video ? (ext == 'mov' ? 'video/quicktime' : 'video/mp4') : (ext == 'png' ? 'image/png' : 'image/jpeg');
+      _mime = _video ? 'video/mp4' : (ext == 'png' ? 'image/png' : 'image/jpeg');
     });
   }
 
@@ -804,7 +806,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
           caption: caption,
           placeId: other ? null : _placeId,
           isVideo: _video,
-          locationName: other ? _otherName.text.trim() : null,
+          locationName: other ? tidyPlace(_otherName.text) : null,
           locationCountry: other ? _otherCountry : null,
           audience: _audience);
       if (!mounted) return;

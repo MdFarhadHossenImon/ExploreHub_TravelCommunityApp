@@ -98,11 +98,15 @@ class _SideRail extends StatelessWidget {
         child: Tooltip(
           message: tr(_dests[n].label),
           preferBelow: false,
+          // No animation and no focus / hover ink, so only the current tab is ever highlighted,
+          // even when someone clicks through the tabs quickly.
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
+            canRequestFocus: false,
+            hoverColor: Colors.transparent,
+            highlightColor: Colors.transparent,
             onTap: () => shellTab.value = n,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
+            child: Container(
               width: 64,
               padding: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(color: on ? C.primary : Colors.transparent, borderRadius: BorderRadius.circular(18)),
@@ -211,12 +215,13 @@ class _PillBar extends StatelessWidget {
           label: tr(_dests[n].label),
           child: InkWell(
             borderRadius: BorderRadius.circular(22),
+            canRequestFocus: false,
+            highlightColor: Colors.transparent,
             onTap: () => shellTab.value = n,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(on ? _dests[n].active : _dests[n].icon, color: on ? C.primary : C.muted, size: 24),
               const SizedBox(height: 3),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
+              Container(
                 width: on ? 18 : 0,
                 height: 3,
                 decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(2)),

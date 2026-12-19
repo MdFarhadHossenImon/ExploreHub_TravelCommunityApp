@@ -233,7 +233,8 @@ class ShortcutTile extends StatelessWidget {
   final String label;
   final VoidCallback onTap;
   final String? trailing;
-  const ShortcutTile({super.key, required this.leading, required this.label, required this.onTap, this.trailing});
+  final String? subtitle;
+  const ShortcutTile({super.key, required this.leading, required this.label, required this.onTap, this.trailing, this.subtitle});
 
   @override
   Widget build(BuildContext context) => InkWell(
@@ -244,7 +245,14 @@ class ShortcutTile extends StatelessWidget {
           child: Row(children: [
             leading,
             const SizedBox(width: 12),
-            Expanded(child: Text(tr(label), overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14))),
+            Expanded(
+              child: subtitle == null
+                  ? Text(tr(label), overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14))
+                  : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                      Text(tr(label), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, height: 1.25)),
+                      Text(tr(subtitle!), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12)),
+                    ]),
+            ),
             if (trailing != null)
               Container(
                 padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 2),

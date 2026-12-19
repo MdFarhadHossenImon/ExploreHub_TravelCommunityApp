@@ -84,7 +84,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
                 onTap: () => go(context, TravelerProfileScreen(traveler: t)),
                 leading: PersonAvatar(t, radius: 22, showOnline: true),
                 title: VerifiedName(t),
-                subtitle: Text('${t.home} · ${compact(t.followers)} followers', style: const TextStyle(color: C.muted, fontSize: 12)),
+                subtitle: Text([if (t.home.trim().isNotEmpty) t.home.trim(), '${compact(t.followers)} ${tr('followers')}'].join(' · '), style: const TextStyle(color: C.muted, fontSize: 12)),
                 trailing: BuddyButton(t, dense: true),
               ),
           ],

@@ -389,7 +389,8 @@ class _PlaceCard extends StatelessWidget {
                 _tag(Row(mainAxisSize: MainAxisSize.min, children: [
                   const Icon(Icons.star_rounded, color: C.star, size: 13),
                   const SizedBox(width: 4),
-                  Text('${p.rating}', style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
+                  // Same wording as everywhere else for places nobody has rated yet.
+                  Text(p.rating > 0 ? '${p.rating}' : tr('New on ExploreHub'), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
                 ])),
                 const SizedBox(width: 6),
                 _tag(Text(tr(p.category), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w500))),
@@ -405,8 +406,11 @@ class _PlaceCard extends StatelessWidget {
               right: 64,
               bottom: 16,
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
-                _tag(Text(p.price > 0 ? money(p.price) : tr(p.category), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600))),
-                const SizedBox(height: 8),
+                // The category is already shown at the top, so only a price goes here.
+                if (p.price > 0) ...[
+                  _tag(Text(money(p.price), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600))),
+                  const SizedBox(height: 8),
+                ],
                 Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w800, fontSize: 18)),
                 const SizedBox(height: 2),
                 Row(children: [
