@@ -38,6 +38,18 @@ String trf(String tpl, List<Object?> args) {
 final _num = RegExp(r'^([0-9.,]+k?) (.+)$');
 
 const _bn = <String, String>{
+  'Voice translator': 'ভয়েস অনুবাদক',
+  'Listening…': 'শুনছি…',
+  'Speak {0}': '{0} বলুন',
+  'Or type in {0}': 'অথবা {0} লিখুন',
+  'Clear': 'মুছুন',
+  'Copy': 'কপি',
+  'Copied': 'কপি হয়েছে',
+  'Tap a mic and speak. The translation is shown and read out loud in the other language.': 'মাইকে চাপ দিয়ে কথা বলুন। অনুবাদ লেখা দেখাবে আর অন্য ভাষায় জোরে পড়ে শোনাবে।',
+  'Voice input needs Chrome, Edge or Safari and microphone access. You can also type below.': 'ভয়েসের জন্য Chrome, Edge বা Safari আর মাইক্রোফোনের অনুমতি লাগবে। নিচে লিখেও পারবেন।',
+  'Voice input is not available here. Use Chrome or Safari, allow the microphone, or type below.': 'এখানে ভয়েস চলছে না। Chrome বা Safari ব্যবহার করুন, মাইক্রোফোনের অনুমতি দিন, অথবা নিচে লিখুন।',
+  'Could not use the microphone. Allow microphone access and try again.': 'মাইক্রোফোন চালু করা যায়নি। অনুমতি দিয়ে আবার চেষ্টা করুন।',
+  'Could not translate right now. Check your internet and try again.': 'এখন অনুবাদ করা যাচ্ছে না। ইন্টারনেট দেখে আবার চেষ্টা করুন।',
   'Booking confirmed': 'বুকিং নিশ্চিত হয়েছে',
   'Fare drop alert': 'ভাড়া কমার সতর্কতা',
   'New: How to go guides': 'নতুন: কীভাবে যাবেন গাইড',

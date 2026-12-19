@@ -8,6 +8,7 @@ import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show AuthChangeEvent;
 
 import 'core/env.dart';
+import 'core/tab_url.dart';
 import 'core/theme.dart';
 import 'data/backend.dart';
 import 'data/offline.dart';
@@ -27,6 +28,7 @@ Future<void> main() async {
   await loadVideoPrefs();
   await Offline.init();
   await Backend.init(); // no-op in demo mode (no --dart-define keys)
+  initTabUrl();
   runApp(
     MultiProvider(
       providers: [
@@ -106,6 +108,7 @@ class _ExploreHubAppState extends State<ExploreHubApp> {
       title: 'ExploreHub',
       debugShowCheckedModeBanner: false,
       navigatorKey: navKey,
+      navigatorObservers: [TabUrlNavObserver()],
       scaffoldMessengerKey: messengerKey,
       theme: buildTheme(),
       scrollBehavior: const _AppScroll(),

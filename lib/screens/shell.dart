@@ -98,11 +98,15 @@ class _SideRail extends StatelessWidget {
         child: Tooltip(
           message: tr(_dests[n].label),
           preferBelow: false,
+          // No animation and no focus / hover ink, so only the current tab is ever highlighted,
+          // even when someone clicks through the tabs quickly.
           child: InkWell(
             borderRadius: BorderRadius.circular(18),
+            canRequestFocus: false,
+            hoverColor: Colors.transparent,
+            highlightColor: Colors.transparent,
             onTap: () => shellTab.value = n,
-            child: AnimatedContainer(
-              duration: const Duration(milliseconds: 180),
+            child: Container(
               width: 64,
               padding: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(color: on ? C.primary : Colors.transparent, borderRadius: BorderRadius.circular(18)),
@@ -121,6 +125,11 @@ class _SideRail extends StatelessWidget {
       width: 88,
       decoration: const BoxDecoration(color: C.card, border: Border(right: BorderSide(color: C.line))),
       child: SafeArea(
+        // Scrolls on short windows (e.g. a laptop at 700 px) instead of overflowing.
+        child: LayoutBuilder(builder: (context, box) => SingleChildScrollView(
+          child: ConstrainedBox(
+          constraints: BoxConstraints(minHeight: box.maxHeight),
+          child: IntrinsicHeight(
         child: Column(children: [
           const SizedBox(height: 16),
           InkWell(
@@ -165,6 +174,9 @@ class _SideRail extends StatelessWidget {
           ),
           const SizedBox(height: 18),
         ]),
+        ),
+        ),
+        )),
       ),
     );
   }
@@ -203,12 +215,13 @@ class _PillBar extends StatelessWidget {
           label: tr(_dests[n].label),
           child: InkWell(
             borderRadius: BorderRadius.circular(22),
+            canRequestFocus: false,
+            highlightColor: Colors.transparent,
             onTap: () => shellTab.value = n,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
               Icon(on ? _dests[n].active : _dests[n].icon, color: on ? C.primary : C.muted, size: 24),
               const SizedBox(height: 3),
-              AnimatedContainer(
-                duration: const Duration(milliseconds: 200),
+              Container(
                 width: on ? 18 : 0,
                 height: 3,
                 decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(2)),

@@ -1,11 +1,11 @@
 {
-    "name": "explorehub",
-    "short_name": "explorehub",
+    "name": "ExploreHub",
+    "short_name": "ExploreHub",
     "start_url": ".",
     "display": "standalone",
-    "background_color": "#0175C2",
-    "theme_color": "#0175C2",
-    "description": "A new Flutter project.",
+    "background_color": "#1B3130",
+    "theme_color": "#1B3130",
+    "description": "The social network for travelers: share trips, find travel buddies and explore places.",
     "orientation": "portrait-primary",
     "prefer_related_applications": false,
     "icons": [

@@ -793,6 +793,17 @@ class Backend {
     }
   }
 
+  /// Server-side translation (Edge Function `translate`), used when the device can't reach the free service directly.
+  static Future<String?> translate(String text, String from, String to) async {
+    try {
+      final res = await _c.functions.invoke('translate', body: {'text': text, 'from': from, 'to': to});
+      final d = res.data;
+      return d is Map ? d['text'] as String? : null;
+    } catch (_) {
+      return null;
+    }
+  }
+
   /// Waylo assistant (Edge Function `waylo`). Throws [PlannerError] with code `not_configured` when the AI key is not set.
   static Future<Map<String, dynamic>> waylo(List<Map<String, String>> messages, {String lang = 'en'}) async {
     try {

@@ -387,7 +387,7 @@ class RatingText extends StatelessWidget {
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
         const Icon(Icons.star_rounded, color: C.star, size: 16),
         const SizedBox(width: 3),
-        Text(rating == 0 ? tr('New on ExploreHub') : (reviews == null ? '$rating' : '$rating ($reviews ${tr('Reviews')})'),
+        Text(rating <= 0 ? tr('New on ExploreHub') : (reviews == null ? '$rating' : '$rating ($reviews ${tr('Reviews')})'),
             style: TextStyle(fontSize: 12, color: color ?? C.muted)),
       ]);
 }

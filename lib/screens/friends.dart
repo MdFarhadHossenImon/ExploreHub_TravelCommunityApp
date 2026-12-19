@@ -66,9 +66,8 @@ class _FriendsScreenState extends State<FriendsScreen> {
                             Flexible(child: Text(trf('{0} mutual · {1} places', [social.mutuals(t), t.placesVisited]), overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12.5))),
                           ]),
                           const SizedBox(height: 10),
-                          Row(children: [
+                          Wrap(spacing: 8, runSpacing: 8, children: [
                             FilledButton(onPressed: () => social.acceptRequest(t.id), child: Text(tr('Confirm'))),
-                            const SizedBox(width: 8),
                             OutlinedButton(
                               style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: const BorderSide(color: C.line)),
                               onPressed: () => social.declineRequest(t.id),

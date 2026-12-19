@@ -132,7 +132,8 @@ class RightSidebar extends StatelessWidget {
       for (final p in places.take(4))
         ShortcutTile(
           leading: AppImage(p.photo, width: 40, height: 40, radius: 10),
-          label: '${p.name} · ${p.country}',
+          label: p.name,
+          subtitle: p.country,
           onTap: () => go(context, PlaceDetailScreen(place: p)),
         ),
     ]);
@@ -160,16 +161,23 @@ class PeopleStrip extends StatelessWidget {
           ]),
         ),
         const SizedBox(height: 12),
-        SizedBox(
-          height: 236,
-          child: ListView.separated(
-            scrollDirection: Axis.horizontal,
-            padding: const EdgeInsets.symmetric(horizontal: 14),
-            itemCount: list.length,
-            separatorBuilder: (_, __) => const SizedBox(width: 10),
-            itemBuilder: (c, i) => SuggestionCard(list[i]),
-          ),
-        ),
+        // Cards are sized so whole cards fill the row (no card cut off at the edge); swipe for more.
+        LayoutBuilder(builder: (context, box) {
+          const gap = 10.0, pad = 14.0;
+          final inner = box.maxWidth - pad * 2;
+          final n = ((inner + gap) / (150 + gap)).floor().clamp(1, list.length);
+          final w = n >= list.length ? 160.0 : (inner - gap * (n - 1)) / n;
+          return SizedBox(
+            height: 236,
+            child: ListView.separated(
+              scrollDirection: Axis.horizontal,
+              padding: const EdgeInsets.symmetric(horizontal: pad),
+              itemCount: list.length,
+              separatorBuilder: (_, __) => const SizedBox(width: gap),
+              itemBuilder: (c, i) => SuggestionCard(list[i], width: w),
+            ),
+          );
+        }),
       ]),
     );
   }
@@ -177,13 +185,14 @@ class PeopleStrip extends StatelessWidget {
 
 class SuggestionCard extends StatelessWidget {
   final Traveler t;
-  const SuggestionCard(this.t, {super.key});
+  final double width;
+  const SuggestionCard(this.t, {super.key, this.width = 160});
 
   @override
   Widget build(BuildContext context) {
     final going = t.nextTrip == null ? null : placeById(t.nextTrip!);
     return Container(
-      width: 160,
+      width: width,
       decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line)),
       clipBehavior: Clip.antiAlias,
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [

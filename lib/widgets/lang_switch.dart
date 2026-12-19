@@ -30,7 +30,8 @@ class LangSwitch extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 9),
             decoration: BoxDecoration(color: on ? C.primary : Colors.transparent, borderRadius: BorderRadius.circular(12)),
             alignment: Alignment.center,
-            child: Text(label, style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: on ? Colors.white : C.muted)),
+            // Bangla label names its font directly, so it shows even where fallback fonts don't load.
+            child: Text(label, style: TextStyle(fontFamily: code == 'bn' ? 'NotoSansBengali' : null, fontWeight: FontWeight.w700, fontSize: 13.5, color: on ? Colors.white : C.muted)),
           ),
         ),
       );

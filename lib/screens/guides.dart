@@ -205,9 +205,9 @@ class _GuideCard extends StatelessWidget {
                 const SizedBox(height: 2),
                 Text('${g.base}${g.years > 0 ? '  ·  ${g.years} years' : ''}', style: const TextStyle(fontSize: 12, color: C.muted)),
                 const SizedBox(height: 4),
-                Row(children: [
+                Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   GuideBadge(g),
-                  if (g.rating > 0) ...[const SizedBox(width: 8), RatingText(g.rating)],
+                  if (g.rating > 0) RatingText(g.rating),
                 ]),
               ]),
             ),

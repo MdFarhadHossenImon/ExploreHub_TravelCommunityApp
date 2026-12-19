@@ -79,8 +79,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                           ]),
                           const Divider(height: 22),
                           Row(children: [
-                            Text(fmtDate(b.start), style: const TextStyle(fontSize: 12)),
-                            const Spacer(),
+                            Expanded(child: Text(fmtDate(b.start), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12))),
                             TextButton(onPressed: () => go(context, BookingDetailScreen(booking: b)), child: Text(tr('See detail'))),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
