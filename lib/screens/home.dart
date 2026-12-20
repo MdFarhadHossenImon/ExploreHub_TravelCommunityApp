@@ -1,3 +1,4 @@
+import 'agencies.dart';
 import 'package:flutter/material.dart';
 import '../core/i18n.dart';
 import 'package:provider/provider.dart';
@@ -76,6 +77,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 _Service(Icons.train_rounded, tr('Train'), () => go(context, const TransportScreen(type: 'train'))),
                 _Service(Icons.directions_bus_rounded, tr('Bus'), () => go(context, const TransportScreen(type: 'bus'))),
                 _Service(Icons.badge_rounded, tr('Guide'), () => go(context, const GuidesScreen())),
+                _Service(Icons.luggage_rounded, tr('Tours'), () => go(context, const AgenciesScreen())),
               ]),
             ),
 

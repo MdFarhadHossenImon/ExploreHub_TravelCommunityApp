@@ -39,6 +39,8 @@ import 'package:explorehub/screens/trip_tools.dart';
 import 'package:explorehub/screens/live_sos.dart';
 import 'package:explorehub/data/mock_data.dart';
 import 'package:explorehub/data/social.dart';
+import 'package:explorehub/data/agencies.dart';
+import 'package:explorehub/screens/agencies.dart';
 
 Future<void> _fonts() async {
   for (final w in ['Regular', 'Medium', 'SemiBold', 'Bold', 'ExtraBold']) {
@@ -90,6 +92,13 @@ void main() {
     'bus': () => const TransportScreen(type: 'bus'),
     'passport': () => const PassportScreen(name: 'Traveler'),
     'sos': () => const SosScreen(),
+    'agencies': () => const AgenciesScreen(),
+    'agencies-women': () => const AgenciesScreen(womenFirst: true),
+    'agency': () => AgencyDetailScreen(agency: sampleAgencies.first),
+    'tour': () => TourDetailScreen(tour: sampleTours((n) => places.first.id).first),
+    'agency-apply': () => const AgencyApplyScreen(),
+    'tour-edit': () => TourEditScreen(agency: sampleAgencies.first),
+    'agency-review': () => const AgencyReviewScreen(),
   };
   final problems = <String>[];
 

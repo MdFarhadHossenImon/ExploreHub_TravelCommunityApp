@@ -14,6 +14,8 @@ import '../data/mock_data.dart';
 import '../data/models.dart';
 import '../state/app_state.dart';
 import '../widgets/common.dart';
+import '../widgets/place_safety.dart';
+import 'agencies.dart';
 import '../widgets/pull_refresh.dart';
 import '../widgets/feed_video.dart';
 import '../widgets/place_extras.dart';
@@ -315,6 +317,25 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
               Icon(Icons.hotel_rounded, color: C.primary),
               SizedBox(width: 12),
               Expanded(child: Text(tr('Hotels, hostels and guest houses nearby'), style: TextStyle(fontSize: 13))),
+              Icon(Icons.chevron_right_rounded, color: C.muted),
+            ]),
+          ),
+        ),
+        const SizedBox(height: 18),
+        PlaceSafetyCard(p),
+        const SizedBox(height: 18),
+        Text(tr('Trip packages'), style: TextStyle(fontWeight: FontWeight.w600)),
+        const SizedBox(height: 10),
+        InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: () => go(context, AgenciesScreen(place: p)),
+          child: Container(
+            padding: const EdgeInsets.all(14),
+            decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(12), border: Border.all(color: C.line)),
+            child: Row(children: [
+              Icon(Icons.luggage_rounded, color: C.primary),
+              SizedBox(width: 12),
+              Expanded(child: Text(tr('Book a full trip here with a verified agency'), style: TextStyle(fontSize: 13))),
               Icon(Icons.chevron_right_rounded, color: C.muted),
             ]),
           ),
