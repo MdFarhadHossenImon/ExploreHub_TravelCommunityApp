@@ -513,6 +513,15 @@ class Backend {
     return r == null ? null : Post.fromRow(r);
   }
 
+  /// People who follow [userId] ([followers] true) or whom [userId] follows.
+  static Future<List<Traveler>> followList(String userId, {required bool followers}) async {
+    final rows = await _c.from('follows').select(followers ? 'follower_id' : 'following_id').eq(followers ? 'following_id' : 'follower_id', userId).limit(500);
+    final ids = [for (final r in rows) r[followers ? 'follower_id' : 'following_id'] as String];
+    if (ids.isEmpty) return [];
+    final people = await _c.from('profiles_view').select().inFilter('id', ids);
+    return people.map<Traveler>((r) => Traveler.fromRow(r)).toList();
+  }
+
   static Future<List<Traveler>> travelers() async {
     final rows = await Offline.rows('travelers', () => _c.from('profiles_view').select().order('created_at', ascending: false).limit(300));
     return rows.map<Traveler>((r) => Traveler.fromRow(r)).toList();

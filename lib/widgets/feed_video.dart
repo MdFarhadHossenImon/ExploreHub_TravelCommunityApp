@@ -42,6 +42,10 @@ Future<void> setWatchAutoScroll(bool on) async {
   try { await (await SharedPreferences.getInstance()).setBool('watch_autoscroll', on); } catch (_) {}
 }
 
+/// For tests: how many feed videos are currently allowed to play.
+@visibleForTesting
+int debugActiveFeedVideos() => _FeedVideoState._onScreen.keys.where((v) => v._visible).length;
+
 class FeedVideo extends StatefulWidget {
   final String url;
   final BoxFit fit;
@@ -101,6 +105,7 @@ class _FeedVideoState extends State<FeedVideo> {
     try {
       // A video that never loads (unsupported codec, broken link) shows a message instead of a black box.
       await c.initialize().timeout(const Duration(seconds: 20));
+      if (_c != c) return; // released while loading (scrolled away)
       final sz = c.value.size;
       if (sz.width <= 0 || sz.height <= 0) throw StateError('no picture'); // e.g. HEVC .mov: sound but no image
       if (sz.width > 0 && sz.height > 0 && videoAspects.value[widget.url] == null) {
@@ -113,6 +118,7 @@ class _FeedVideoState extends State<FeedVideo> {
       setState(() {});
       if (_visible && widget.autoplay && !_userPaused) await c.play();
     } catch (_) {
+      if (_c != c) return; // released while loading, not a broken video
       if (mounted) setState(() => _failed = true);
     }
   }
@@ -142,21 +148,68 @@ class _FeedVideoState extends State<FeedVideo> {
     if (mounted) setState(() {});
   }
 
-  void _onVisibility(VisibilityInfo info) {
+  // Only one video plays at a time: the one most visible on screen (or the one the person tapped).
+  static final Map<_FeedVideoState, double> _onScreen = {};
+  static _FeedVideoState? _tapped;
+
+  static void _arbitrate() {
+    _FeedVideoState? best;
+    var bestF = 0.6;
+    final t = _tapped;
+    if (t != null && (_onScreen[t] ?? 0) > 0.3) {
+      best = t;
+    } else {
+      _tapped = null;
+      for (final e in _onScreen.entries) {
+        if (!e.key.widget.autoplay) continue;
+        if (e.value > bestF || (e.value == bestF && best == null)) {
+          best = e.key;
+          bestF = e.value;
+        }
+      }
+    }
+    for (final v in _onScreen.keys.toList()) {
+      v._setActive(v == best);
+    }
+  }
+
+  void _setActive(bool on) {
+    if (on == _visible) return;
+    _visible = on;
     if (!mounted) return;
-    if (info.visibleFraction > 0 && widget.autoplay) _ensure(); // load early so the post gets its real shape
-    final now = info.visibleFraction > 0.6;
-    if (now == _visible) return;
-    _visible = now;
-    if (now) {
-      if (widget.autoplay) _ensure();
-      if (_c?.value.isInitialized == true && widget.autoplay && !_userPaused) {
+    if (on) {
+      if (widget.autoplay || _tapped == this) _ensure();
+      if (_c?.value.isInitialized == true && !_userPaused) {
         _c!.setVolume(_muted ? 0 : 1);
         _c!.play();
       }
     } else {
       _c?.pause();
     }
+    setState(() {});
+  }
+
+  void _onVisibility(VisibilityInfo info) {
+    if (!mounted) return;
+    final f = info.visibleFraction;
+    if (f > 0 && widget.autoplay) _ensure(); // load early so the post gets its real shape
+    if (f <= 0) {
+      _onScreen.remove(this);
+      _setActive(false);
+      _release(); // free the video while it is off screen: keeps scrolling smooth on phones
+    } else {
+      _onScreen[this] = f;
+    }
+    _arbitrate();
+  }
+
+  /// Drops the player of a video that scrolled away; it loads again when it comes back.
+  void _release() {
+    final c = _c;
+    if (c == null) return;
+    c.removeListener(_tick);
+    _c = null;
+    c.dispose();
   }
 
   Future<void> _togglePlay() async {
@@ -169,6 +222,8 @@ class _FeedVideoState extends State<FeedVideo> {
       await c.pause();
     } else {
       _userPaused = false;
+      _tapped = this; // the tapped video wins; any other playing video stops
+      _arbitrate();
       await c.setVolume(_muted ? 0 : 1);
       await c.play();
     }
@@ -201,6 +256,8 @@ class _FeedVideoState extends State<FeedVideo> {
 
   @override
   void dispose() {
+    _onScreen.remove(this);
+    if (_tapped == this) _tapped = null;
     _flashTimer?.cancel();
     videoSound.removeListener(_applySound);
     _c?.removeListener(_tick);
