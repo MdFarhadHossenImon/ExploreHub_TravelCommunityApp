@@ -148,8 +148,8 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
         ],
         const SizedBox(height: 16),
         Row(children: [
-          _stat(compact(t.followers), 'Followers'),
-          _stat(compact(t.following), 'Following'),
+          _stat(compact(t.followers), 'Followers', () => go(context, FollowListScreen(userId: t.id, name: t.name, followers: true))),
+          _stat(compact(t.following), 'Following', () => go(context, FollowListScreen(userId: t.id, name: t.name, followers: false))),
           _stat('${t.placesVisited}', 'Places'),
           _stat('${t.trips}', 'Trips'),
         ]),
@@ -292,15 +292,70 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     );
   }
 
-  Widget _stat(String v, String l) => Expanded(
-        child: Container(
-          margin: const EdgeInsets.symmetric(horizontal: 4),
-          padding: const EdgeInsets.symmetric(vertical: 10),
-          decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.line)),
-          child: Column(children: [
-            Text(v, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
-            Text(tr(l), style: const TextStyle(color: C.muted, fontSize: 11.5)),
-          ]),
+  Widget _stat(String v, String l, [VoidCallback? onTap]) => Expanded(
+        child: Padding(
+          padding: const EdgeInsets.symmetric(horizontal: 4),
+          child: Material(
+            color: C.card,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: C.line)),
+            clipBehavior: Clip.antiAlias,
+            child: InkWell(
+              onTap: onTap,
+              child: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 10),
+                child: Column(children: [
+                  Text(v, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
+                  Text(tr(l), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                ]),
+              ),
+            ),
+          ),
         ),
+      );
+}
+
+/// Followers or following of one traveler.
+class FollowListScreen extends StatefulWidget {
+  final String userId, name;
+  final bool followers;
+  const FollowListScreen({super.key, required this.userId, required this.name, required this.followers});
+  @override
+  State<FollowListScreen> createState() => _FollowListScreenState();
+}
+
+class _FollowListScreenState extends State<FollowListScreen> {
+  List<Traveler>? _list;
+
+  @override
+  void initState() {
+    super.initState();
+    if (!Backend.on) {
+      _list = travelers.take(widget.followers ? 6 : 4).toList();
+    } else {
+      Backend.followList(widget.userId, followers: widget.followers).then((l) {
+        if (mounted) setState(() => _list = l);
+      }).catchError((e) {
+        if (mounted) setState(() => _list = []);
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) => ScreenScaffold(
+        title: widget.followers ? tr('Followers') : tr('Following'),
+        body: _list == null
+            ? const Center(child: CircularProgressIndicator())
+            : _list!.isEmpty
+                ? EmptyState(Icons.people_outline_rounded, widget.followers ? 'No followers yet' : 'Not following anyone yet',
+                    widget.followers ? 'When travelers follow you, they show up here.' : 'Follow travelers to see their trips in your feed.')
+                : ListView(padding: const EdgeInsets.all(12), children: [
+                    for (final t in _list!)
+                      ListTile(
+                        leading: Avatar(t.seed, name: t.name, radius: 22),
+                        title: Text(t.name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                        subtitle: t.home.trim().isEmpty ? null : Text(t.home, style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                        onTap: () => go(context, TravelerProfileScreen(traveler: t)),
+                      ),
+                  ]),
       );
 }

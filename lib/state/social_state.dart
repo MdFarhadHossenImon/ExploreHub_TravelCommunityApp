@@ -356,6 +356,7 @@ class SocialState extends ChangeNotifier {
       final id = await Backend.sendMessage(conv.id, text);
       final i = conv.messages.indexOf(m);
       if (i >= 0) conv.messages[i] = Message(m.fromId, m.text, m.time, at: m.at, id: id);
+      notifyListeners(); // 'Sending…' becomes 'Sent'
     }, () => conv.messages.remove(m));
   }
 
@@ -375,6 +376,7 @@ class SocialState extends ChangeNotifier {
       final id = await Backend.sendMessage(conv.id, m.text, mediaPath: path);
       final i = conv.messages.indexOf(m);
       if (i >= 0) conv.messages[i] = Message(m.fromId, m.text, m.time, at: m.at, id: id, media: path, bytes: bytes);
+      notifyListeners();
     }, () => conv.messages.remove(m));
   }
 

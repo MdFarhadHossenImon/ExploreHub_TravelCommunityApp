@@ -203,6 +203,18 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
   final _title = TextEditingController();
   final _budget = TextEditingController();
   String _place = places.first.id;
+  bool _placeChosen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    // Typing a trip name like "Patuakhali" picks the matching place until one is chosen by hand.
+    _title.addListener(() {
+      if (_placeChosen) return;
+      final m = matchPlace(_title.text);
+      if (m != null && m != _place) setState(() => _place = m);
+    });
+  }
   DateTimeRange _range = DateTimeRange(
     start: DateTime.now().add(const Duration(days: 14)),
     end: DateTime.now().add(const Duration(days: 17)),
@@ -228,11 +240,22 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
           LabeledField('Trip name', 'e.g. Winter in the hills', controller: _title),
           Text(tr('Destination'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
-          DropdownButtonFormField<String>(
-            value: _place,
-            isExpanded: true,
-            items: [for (final p in places) DropdownMenuItem(value: p.id, child: Text('${p.name}, ${p.country}', maxLines: 1, overflow: TextOverflow.ellipsis))],
-            onChanged: (v) => setState(() => _place = v ?? _place),
+          // Searchable: the app has hundreds of places, too many for a plain list.
+          InkWell(
+            borderRadius: BorderRadius.circular(12),
+            onTap: () async {
+              final id = await pickPlace(context, initialQuery: _placeChosen ? '' : _title.text.trim());
+              if (id != null) {
+                setState(() {
+                  _place = id;
+                  _placeChosen = true;
+                });
+              }
+            },
+            child: InputDecorator(
+              decoration: const InputDecoration(suffixIcon: Icon(Icons.search_rounded)),
+              child: Text('${placeById(_place).name}, ${placeById(_place).country}', maxLines: 1, overflow: TextOverflow.ellipsis),
+            ),
           ),
           const SizedBox(height: 14),
           Text(tr('Dates'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
@@ -592,4 +615,82 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
           Expanded(child: Text(tr(t), style: const TextStyle(fontSize: 13))),
         ]),
       );
+}
+
+
+/// The place whose name, area or district best matches [text], if any.
+String? matchPlace(String text) {
+  final q = text.trim().toLowerCase();
+  if (q.length < 3) return null;
+  for (final p in places) {
+    if (p.name.toLowerCase() == q) return p.id;
+  }
+  for (final p in places) {
+    if (p.name.toLowerCase().startsWith(q) || p.name.toLowerCase().contains(q)) return p.id;
+  }
+  for (final p in places) {
+    if (p.location.toLowerCase().contains(q) || p.hub.toLowerCase().contains(q)) return p.id;
+  }
+  return null;
+}
+
+/// Bottom sheet with a search box over every place. Returns the chosen place id.
+Future<String?> pickPlace(BuildContext context, {String initialQuery = ''}) => showModalBottomSheet<String>(
+      context: context,
+      isScrollControlled: true,
+      builder: (c) => _PlacePicker(initialQuery),
+    );
+
+class _PlacePicker extends StatefulWidget {
+  final String initial;
+  const _PlacePicker(this.initial);
+  @override
+  State<_PlacePicker> createState() => _PlacePickerState();
+}
+
+class _PlacePickerState extends State<_PlacePicker> {
+  late final _q = TextEditingController(text: widget.initial);
+
+  @override
+  Widget build(BuildContext context) {
+    final q = _q.text.trim().toLowerCase();
+    final list = q.isEmpty
+        ? places.take(60).toList()
+        : places.where((p) => '${p.name} ${p.location} ${p.hub} ${p.country}'.toLowerCase().contains(q)).take(80).toList();
+    return DraggableScrollableSheet(
+      expand: false,
+      initialChildSize: .85,
+      builder: (c, sc) => Padding(
+        padding: EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom),
+        child: Column(children: [
+          Padding(
+            padding: const EdgeInsets.fromLTRB(16, 16, 16, 8),
+            child: TextField(
+              controller: _q,
+              autofocus: true,
+              onChanged: (_) => setState(() {}),
+              decoration: InputDecoration(prefixIcon: const Icon(Icons.search_rounded), hintText: tr('Search a place, district or country')),
+            ),
+          ),
+          Expanded(
+            child: list.isEmpty
+                ? Center(child: Text(tr('No place found. Try the district name, e.g. Kuakata for Patuakhali.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted)))
+                : ListView.builder(
+                    controller: sc,
+                    itemCount: list.length,
+                    itemBuilder: (c, i) {
+                      final p = list[i];
+                      return ListTile(
+                        leading: AppImage(p.photo, width: 44, height: 44, radius: 10),
+                        title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis),
+                        subtitle: Text(p.where, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12)),
+                        onTap: () => Navigator.pop(context, p.id),
+                      );
+                    },
+                  ),
+          ),
+        ]),
+      ),
+    );
+  }
 }

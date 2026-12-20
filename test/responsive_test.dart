@@ -99,6 +99,7 @@ void main() {
     'agency-apply': () => const AgencyApplyScreen(),
     'tour-edit': () => TourEditScreen(agency: sampleAgencies.first),
     'agency-review': () => const AgencyReviewScreen(),
+    'followers': () => FollowListScreen(userId: 'x', name: 'x', followers: true),
   };
   final problems = <String>[];
 

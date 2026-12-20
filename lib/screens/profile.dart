@@ -13,6 +13,10 @@ import 'auth.dart';
 import 'community.dart';
 import 'search.dart';
 import 'shell.dart';
+import 'traveler_profile.dart';
+import '../widgets/social_widgets.dart' show compact;
+import '../state/social_state.dart';
+import '../data/social.dart';
 import '../data/backend.dart';
 import '../data/mock_data.dart';
 
@@ -34,11 +38,18 @@ class ProfileScreen extends StatelessWidget {
         child: Text(tr(t), style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
       );
 
-  Widget _stat(String v, String l) => Expanded(
-        child: Column(children: [
-          Text(v, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
-          Text(tr(l), style: const TextStyle(color: C.muted, fontSize: 12)),
-        ]),
+  Widget _stat(String v, String l, VoidCallback onTap) => Expanded(
+        child: InkWell(
+          borderRadius: BorderRadius.circular(12),
+          onTap: onTap,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(vertical: 6),
+            child: Column(children: [
+              Text(v, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 18)),
+              Text(tr(l), style: const TextStyle(color: C.muted, fontSize: 12)),
+            ]),
+          ),
+        ),
       );
 
   @override
@@ -62,9 +73,10 @@ class ProfileScreen extends StatelessWidget {
           Center(child: Text(s.email, style: const TextStyle(color: C.muted, fontSize: 13))),
           const SizedBox(height: 16),
           Row(children: [
-            _stat('${mine.length}', 'Posts'),
-            _stat('1.2k', 'Followers'),
-            _stat('${s.bookings.where((b) => b.status != 'Cancelled').length}', 'Trips'),
+            // Real numbers; each one opens the matching list.
+            _stat('${mine.length}', 'Posts', () => go(context, TravelerProfileScreen(traveler: me(s)))),
+            _stat(compact(s.followers), 'Followers', () => go(context, FollowListScreen(userId: Backend.uid ?? meId, name: s.name, followers: true))),
+            _stat('${context.watch<SocialState>().trips.length}', 'Trips', () => openTab(context, 3)),
           ]),
           if (mine.isNotEmpty) ...[
             _h('My posts'),
