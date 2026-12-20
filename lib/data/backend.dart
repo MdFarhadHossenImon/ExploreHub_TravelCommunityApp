@@ -839,11 +839,32 @@ class Backend {
   static Future<void> stopSharingLocation() async =>
       _c.from('live_locations').update({'sharing_until': DateTime.now().toUtc().toIso8601String()}).eq('user_id', uid!);
 
-  /// Your own row plus every buddy who is sharing right now (Row Level Security limits it to buddies).
+  /// Your own row plus everyone sharing with you right now (Row Level Security limits it to buddies and people they picked).
   static Future<List<Map<String, dynamic>>> liveLocations() async => List<Map<String, dynamic>>.from(await _c
       .from('live_locations')
       .select('user_id, lat, lng, accuracy, sharing_until, updated_at, who:profiles(name, avatar_url)')
       .gt('sharing_until', DateTime.now().toUtc().toIso8601String()));
+
+  /// Who sees your live location: all buddies or not, plus any people you picked.
+  static Future<void> setLiveAudience(bool buddies, List<String> viewers) async =>
+      _c.rpc('set_live_audience', params: {'p_buddies': buddies, 'p_viewers': viewers});
+
+  static Future<({bool buddies, List<String> viewers, String? token})> liveAudience() async {
+    final r = await _c.rpc('my_live_audience') as List;
+    if (r.isEmpty) return (buddies: true, viewers: <String>[], token: null);
+    final m = Map<String, dynamic>.from(r.first as Map);
+    return (buddies: m['include_buddies'] != false, viewers: List<String>.from((m['viewers'] as List?) ?? const []), token: m['share_token'] as String?);
+  }
+
+  /// A private link to your live location for people without the app.
+  static Future<String> liveLink() async => (await _c.rpc('live_link')) as String;
+  static Future<void> stopLiveLink() async => _c.rpc('stop_live_link');
+
+  /// What a live-location link shows; null when sharing ended or the link was replaced.
+  static Future<Map<String, dynamic>?> liveByToken(String token) async {
+    final r = await _c.rpc('live_by_token', params: {'p_token': token}) as List;
+    return r.isEmpty ? null : Map<String, dynamic>.from(r.first as Map);
+  }
 
   static Future<String> sendSos(double? lat, double? lng, String message) async =>
       (await _c.rpc('send_sos', params: {'p_lat': lat, 'p_lng': lng, 'p_message': message})) as String;

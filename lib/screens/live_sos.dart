@@ -8,9 +8,11 @@ import '../core/i18n.dart';
 import '../core/theme.dart';
 import '../data/backend.dart';
 import '../data/live_share.dart';
+import '../data/social.dart';
 import '../state/social_state.dart';
 import '../widgets/common.dart';
 import '../widgets/social_widgets.dart';
+import 'live_share.dart';
 
 String _ago(DateTime t) {
   final m = DateTime.now().difference(t).inMinutes;
@@ -28,7 +30,7 @@ class _Pin {
   const _Pin(this.id, this.name, this.avatar, this.at, this.updated, {this.me = false});
 }
 
-/// Map of buddies who are sharing their live location, plus your own sharing controls.
+/// Map of people sharing their live location with you, plus your own sharing controls.
 class LiveMapScreen extends StatefulWidget {
   final String? focusUserId;
   const LiveMapScreen({super.key, this.focusUserId});
@@ -48,6 +50,7 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
     _load();
     _poll = Timer.periodic(const Duration(seconds: 30), (_) => _load());
     LiveShare.locate().then((_) => _load());
+    _loadAudience();
   }
 
   @override
@@ -90,23 +93,99 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
     }
   }
 
+  LiveAudience _aud = const LiveAudience();
+  String? _token;
+
+  Future<void> _loadAudience() async {
+    if (!Backend.on || Backend.uid == null) return;
+    try {
+      final a = await Backend.liveAudience();
+      if (!mounted) return;
+      setState(() {
+        _aud = LiveAudience(buddies: a.buddies, people: a.viewers, link: a.token != null);
+        _token = a.token;
+      });
+    } catch (_) {}
+  }
+
+  Future<void> _applyAudience(LiveAudience a) async {
+    if (!Backend.on || Backend.uid == null) {
+      setState(() {
+        _aud = a;
+        _token = a.link ? (_token ?? 'demo') : null;
+      });
+      return;
+    }
+    await Backend.setLiveAudience(a.buddies, a.people);
+    String? token = _token;
+    if (a.link && token == null) token = await Backend.liveLink();
+    if (!a.link && token != null) {
+      await Backend.stopLiveLink();
+      token = null;
+    }
+    if (!mounted) return;
+    setState(() {
+      _aud = a;
+      _token = token;
+    });
+  }
+
   Future<void> _share() async {
-    final d = await showModalBottomSheet<Duration>(
-      context: context,
-      builder: (c) => SafeArea(
-        child: Column(mainAxisSize: MainAxisSize.min, children: [
-          ListTile(title: Text(tr('Share live location for'), style: const TextStyle(fontWeight: FontWeight.w800))),
-          for (final o in [(const Duration(hours: 1), '1 hour'), (const Duration(hours: 8), '8 hours'), (const Duration(hours: 24), '24 hours')])
-            ListTile(leading: const Icon(Icons.timer_outlined, color: C.primary), title: Text(tr(o.$2)), onTap: () => Navigator.pop(c, o.$1)),
-        ]),
-      ),
-    );
-    if (d == null) return;
-    final ok = await LiveShare.start(d);
+    final c = await pickLiveShare(context, initial: LiveAudience(buddies: _aud.buddies, people: _aud.people));
+    if (c == null || !mounted) return;
+    final ok = await LiveShare.start(c.duration!);
     if (!mounted) return;
     if (!ok) return toast(context, tr('Allow location access in your browser or phone settings to share.'));
-    toast(context, tr('Your buddies can now see where you are'));
+    _token = null; // a new share gets a new link
+    try {
+      await _applyAudience(c.audience);
+    } catch (e) {
+      if (mounted) toast(context, errText(e));
+    }
+    if (!mounted) return;
+    toast(context, tr('Your live location is now shared'));
+    if (_token != null) _showLink();
     _load();
+  }
+
+  Future<void> _editAudience() async {
+    final c = await pickLiveShare(context, initial: _aud, askDuration: false);
+    if (c == null || !mounted) return;
+    final hadLink = _token != null;
+    try {
+      await _applyAudience(c.audience);
+      if (!mounted) return;
+      toast(context, tr('Saved'));
+      if (!hadLink && _token != null) _showLink();
+    } catch (e) {
+      if (mounted) toast(context, errText(e));
+    }
+  }
+
+  Future<void> _makeLink() async {
+    try {
+      await _applyAudience(LiveAudience(buddies: _aud.buddies, people: _aud.people, link: true));
+      if (mounted) _showLink();
+    } catch (e) {
+      if (mounted) toast(context, errText(e));
+    }
+  }
+
+  void _showLink() {
+    final t = _token;
+    if (t == null) return;
+    showLiveLink(context, liveLinkUrl(t), onTurnOff: () => _applyAudience(LiveAudience(buddies: _aud.buddies, people: _aud.people)).catchError((_) {}));
+  }
+
+  /// "All buddies, Ayesha, Tanvir and a link"
+  String _audienceText() {
+    final parts = <String>[
+      if (_aud.buddies) tr('all buddies'),
+      for (final id in _aud.people.take(3)) (travelers.where((t) => t.id == id).firstOrNull?.name.split(' ').first ?? tr('Traveler')),
+      if (_aud.people.length > 3) trf('{0} more', [_aud.people.length - 3]),
+      if (_token != null) tr('a private link'),
+    ];
+    return parts.isEmpty ? tr('No one yet') : trf('Seen by {0}', [parts.join(', ')]);
   }
 
   Widget _pinWidget(_Pin p) {
@@ -174,11 +253,11 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                      Text(on ? tr('You are sharing your live location') : tr('Share your live location with buddies'), style: const TextStyle(fontWeight: FontWeight.w800)),
+                      Text(on ? tr('You are sharing your live location') : tr('Share your live location'), style: const TextStyle(fontWeight: FontWeight.w800)),
                       Text(
                         on
-                            ? trf('Until {0}. It updates while the app is open.', ['${until!.hour.toString().padLeft(2, '0')}:${until.minute.toString().padLeft(2, '0')}'])
-                            : tr('Only your travel buddies can see it, and only for the time you choose.'),
+                            ? '${trf('Until {0}. It updates while the app is open.', ['${until!.hour.toString().padLeft(2, '0')}:${until.minute.toString().padLeft(2, '0')}'])} ${_audienceText()}.'
+                            : tr('With buddies, anyone you pick on ExploreHub, or family by a private link. Only for the time you choose.'),
                         style: const TextStyle(color: C.muted, fontSize: 12),
                       ),
                     ]),
@@ -188,6 +267,17 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
                       ? OutlinedButton(onPressed: () => LiveShare.stop(), child: Text(tr('Stop')))
                       : FilledButton(onPressed: _share, child: Text(tr('Share'))),
                 ]),
+                if (on) ...[
+                  const SizedBox(height: 8),
+                  Wrap(spacing: 8, runSpacing: 8, children: [
+                    OutlinedButton.icon(onPressed: _editAudience, icon: const Icon(Icons.group_add_rounded, size: 18), label: Text(tr('Change who sees it'))),
+                    OutlinedButton.icon(
+                      onPressed: _token != null ? _showLink : _makeLink,
+                      icon: const Icon(Icons.link_rounded, size: 18),
+                      label: Text(tr(_token != null ? 'Show link' : 'Get a link')),
+                    ),
+                  ]),
+                ],
                 if (others.isNotEmpty) ...[
                   const Divider(height: 22),
                   for (final p in others)
@@ -207,7 +297,7 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
                 ] else if (!_loading)
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
-                    child: Text(tr('No buddies are sharing right now.'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                    child: Text(tr('No one is sharing with you right now.'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
                   ),
               ]),
             );

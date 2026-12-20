@@ -15,6 +15,7 @@ import 'data/offline.dart';
 import 'widgets/offline_banner.dart';
 import 'widgets/feed_video.dart';
 import 'screens/auth.dart';
+import 'screens/live_share.dart';
 import 'screens/shell.dart';
 import 'screens/splash_onboarding.dart';
 import 'state/app_state.dart';
@@ -28,7 +29,7 @@ Future<void> main() async {
   await loadVideoPrefs();
   await Offline.init();
   await Backend.init(); // no-op in demo mode (no --dart-define keys)
-  initTabUrl();
+  if (!Uri.base.queryParameters.containsKey('live')) initTabUrl(); // a shared live-location page has no tabs
   runApp(
     MultiProvider(
       providers: [
@@ -48,6 +49,10 @@ class ExploreHubApp extends StatefulWidget {
 
 class _ExploreHubAppState extends State<ExploreHubApp> {
   StreamSubscription? _sub;
+  static final String? _liveToken = () {
+    final t = Uri.base.queryParameters['live'];
+    return t != null && RegExp(r'^[0-9a-fA-F-]{36}$').hasMatch(t) ? t : null;
+  }();
 
   @override
   void initState() {
@@ -112,7 +117,8 @@ class _ExploreHubAppState extends State<ExploreHubApp> {
       scaffoldMessengerKey: messengerKey,
       theme: buildTheme(),
       scrollBehavior: const _AppScroll(),
-      home: const SplashScreen(),
+      // A live-location link (…/?live=TOKEN) opens the shared map straight away, no account needed.
+      home: _liveToken != null ? LiveLinkScreen(token: _liveToken!) : const SplashScreen(),
       builder: (context, child) => Listener(onPointerUp: (_) => markUserGesture(), child: OfflineBanner(child: child!)),
     );
   }

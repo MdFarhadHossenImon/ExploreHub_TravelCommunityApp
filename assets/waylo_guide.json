@@ -128,9 +128,9 @@
   },
   {
    "id": "sos",
-   "kw": "sos emergency help danger live location share safety police ambulance জরুরি বিপদ সাহায্য লাইভ লোকেশন পুলিশ",
-   "en": "Menu > Live location & SOS. Share your live location with buddies for a set time, or hold the SOS button for 2 seconds: all your buddies get an alert with your location, and you see the local emergency number to call. Tap 'I'm safe' when it's over. The Safety center has advisories and emergency numbers.",
-   "bn": "Menu > Live location & SOS। নির্দিষ্ট সময়ের জন্য বাডিদের সাথে লাইভ লোকেশন শেয়ার করুন, অথবা SOS বাটন ২ সেকেন্ড চেপে ধরুন: সব বাডির কাছে আপনার লোকেশনসহ অ্যালার্ট যাবে, আর স্থানীয় জরুরি নম্বর দেখাবে। বিপদ কাটলে 'I'm safe' চাপুন।",
+   "kw": "sos emergency help danger live location share safety police ambulance জরুরি বিপদ সাহায্য লাইভ লোকেশন পুলিশ share anyone family link whatsapp anyone friend location share লিংক পরিবার যে কাউকে",
+   "en": "Menu > Live location & SOS. Tap Share, pick how long, then who sees it: all your buddies, anyone you choose on ExploreHub (they get a notification), and/or a private link for family without the app (send it by WhatsApp or SMS). While sharing, 'Change who sees it' edits the list and 'Turn off link' stops the link. Hold the SOS button for 2 seconds to alert all your buddies with your location and see the local emergency number. Tap 'I'm safe' when it's over.",
+   "bn": "Menu > Live location & SOS। Share চাপুন, কতক্ষণ বাছুন, তারপর কে দেখবে: সব বাডি, ExploreHub-এর যে কাউকে (তারা নোটিফিকেশন পাবে), আর/অথবা অ্যাপ নেই এমন পরিবারের জন্য প্রাইভেট লিংক (WhatsApp বা SMS-এ পাঠান)। শেয়ার চলার সময় 'কে দেখবে বদলান' দিয়ে লিস্ট বদলাতে আর 'লিংক বন্ধ করুন' দিয়ে লিংক বন্ধ করতে পারবেন। SOS বাটন ২ সেকেন্ড চেপে ধরলে সব বাডি আপনার লোকেশনসহ সতর্কবার্তা পাবে, আর লোকাল জরুরি নম্বর দেখাবে। শেষ হলে 'I'm safe' চাপুন।",
    "action": "sos",
    "title": "Live location & SOS",
    "title_bn": "লাইভ লোকেশন ও SOS"
@@ -147,8 +147,8 @@
   {
    "id": "phrasebook",
    "kw": "phrasebook language phrase translate speak pronounce local words হ্যালো ভাষা অনুবাদ উচ্চারণ",
-   "en": "Menu > Phrasebook has 19 useful phrases in 24 languages with pronunciation; tap the speaker to hear them. A place's essentials card also opens the right language.",
-   "bn": "Menu > Phrasebook-এ ২৪টা ভাষায় ১৯টা দরকারি বাক্য, উচ্চারণসহ; স্পিকারে চাপলে শুনতে পাবেন।",
+   "en": "Menu > Phrasebook has 39 useful phrases in 24 languages with pronunciation: basics, getting around, hotel, food, shopping and emergency. Search them, tap the speaker to hear one, the full-screen button to show it to a local, and the star to keep it in Saved. For anything else, the translator button at the top translates your voice.",
+   "bn": "Menu > Phrasebook-এ ২৪টি ভাষায় উচ্চারণসহ ৩৯টি দরকারি বাক্য আছে: সাধারণ, যাতায়াত, হোটেল, খাবার, কেনাকাটা আর জরুরি। খুঁজতে পারবেন, স্পিকারে চাপলে শুনবেন, ফুল-স্ক্রিন বাটনে চাপলে লোকালকে দেখাতে পারবেন, আর তারায় চাপলে Saved-এ থাকবে। অন্য কিছুর জন্য উপরের অনুবাদক বাটন আপনার কথা অনুবাদ করে দেবে।",
    "action": "phrasebook",
    "title": "Phrasebook",
    "title_bn": "ফ্রেজবুক"
