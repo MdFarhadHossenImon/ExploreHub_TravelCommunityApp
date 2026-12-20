@@ -24,7 +24,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
   @override
   Widget build(BuildContext context) {
     final all = context.watch<AppState>().bookings;
-    final list = all.where((b) => _upcoming ? b.status == 'Upcoming' : b.status != 'Upcoming').toList();
+    final list = all.where((b) => _upcoming ? (b.status == 'Upcoming' || b.status == 'Requested') : !(b.status == 'Upcoming' || b.status == 'Requested')).toList();
     return Scaffold(
       appBar: widget.embedded
           ? null
@@ -83,7 +83,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                             TextButton(onPressed: () => go(context, BookingDetailScreen(booking: b)), child: Text(tr('See detail'))),
                             Container(
                               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),
-                              decoration: BoxDecoration(color: b.status == 'Cancelled' ? C.danger : b.status == 'Completed' ? C.muted : C.primary, borderRadius: BorderRadius.circular(8)),
+                              decoration: BoxDecoration(color: b.status == 'Cancelled' ? C.danger : b.status == 'Completed' ? C.muted : b.status == 'Requested' ? C.sky : C.primary, borderRadius: BorderRadius.circular(8)),
                               child: Text(b.status, style: const TextStyle(color: Colors.white, fontSize: 12)),
                             ),
                           ]),

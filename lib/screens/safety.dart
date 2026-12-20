@@ -7,6 +7,11 @@ import '../core/theme.dart';
 import '../data/backend.dart';
 import '../widgets/common.dart';
 import '../widgets/place_extras.dart';
+import '../widgets/place_safety.dart';
+import '../data/agencies.dart';
+import '../data/mock_data.dart';
+import 'agencies.dart';
+import 'place_detail.dart';
 
 /// Emergency numbers by country, travel safety basics and how to report someone.
 class SafetyCenterScreen extends StatefulWidget {
@@ -18,6 +23,7 @@ class SafetyCenterScreen extends StatefulWidget {
 class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
   List<String> _countries = const [];
   String _country = 'Bangladesh';
+  List<(String, SafetySummary)> _safest = const [];
 
   @override
   void initState() {
@@ -25,6 +31,9 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
     if (Backend.on) {
       Supabase.instance.client.from('country_info').select('country').order('country').then((rows) {
         if (mounted) setState(() => _countries = [for (final r in rows) r['country'] as String]);
+      }).catchError((_) {});
+      AgencyApi.safestForWomen().then((l) {
+        if (mounted) setState(() => _safest = l);
       }).catchError((_) {});
     }
   }
@@ -70,6 +79,33 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
             icon: const Icon(Icons.share_location_rounded, size: 18),
             label: Text(tr('Share live location with buddies')),
           ),
+          const SizedBox(height: 18),
+          Text(tr('For women travelers'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
+          const SizedBox(height: 8),
+          ListTile(
+            contentPadding: EdgeInsets.zero,
+            leading: const CircleAvatar(backgroundColor: C.card, child: Icon(Icons.female_rounded, color: Color(0xFFE88DB0))),
+            title: Text(tr('Women-friendly agencies and trips'), style: const TextStyle(fontWeight: FontWeight.w600)),
+            subtitle: Text(tr('Verified agencies that are women-led, run women-only trips or have female guides'), style: const TextStyle(fontSize: 12.5, color: C.muted)),
+            trailing: const Icon(Icons.chevron_right_rounded, color: C.muted),
+            onTap: () => go(context, const AgenciesScreen(womenFirst: true)),
+          ),
+          if (_safest.isNotEmpty) ...[
+            const SizedBox(height: 4),
+            Text(tr('Rated safest for women by travelers'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
+            for (final (id, s) in _safest)
+              if (places.any((p) => p.id == id))
+                ListTile(
+                  dense: true,
+                  contentPadding: EdgeInsets.zero,
+                  leading: AppImage(placeById(id).photo, width: 40, height: 40, radius: 10),
+                  title: Text(placeById(id).name, style: const TextStyle(fontWeight: FontWeight.w600)),
+                  subtitle: Text(trf('{0}/5 for women · {1} ratings', [s.women?.toStringAsFixed(1) ?? '-', s.womenRatings]), style: const TextStyle(fontSize: 12)),
+                  trailing: Icon(Icons.shield_rounded, color: safetyColor(s.women ?? 0)),
+                  onTap: () => go(context, PlaceDetailScreen(place: placeById(id))),
+                ),
+          ] else
+            Text(tr('Open any place and tap Rate safety to help other women travelers.'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
           const SizedBox(height: 18),
           Text(tr('Emergency numbers'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           const SizedBox(height: 8),

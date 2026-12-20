@@ -4,6 +4,7 @@ import 'live_sos.dart';
 import 'passport.dart';
 import 'phrasebook.dart';
 import 'translator.dart';
+import 'agencies.dart';
 import 'festivals.dart';
 import 'ai_planner.dart';
 import 'waylo.dart';
@@ -62,6 +63,7 @@ class MenuScreen extends StatelessWidget {
       (Icons.smart_display_rounded, C.danger, 'Watch', null, () => shellTab.value = 2),
       (Icons.bookmark_rounded, const Color(0xFFE88DB0), 'Saved', null, () => go(context, const SavedPlacesScreen())),
       (Icons.badge_rounded, const Color(0xFF8FB3AC), 'Local guides', null, () => go(context, const GuidesScreen())),
+      (Icons.luggage_rounded, const Color(0xFFE9C46A), 'Trips & agencies', null, () => go(context, const AgenciesScreen())),
       (Icons.share_location_rounded, const Color(0xFFE5484D), 'Live location & SOS', null, () => go(context, const LiveMapScreen())),
       (Icons.menu_book_rounded, const Color(0xFF9DB4F0), 'Travel passport', null, () => go(context, PassportScreen(name: s.name, saidCountries: s.countries))),
       (Icons.record_voice_over_rounded, const Color(0xFF7CC08D), 'Phrasebook', null, () => go(context, const PhrasebookScreen())),
