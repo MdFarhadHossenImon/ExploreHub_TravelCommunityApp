@@ -34,9 +34,10 @@ drop policy if exists "owner removes" on public.agencies;
 create policy "owner removes" on public.agencies for delete using (owner_id = auth.uid());
 
 -- Owners can't approve themselves: status and review fields only change through review_agency().
-create or replace function public.agencies_guard() returns trigger language plpgsql as $$
+create or replace function public.agencies_guard() returns trigger language plpgsql set search_path to 'public' as $$
 begin
-  if is_admin() then return new; end if;
+  -- Only app users are limited; the dashboard / service role and admins can change the status.
+  if current_user not in ('authenticated', 'anon') or is_admin() then return new; end if;
   if new.status is distinct from old.status or new.reviewed_by is distinct from old.reviewed_by or new.reviewed_at is distinct from old.reviewed_at then
     -- an owner may only send a rejected application back for review
     if not (old.status = 'rejected' and new.status = 'pending') then
@@ -122,6 +123,7 @@ create policy "traveler or agency reads" on public.tour_bookings for select usin
 -- Book: checks the tour, works out the total, adds it to My bookings and tells the agency.
 create or replace function public.request_tour(tour uuid, start_on date, people int, phone text, note text default '')
 returns uuid language plpgsql security definer set search_path to 'public' as $$
+#variable_conflict use_variable
 declare t agency_tours; a agencies; b uuid; tb uuid;
 begin
   if auth.uid() is null then raise exception 'Please sign in first'; end if;
@@ -150,6 +152,7 @@ end $$;
 -- Agency confirms or declines; the traveler's booking and notifications follow.
 create or replace function public.answer_tour_booking(req uuid, confirm boolean, note text default null)
 returns void language plpgsql security definer set search_path to 'public' as $$
+#variable_conflict use_variable
 declare r tour_bookings; t agency_tours;
 begin
   select * into r from tour_bookings where id = req;
