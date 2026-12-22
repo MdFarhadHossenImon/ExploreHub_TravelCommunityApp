@@ -1,0 +1,53 @@
+name: Facebook Page agent
+
+# Writes one Bangla post a day for the ExploreHub Facebook Page.
+# It only previews until the repository variable FB_AGENT_MODE is set to "live".
+# Setup: tool/fb_agent/README.md
+on:
+  schedule:
+    - cron: '17 13 * * *' # 7:17 PM in Bangladesh
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: 'preview = only show the post, live = publish it'
+        type: choice
+        options: [preview, live]
+        default: preview
+      kind:
+        description: 'What to post (auto = follow the weekly plan)'
+        type: choice
+        options: [auto, bd_place, world_place, feature, tip, question, custom]
+        default: auto
+      topic:
+        description: 'Only for custom: what the post should say'
+        type: string
+
+permissions:
+  contents: read
+
+concurrency:
+  group: facebook-agent
+  cancel-in-progress: false
+
+jobs:
+  post:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Check the agent
+        run: python3 -m unittest discover -s tool/fb_agent
+      - name: Write and post
+        env:
+          AGENT_MODE: ${{ inputs.mode || vars.FB_AGENT_MODE || 'preview' }}
+          POST_KIND: ${{ inputs.kind || 'auto' }}
+          POST_TOPIC: ${{ inputs.topic }}
+          FB_PAGE_ID: ${{ vars.FB_PAGE_ID }}
+          FB_PAGE_TOKEN: ${{ secrets.FB_PAGE_TOKEN }}
+          GEMINI_API_KEY: ${{ secrets.GEMINI_API_KEY }}
+          # Public values, the same ones the web app ships with.
+          SUPABASE_URL: https://qikajcgweazcpohbynkf.supabase.co
+          SUPABASE_ANON_KEY: eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InFpa2FqY2d3ZWF6Y3BvaGJ5bmtmIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTU0NTUyMjMsImV4cCI6MjExMTAzMTIyM30.VVuCJe4V7khMPmGrpuP03ixPBH3jtkjgxHFQv6dmq20
+        run: python3 tool/fb_agent/agent.py
