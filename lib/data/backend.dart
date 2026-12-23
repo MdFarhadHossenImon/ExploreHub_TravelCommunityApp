@@ -452,8 +452,25 @@ class Backend {
     await _c.from('reports').insert({'post_id': postId, 'reported_user_id': userId, 'reason': reason});
   }
 
+  static Future<void> reportUser(String userId, String reason) async {
+    await _c.from('reports').insert({'reported_user_id': userId, 'reason': reason});
+  }
+
   static Future<void> blockUser(String userId) async {
-    await _c.from('blocks').insert({'blocked_id': userId});
+    await _c.from('blocks').upsert({'blocker_id': uid, 'blocked_id': userId}, ignoreDuplicates: true);
+  }
+
+  /// Travelers this user has blocked.
+  static Future<Set<String>> blockedIds() async {
+    final rows = await _c.from('blocks').select('blocked_id').eq('blocker_id', uid!);
+    return {for (final r in rows) r['blocked_id'] as String};
+  }
+
+  /// Social sign-ins that are switched on in Supabase, so the app never shows a button that can't work.
+  static Future<Set<String>> socialProviders() async {
+    final r = await http.get(Uri.parse('${Env.supabaseUrl}/auth/v1/settings'), headers: {'apikey': Env.supabaseAnonKey});
+    final ext = (jsonDecode(r.body) as Map)['external'] as Map? ?? const {};
+    return {for (final e in ext.entries) if (e.value == true) e.key as String};
   }
 
   // ---------- bookings & notifications ----------
@@ -583,6 +600,7 @@ class Backend {
   static Future<List<Conversation>> conversations() async {
     final mine = await _c.from('conversation_members').select('conversation_id, last_read_at').eq('user_id', uid!);
     if (mine.isEmpty) return [];
+    final blocked = await blockedIds();
     final ids = mine.map((r) => r['conversation_id'] as String).toList();
     final lastRead = {for (final r in mine) r['conversation_id'] as String: DateTime.parse(r['last_read_at'] as String)};
     final convs = await _c.from('conversations').select('id, title, is_group, conversation_members(user_id)').inFilter('id', ids);
@@ -591,6 +609,7 @@ class Backend {
     for (final c in convs) {
       final id = c['id'] as String;
       final members = (c['conversation_members'] as List).map((m) => m['user_id'] as String).where((u) => u != uid).toList();
+      if (c['is_group'] != true && members.any(blocked.contains)) continue;
       final list = msgs.where((m) => m['conversation_id'] == id).toList();
       final title = (c['title'] as String?) ?? (members.isEmpty ? 'Just you' : members.map((u) => travelerById(u).name).join(', '));
       out.add(Conversation(

@@ -37,7 +37,7 @@ class GroupsScreen extends StatelessWidget {
         leadingWidth: 56,
         title: Text(tr('Groups')),
         actions: [
-          IconButton(tooltip: tr('Create group'), onPressed: () => _create(context), icon: const Icon(Icons.add_circle_outline_rounded, color: C.primary)),
+          IconButton(tooltip: tr('Create group'), onPressed: () => _create(context), icon: Icon(Icons.add_circle_outline_rounded, color: C.primary)),
         ],
       ),
       body: Constrained(
@@ -146,13 +146,13 @@ class GroupCard extends StatelessWidget {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(g.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
             const SizedBox(height: 2),
-            Text('${g.private ? tr('Private') : tr('Public')} group · ${compact(g.members)} members', style: const TextStyle(color: C.muted, fontSize: 12)),
+            Text('${g.private ? tr('Private') : tr('Public')} group · ${compact(g.members)} members', style: TextStyle(color: C.muted, fontSize: 12)),
             const SizedBox(height: 10),
             SizedBox(
               width: double.infinity,
               child: joined
                   ? OutlinedButton(
-                      style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: const BorderSide(color: C.line)),
+                      style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: BorderSide(color: C.line)),
                       onPressed: () => go(context, GroupDetailScreen(group: g)),
                       child: Text(tr('View group')))
                   : FilledButton(
@@ -244,13 +244,13 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                 Row(children: [
                   Icon(g.private ? Icons.lock_rounded : Icons.public_rounded, size: 15, color: C.muted),
                   const SizedBox(width: 4),
-                  Text('${g.private ? tr('Private') : tr('Public')} group · ${compact(g.members)} members', style: const TextStyle(color: C.muted, fontSize: 13)),
+                  Text('${g.private ? tr('Private') : tr('Public')} group · ${compact(g.members)} members', style: TextStyle(color: C.muted, fontSize: 13)),
                 ]),
                 const SizedBox(height: 10),
                 Row(children: [
                   AvatarStack(members, radius: 14),
                   const SizedBox(width: 8),
-                  const Expanded(child: Text('Ayesha, Mei and 12 buddies are members', overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12.5))),
+                  Expanded(child: Text('Ayesha, Mei and 12 buddies are members', overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12.5))),
                 ]),
                 const SizedBox(height: 14),
                 Row(children: [
@@ -268,7 +268,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                   ),
                   const SizedBox(width: 8),
                   OutlinedButton.icon(
-                    style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: const BorderSide(color: C.line)),
+                    style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: BorderSide(color: C.line)),
                     onPressed: () => toast(context, tr('Invite link copied')),
                     icon: const Icon(Icons.person_add_alt_rounded, size: 18),
                     label: Text(tr('Invite')),
@@ -306,7 +306,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                     for (var i = 0; i < g.rules.length; i++)
                       ListTile(
                         contentPadding: EdgeInsets.zero,
-                        leading: CircleAvatar(radius: 14, backgroundColor: C.tint, child: Text('${i + 1}', style: const TextStyle(color: C.primary, fontSize: 12, fontWeight: FontWeight.w700))),
+                        leading: CircleAvatar(radius: 14, backgroundColor: C.tint, child: Text('${i + 1}', style: TextStyle(color: C.primary, fontSize: 12, fontWeight: FontWeight.w700))),
                         title: Text(g.rules[i], style: const TextStyle(fontSize: 14)),
                       ),
                   ],

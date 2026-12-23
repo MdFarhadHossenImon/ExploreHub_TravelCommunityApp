@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 
 import '../core/env.dart';
+import '../core/i18n.dart';
 import '../data/backend.dart';
 import '../data/offline.dart';
 import '../data/mock_data.dart';
@@ -497,6 +498,29 @@ class AppState extends ChangeNotifier {
       say('${p.userName} is blocked. You will no longer see their posts.');
     } catch (e) {
       say(errText(e));
+    }
+  }
+
+  Future<void> reportUser(String id, String reason) async {
+    try {
+      if (Backend.on) await Backend.reportUser(id, reason);
+      say(tr('Thanks. Our team will review this account.'));
+    } catch (e) {
+      say(errText(e));
+    }
+  }
+
+  /// Returns true when the traveler is now blocked.
+  Future<bool> blockTraveler(String id, String name) async {
+    try {
+      if (Backend.on) await Backend.blockUser(id);
+      posts.removeWhere((x) => Backend.on ? x.userId == id : x.userName == name);
+      notifyListeners();
+      say(trf('{0} is blocked.', [name]));
+      return true;
+    } catch (e) {
+      say(errText(e));
+      return false;
     }
   }
 

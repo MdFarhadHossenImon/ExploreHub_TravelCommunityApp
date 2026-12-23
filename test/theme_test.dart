@@ -1,0 +1,43 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_test/flutter_test.dart';
+import 'package:shared_preferences/shared_preferences.dart';
+import 'package:explorehub/core/theme.dart';
+import 'package:explorehub/widgets/theme_switch.dart';
+
+double _contrast(Color a, Color b) {
+  final x = a.computeLuminance(), y = b.computeLuminance();
+  return ((x > y ? x : y) + .05) / ((x > y ? y : x) + .05);
+}
+
+void main() {
+  tearDown(() => appTheme.value = 'dark');
+
+  test('dark is the default and the choice is remembered', () async {
+    SharedPreferences.setMockInitialValues({});
+    await loadThemeMode();
+    expect(isLight, false);
+    await setThemeMode('light');
+    appTheme.value = 'dark';
+    await loadThemeMode();
+    expect(isLight, true);
+  });
+
+  test('text is readable in both modes', () {
+    for (final mode in ['dark', 'light']) {
+      appTheme.value = mode;
+      for (final surface in [C.bg, C.card]) {
+        expect(_contrast(C.ink, surface), greaterThan(7), reason: mode);
+        expect(_contrast(C.muted, surface), greaterThan(4.2), reason: mode);
+        expect(_contrast(C.primary, surface), greaterThan(4.5), reason: mode);
+      }
+      expect(_contrast(C.on, C.primary), greaterThan(4.5), reason: mode);
+    }
+  });
+
+  testWidgets('tapping Light switches the mode', (t) async {
+    SharedPreferences.setMockInitialValues({});
+    await t.pumpWidget(const MaterialApp(home: Scaffold(body: ThemeSwitch())));
+    await t.tap(find.text('Light'));
+    expect(appTheme.value, 'light');
+  });
+}

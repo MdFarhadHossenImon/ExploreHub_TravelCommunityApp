@@ -84,15 +84,15 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
           const SizedBox(height: 8),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const CircleAvatar(backgroundColor: C.card, child: Icon(Icons.female_rounded, color: Color(0xFFE88DB0))),
+            leading: CircleAvatar(backgroundColor: C.card, child: Icon(Icons.female_rounded, color: Color(0xFFE88DB0))),
             title: Text(tr('Women-friendly agencies and trips'), style: const TextStyle(fontWeight: FontWeight.w600)),
-            subtitle: Text(tr('Verified agencies that are women-led, run women-only trips or have female guides'), style: const TextStyle(fontSize: 12.5, color: C.muted)),
-            trailing: const Icon(Icons.chevron_right_rounded, color: C.muted),
+            subtitle: Text(tr('Verified agencies that are women-led, run women-only trips or have female guides'), style: TextStyle(fontSize: 12.5, color: C.muted)),
+            trailing: Icon(Icons.chevron_right_rounded, color: C.muted),
             onTap: () => go(context, const AgenciesScreen(womenFirst: true)),
           ),
           if (_safest.isNotEmpty) ...[
             const SizedBox(height: 4),
-            Text(tr('Rated safest for women by travelers'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
+            Text(tr('Rated safest for women by travelers'), style: TextStyle(color: C.muted, fontSize: 12.5)),
             for (final (id, s) in _safest)
               if (places.any((p) => p.id == id))
                 ListTile(
@@ -105,7 +105,7 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
                   onTap: () => go(context, PlaceDetailScreen(place: placeById(id))),
                 ),
           ] else
-            Text(tr('Open any place and tap Rate safety to help other women travelers.'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
+            Text(tr('Open any place and tap Rate safety to help other women travelers.'), style: TextStyle(color: C.muted, fontSize: 12.5)),
           const SizedBox(height: 18),
           Text(tr('Emergency numbers'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           const SizedBox(height: 8),
@@ -133,7 +133,7 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
               contentPadding: EdgeInsets.zero,
               leading: CircleAvatar(backgroundColor: C.card, child: Icon(t.$1, color: C.primary)),
               title: Text(tr(t.$2), style: const TextStyle(fontWeight: FontWeight.w600)),
-              subtitle: Text(tr(t.$3), style: const TextStyle(fontSize: 12.5, color: C.muted)),
+              subtitle: Text(tr(t.$3), style: TextStyle(fontSize: 12.5, color: C.muted)),
             ),
           const SizedBox(height: 14),
           Container(

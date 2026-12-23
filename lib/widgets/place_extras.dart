@@ -94,7 +94,7 @@ class _WeatherCardState extends State<WeatherCard> {
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(trf('{0} right now', [_wmo(code)]), style: const TextStyle(fontWeight: FontWeight.w600)),
                       Text(trf('Wind {0} km/h · Humidity {1}%', [(cur['wind_speed_10m'] as num).round(), (cur['relative_humidity_2m'] as num).round()]),
-                          style: const TextStyle(fontSize: 12, color: C.muted)),
+                          style: TextStyle(fontSize: 12, color: C.muted)),
                     ]),
                   ),
                 ]),
@@ -103,13 +103,13 @@ class _WeatherCardState extends State<WeatherCard> {
                   for (var i = 0; i < days; i++)
                     Expanded(
                       child: Column(children: [
-                        Text(i == 0 ? tr('Today') : _wd[DateTime.parse(daily['time'][i] as String).weekday - 1], style: const TextStyle(fontSize: 11.5, color: C.muted)),
+                        Text(i == 0 ? tr('Today') : _wd[DateTime.parse(daily['time'][i] as String).weekday - 1], style: TextStyle(fontSize: 11.5, color: C.muted)),
                         const SizedBox(height: 4),
                         Icon(_wmoIcon((daily['weather_code'][i] as num).toInt()), size: 20, color: C.primary),
                         const SizedBox(height: 4),
                         Text('${(daily['temperature_2m_max'][i] as num).round()}° / ${(daily['temperature_2m_min'][i] as num).round()}°', style: const TextStyle(fontSize: 11.5)),
                         if (daily['precipitation_probability_max'][i] != null)
-                          Text('${daily['precipitation_probability_max'][i]}% rain', style: const TextStyle(fontSize: 10, color: C.muted)),
+                          Text('${daily['precipitation_probability_max'][i]}% rain', style: TextStyle(fontSize: 10, color: C.muted)),
                       ]),
                     ),
                 ]),
@@ -177,7 +177,7 @@ class _EssentialsCardState extends State<EssentialsCard> {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(icon, size: 18, color: C.primary),
               const SizedBox(width: 10),
-              SizedBox(width: 92, child: Text(tr(label), style: const TextStyle(fontSize: 12.5, color: C.muted))),
+              SizedBox(width: 92, child: Text(tr(label), style: TextStyle(fontSize: 12.5, color: C.muted))),
               Expanded(child: Text(tr(value), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500))),
             ]),
           );
@@ -268,7 +268,7 @@ class NearbyStrip extends StatelessWidget {
                   SizedBox(height: 96, width: 140, child: AppImage(o.photo, radius: 12)),
                   const SizedBox(height: 6),
                   Text(o.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 12.5)),
-                  Text('${d < 1 ? '<1' : d.round()} km away', style: const TextStyle(fontSize: 11, color: C.muted)),
+                  Text('${d < 1 ? '<1' : d.round()} km away', style: TextStyle(fontSize: 11, color: C.muted)),
                 ]),
               ),
             );

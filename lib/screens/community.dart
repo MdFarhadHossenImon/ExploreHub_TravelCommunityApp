@@ -80,7 +80,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
           ]),
           const SizedBox(height: 14),
         ],
-        Text('${tr(_greeting())}, $first', style: const TextStyle(color: C.muted, fontSize: 13.5, fontWeight: FontWeight.w600)),
+        Text('${tr(_greeting())}, $first', style: TextStyle(color: C.muted, fontSize: 13.5, fontWeight: FontWeight.w600)),
         const SizedBox(height: 2),
         Text(tr('Your travel circle'), style: TextStyle(fontSize: wide ? 30 : 25, fontWeight: FontWeight.w800, letterSpacing: isBangla ? 0 : -.6, height: 1.1)),
       ]),
@@ -173,7 +173,7 @@ class _CommunityScreenState extends State<CommunityScreen> {
         ),
         Container(
           width: 340,
-          decoration: const BoxDecoration(border: Border(left: BorderSide(color: C.line))),
+          decoration: BoxDecoration(border: Border(left: BorderSide(color: C.line))),
           child: const RightSidebar(),
         ),
       ]),
@@ -400,7 +400,7 @@ class PostCard extends StatelessWidget {
           child: Material(
             color: C.card,
             elevation: 10,
-            shape: const StadiumBorder(side: BorderSide(color: C.line)),
+            shape: StadiumBorder(side: BorderSide(color: C.line)),
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 6, vertical: 4),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -492,7 +492,7 @@ class PostCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(16, 14, 8, 18),
             decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(26),
-              gradient: const LinearGradient(colors: [Color(0xFF2A4A47), Color(0xFF223D3C)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+              gradient: LinearGradient(colors: isLight ? const [Color(0xFFE9F1EE), Color(0xFFFFFFFF)] : const [Color(0xFF2A4A47), Color(0xFF223D3C)], begin: Alignment.topLeft, end: Alignment.bottomRight),
               border: Border.all(color: C.line),
             ),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -505,7 +505,7 @@ class PostCard extends StatelessWidget {
                     Row(children: [
                       Flexible(
                         child: Text([groupName ?? post.time, if (post.edited) 'edited', if (place != null) place.name else if (post.locationLabel != null) post.locationLabel!].join(' · '),
-                            maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                            maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 11.5)),
                       ),
                       if (groupName == null)
                         Tooltip(
@@ -517,7 +517,7 @@ class PostCard extends StatelessWidget {
                 ),
                 PopupMenuButton<String>(
                   tooltip: tr('More'),
-                  icon: const Icon(Icons.more_horiz_rounded, color: C.muted),
+                  icon: Icon(Icons.more_horiz_rounded, color: C.muted),
                   onSelected: (v) => _menu(context, v),
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'save', child: Text(saved ? tr('Remove from saved') : tr('Save post'))),
@@ -585,7 +585,7 @@ class PostCard extends StatelessWidget {
                             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisSize: MainAxisSize.min, children: [
                               Row(mainAxisSize: MainAxisSize.min, children: [
                                 Flexible(child: Text(post.userName, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w700, fontSize: 13))),
-                                if (traveler?.verified ?? false) const Padding(padding: EdgeInsets.only(left: 3), child: Icon(Icons.verified_rounded, size: 13, color: C.primary)),
+                                if (traveler?.verified ?? false) Padding(padding: EdgeInsets.only(left: 3), child: Icon(Icons.verified_rounded, size: 13, color: C.glow)),
                               ]),
                               Row(mainAxisSize: MainAxisSize.min, children: [
                                 Flexible(child: Text(groupName ?? (post.edited ? '${post.time} · edited' : post.time), overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white70, fontSize: 11))),
@@ -597,7 +597,7 @@ class PostCard extends StatelessWidget {
                             const SizedBox(width: 8),
                             InkWell(
                               onTap: () => social.toggleRequest(traveler.id),
-                              child: Icon(social.sent.contains(traveler.id) ? Icons.schedule_rounded : Icons.person_add_alt_1_rounded, size: 18, color: C.primary),
+                              child: Icon(social.sent.contains(traveler.id) ? Icons.schedule_rounded : Icons.person_add_alt_1_rounded, size: 18, color: C.glow),
                             ),
                           ],
                         ])),
@@ -636,7 +636,7 @@ class PostCard extends StatelessWidget {
                         alignment: Alignment.centerLeft,
                         child: glass(
                           Row(mainAxisSize: MainAxisSize.min, children: [
-                            const Icon(Icons.location_on_rounded, size: 16, color: C.primary),
+                            Icon(Icons.location_on_rounded, size: 16, color: C.glow),
                             const SizedBox(width: 4),
                             Flexible(
                               child: Text(post.locationLabel!, overflow: TextOverflow.ellipsis, style: const TextStyle(color: Colors.white, fontSize: 12.5, fontWeight: FontWeight.w700)),
@@ -657,7 +657,7 @@ class PostCard extends StatelessWidget {
                             onTap: () => go(context, PlaceDetailScreen(place: place)),
                             child: glass(
                               Row(mainAxisSize: MainAxisSize.min, children: [
-                                const Icon(Icons.location_on_rounded, size: 16, color: C.primary),
+                                Icon(Icons.location_on_rounded, size: 16, color: C.glow),
                                 const SizedBox(width: 4),
                                 Flexible(
                                   child: Text('${place.name}, ${place.country}',
@@ -717,7 +717,7 @@ class PostCard extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(10, 6, 10, 0),
             child: GestureDetector(
               onTap: () => _comments(context),
-              child: Text(isBangla ? '${post.commentCount}টি কমেন্ট দেখুন' : 'View ${post.commentCount} comment${post.commentCount == 1 ? '' : 's'}', style: const TextStyle(color: C.muted, fontSize: 13)),
+              child: Text(isBangla ? '${post.commentCount}টি কমেন্ট দেখুন' : 'View ${post.commentCount} comment${post.commentCount == 1 ? '' : 's'}', style: TextStyle(color: C.muted, fontSize: 13)),
             ),
           ),
       ]),
@@ -840,17 +840,17 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                               ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
                                   Icon(_video ? Icons.video_library_outlined : Icons.add_photo_alternate_outlined, size: 42, color: C.primary),
                                   const SizedBox(height: 8),
-                                  Text('Tap to add a ${_video ? 'video' : 'photo'} (optional)', style: const TextStyle(color: C.primary)),
+                                  Text('Tap to add a ${_video ? 'video' : 'photo'} (optional)', style: TextStyle(color: C.primary)),
                                   if (_video) Padding(padding: EdgeInsets.only(top: 4), child: Text(tr('Up to 250 MB in the app, 50 MB on the web'), style: TextStyle(color: C.muted, fontSize: 12))),
                                 ])
-                              : (_video ? const Center(child: Icon(Icons.check_circle_rounded, size: 52, color: C.primary)) : Image.memory(_bytes!, fit: BoxFit.cover)),
+                              : (_video ? Center(child: Icon(Icons.check_circle_rounded, size: 52, color: C.primary)) : Image.memory(_bytes!, fit: BoxFit.cover)),
                     ),
                   )
                 : AppImage(_picked),
           ),
           const SizedBox(height: 12),
           if (!Backend.on) ...[
-            const Text('Choose media (demo gallery. Add Supabase keys to upload real photos)', style: TextStyle(color: C.muted, fontSize: 12)),
+            Text('Choose media (demo gallery. Add Supabase keys to upload real photos)', style: TextStyle(color: C.muted, fontSize: 12)),
             const SizedBox(height: 8),
             SizedBox(
               height: 70,
@@ -1144,7 +1144,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
                     decoration: InputDecoration(hintText: tr(_replyTo == null ? 'Write a comment...' : 'Write a reply...'), isDense: true),
                   ),
                 ),
-                IconButton(icon: const Icon(Icons.send_rounded, color: C.primary), onPressed: () => _send(s)),
+                IconButton(icon: Icon(Icons.send_rounded, color: C.primary), onPressed: () => _send(s)),
               ]),
             ),
           ),

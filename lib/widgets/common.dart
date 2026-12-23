@@ -122,7 +122,7 @@ class AppImage extends StatelessWidget {
   Widget build(BuildContext context) {
     final fallback = SizedBox.expand(
       child: DecoratedBox(
-        decoration: const BoxDecoration(
+        decoration: BoxDecoration(
           gradient: LinearGradient(colors: [Color(0xFF3A6D66), C.sky], begin: Alignment.topLeft, end: Alignment.bottomRight),
         ),
         child: const Icon(Icons.landscape_rounded, color: Colors.white54, size: 34),
@@ -195,7 +195,7 @@ class Avatar extends StatelessWidget {
                 ? AssetImage(previewAvatar(seed)) as ImageProvider
                 : NetworkImage(seed.startsWith('http') ? seed : 'https://i.pravatar.cc/150?u=$seed'),
         onForegroundImageError: seed.isEmpty ? null : (_, __) {},
-        child: Text(name.isEmpty ? '?' : name[0], style: const TextStyle(color: C.on, fontWeight: FontWeight.w700)),
+        child: Text(name.isEmpty ? '?' : name[0], style: TextStyle(color: C.on, fontWeight: FontWeight.w700)),
       );
 }
 
@@ -221,7 +221,7 @@ class PrimaryButton extends StatelessWidget {
       child: outlined
           ? OutlinedButton(
               onPressed: onPressed,
-              style: OutlinedButton.styleFrom(foregroundColor: C.primary, side: const BorderSide(color: C.primary), shape: shape),
+              style: OutlinedButton.styleFrom(foregroundColor: C.primary, side: BorderSide(color: C.primary), shape: shape),
               child: text)
           : FilledButton(onPressed: onPressed, style: FilledButton.styleFrom(backgroundColor: C.primary, foregroundColor: C.on, shape: shape), child: text),
     );
@@ -264,7 +264,7 @@ class QtyStepper extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(tr(label), style: const TextStyle(fontSize: 13, color: C.muted)),
+        Text(tr(label), style: TextStyle(fontSize: 13, color: C.muted)),
         const SizedBox(height: 6),
         Container(
           decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(12), border: Border.all(color: C.line)),
@@ -289,7 +289,7 @@ class BackCircle extends StatelessWidget {
         child: InkWell(
           customBorder: const CircleBorder(),
           onTap: onTap ?? () => Navigator.of(context).maybePop(),
-          child: const DecoratedBox(
+          child: DecoratedBox(
             decoration: BoxDecoration(color: C.card, shape: BoxShape.circle, border: Border.fromBorderSide(BorderSide(color: C.line))),
             child: Icon(Icons.chevron_left_rounded, size: 26),
           ),
@@ -385,7 +385,7 @@ class RatingText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-        const Icon(Icons.star_rounded, color: C.star, size: 16),
+        Icon(Icons.star_rounded, color: C.star, size: 16),
         const SizedBox(width: 3),
         Text(rating <= 0 ? tr('New on ExploreHub') : (reviews == null ? '$rating' : '$rating ($reviews ${tr('Reviews')})'),
             style: TextStyle(fontSize: 12, color: color ?? C.muted)),
@@ -406,7 +406,7 @@ class EmptyState extends StatelessWidget {
             const SizedBox(height: 12),
             Text(tr(title), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),
-            Text(tr(hint), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 13)),
+            Text(tr(hint), textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 13)),
           ]),
         ),
       );
@@ -418,7 +418,7 @@ class RoundIconButton extends StatelessWidget {
   final VoidCallback onTap;
   final Color color;
   final double size;
-  const RoundIconButton(this.icon, this.onTap, {super.key, this.color = C.primary, this.size = 32});
+  const RoundIconButton(this.icon, this.onTap, {super.key, this.color = C.glow, this.size = 32});
 
   @override
   Widget build(BuildContext context) => InkWell(

@@ -358,7 +358,7 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
               right: 12,
               bottom: _sel != null && _panel ? 150 : 12,
               child: IgnorePointer(
-                child: Text('Map data: Natural Earth · geoBoundaries.org', style: TextStyle(color: C.muted.withValues(alpha: .8), fontSize: 9)),
+                child: Text('Map data: Natural Earth · geoBoundaries.org', style: const TextStyle(color: Colors.white60, fontSize: 9)),
               ),
             ),
           if (_sel == null && !(GeoDetail.cache != null && _zoom > 3))
@@ -367,9 +367,9 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
               bottom: 12,
               child: IgnorePointer(
                 child: Row(children: [
-                  Icon(Icons.touch_app_rounded, size: 15, color: C.muted),
+                  const Icon(Icons.touch_app_rounded, size: 15, color: Colors.white60),
                   SizedBox(width: 5),
-                  Text(tr('Spin the globe and tap a place'), style: TextStyle(color: C.muted, fontSize: 12)),
+                  Text(tr('Spin the globe and tap a place'), style: const TextStyle(color: Colors.white60, fontSize: 12)),
                 ]),
               ),
             ),
@@ -397,8 +397,8 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
 
   Widget _roundBtn(IconData i, VoidCallback on) => Material(
         color: C.card.withValues(alpha: .85),
-        shape: const CircleBorder(side: BorderSide(color: C.line)),
-        child: InkWell(customBorder: const CircleBorder(), onTap: on, child: Padding(padding: const EdgeInsets.all(8), child: Icon(i, size: 20, color: Colors.white))),
+        shape: CircleBorder(side: BorderSide(color: C.line)),
+        child: InkWell(customBorder: const CircleBorder(), onTap: on, child: Padding(padding: const EdgeInsets.all(8), child: Icon(i, size: 20, color: C.ink))),
       );
 }
 
@@ -425,23 +425,23 @@ class _PlacePanel extends StatelessWidget {
                   Text(p.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
                   const SizedBox(height: 3),
                   Row(children: [
-                    const Icon(Icons.location_on_rounded, size: 14, color: C.primary),
+                    Icon(Icons.location_on_rounded, size: 14, color: C.primary),
                     const SizedBox(width: 3),
-                    Expanded(child: Text(p.where, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12))),
+                    Expanded(child: Text(p.where, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12))),
                   ]),
                   const SizedBox(height: 6),
                   Wrap(spacing: 10, children: [
                     if (p.rating > 0) RatingText(p.rating),
                     Text(p.category, style: const TextStyle(fontSize: 12)),
-                    if (p.dailyBudget > 0) Text('from ${moneyApprox(p.dailyBudget)}/day', style: const TextStyle(fontSize: 12, color: C.primary, fontWeight: FontWeight.w700)),
+                    if (p.dailyBudget > 0) Text('from ${moneyApprox(p.dailyBudget)}/day', style: TextStyle(fontSize: 12, color: C.primary, fontWeight: FontWeight.w700)),
                   ]),
                   const SizedBox(height: 6),
                   Text(tr('Tap for photos, budget, weather and how to get there'), style: TextStyle(color: C.muted, fontSize: 11)),
                 ]),
               ),
               Column(children: [
-                IconButton(visualDensity: VisualDensity.compact, onPressed: onClose, icon: const Icon(Icons.close_rounded, size: 20, color: C.muted)),
-                const Icon(Icons.chevron_right_rounded, color: C.primary),
+                IconButton(visualDensity: VisualDensity.compact, onPressed: onClose, icon: Icon(Icons.close_rounded, size: 20, color: C.muted)),
+                Icon(Icons.chevron_right_rounded, color: C.primary),
               ]),
             ]),
           ),
@@ -479,7 +479,7 @@ class _GlobePainter extends CustomPainter {
 
     // atmosphere glow + ocean
     canvas.drawCircle(c, r * 1.08,
-        Paint()..shader = RadialGradient(colors: [C.primary.withValues(alpha: .22), C.primary.withValues(alpha: 0)], stops: const [.86, 1]).createShader(Rect.fromCircle(center: c, radius: r * 1.08)));
+        Paint()..shader = RadialGradient(colors: [C.glow.withValues(alpha: .22), C.glow.withValues(alpha: 0)], stops: const [.86, 1]).createShader(Rect.fromCircle(center: c, radius: r * 1.08)));
     canvas.drawCircle(
       c,
       r,
@@ -597,8 +597,8 @@ class _GlobePainter extends CustomPainter {
 
     // places
     hits.clear();
-    final dot = Paint()..color = C.primary;
-    final halo = Paint()..color = C.primary.withValues(alpha: .25);
+    final dot = Paint()..color = C.glow;
+    final halo = Paint()..color = C.glow.withValues(alpha: .25);
     final visible = <(Place, Offset, double)>[];
     for (final p in places) {
       final la = p.lat! * _deg, lo = p.lng! * _deg;
@@ -773,7 +773,7 @@ class _GlobePainter extends CustomPainter {
             Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = 2.5
-              ..color = C.primary.withValues(alpha: 1 - rip),
+              ..color = C.glow.withValues(alpha: 1 - rip),
           );
         }
         canvas.drawOval(Rect.fromCenter(center: o, width: 16 * drop, height: 6 * drop), Paint()..color = Colors.black.withValues(alpha: .45 * drop));

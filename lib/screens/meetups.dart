@@ -117,7 +117,7 @@ class MeetupCard extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 6),
                     decoration: BoxDecoration(color: const Color(0xCC101E1D), borderRadius: BorderRadius.circular(12)),
                     child: Column(children: [
-                      Text(_mo[m.startsAt.month - 1].toUpperCase(), style: const TextStyle(color: C.primary, fontSize: 10.5, fontWeight: FontWeight.w800)),
+                      Text(_mo[m.startsAt.month - 1].toUpperCase(), style: TextStyle(color: C.primary, fontSize: 10.5, fontWeight: FontWeight.w800)),
                       Text('${m.startsAt.day}', style: const TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w800, height: 1)),
                     ]),
                   ),
@@ -131,16 +131,16 @@ class MeetupCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(m.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
                 const SizedBox(height: 4),
-                Text(meetupWhen(m.startsAt), style: const TextStyle(color: C.primary, fontSize: 12.5, fontWeight: FontWeight.w700)),
+                Text(meetupWhen(m.startsAt), style: TextStyle(color: C.primary, fontSize: 12.5, fontWeight: FontWeight.w700)),
                 const SizedBox(height: 2),
                 Text(m.location.isNotEmpty ? m.location : (place?.name ?? ''), maxLines: 1, overflow: TextOverflow.ellipsis,
-                    style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                    style: TextStyle(color: C.muted, fontSize: 12.5)),
                 const SizedBox(height: 8),
                 Row(children: [
                   Avatar(m.hostAvatar, name: m.hostName, radius: 10),
                   const SizedBox(width: 6),
                   Expanded(child: Text(trf('Hosted by {0}', [m.hostName]), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12))),
-                  Text('${m.going} going', style: const TextStyle(color: C.muted, fontSize: 12)),
+                  Text('${m.going} going', style: TextStyle(color: C.muted, fontSize: 12)),
                 ]),
               ]),
             ),
@@ -245,7 +245,7 @@ class _MeetupDetailScreenState extends State<MeetupDetailScreen> {
                   const SizedBox(width: 10),
                   Expanded(
                     child: OutlinedButton.icon(
-                      style: OutlinedButton.styleFrom(shape: const StadiumBorder(), minimumSize: const Size.fromHeight(48), foregroundColor: C.ink, side: const BorderSide(color: C.line)),
+                      style: OutlinedButton.styleFrom(shape: const StadiumBorder(), minimumSize: const Size.fromHeight(48), foregroundColor: C.ink, side: BorderSide(color: C.line)),
                       onPressed: () => _rsvp(mine == 'interested' ? null : 'interested'),
                       icon: Icon(mine == 'interested' ? Icons.star_rounded : Icons.star_border_rounded),
                       label: Text(tr('Interested')),
@@ -312,7 +312,7 @@ class _MeetupDetailScreenState extends State<MeetupDetailScreen> {
             ],
             const SizedBox(height: 18),
             OutlinedButton.icon(
-              style: OutlinedButton.styleFrom(shape: const StadiumBorder(), foregroundColor: C.ink, side: const BorderSide(color: C.line)),
+              style: OutlinedButton.styleFrom(shape: const StadiumBorder(), foregroundColor: C.ink, side: BorderSide(color: C.line)),
               onPressed: () => _invite(context, m),
               icon: const Icon(Icons.send_rounded, size: 18),
               label: Text(tr('Invite a buddy')),
@@ -335,7 +335,7 @@ class _MeetupDetailScreenState extends State<MeetupDetailScreen> {
           ListTile(
             leading: PersonAvatar(t, radius: 18),
             title: Text(t.name),
-            trailing: const Icon(Icons.send_rounded, color: C.primary),
+            trailing: Icon(Icons.send_rounded, color: C.primary),
             onTap: () {
               social.send(social.chatWith(t), 'Join me at "${m.title}" on ${meetupWhen(m.startsAt)}. Open Meetups in ExploreHub: ${Env.webUrl}');
               Navigator.pop(c);
@@ -448,7 +448,7 @@ class _CreateMeetupScreenState extends State<CreateMeetupScreen> {
           const SizedBox(height: 12),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.schedule_rounded, color: C.primary),
+            leading: Icon(Icons.schedule_rounded, color: C.primary),
             title: Text(meetupWhen(_when)),
             subtitle: Text(tr('Tap to change date and time')),
             onTap: _pickDate,

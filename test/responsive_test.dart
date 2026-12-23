@@ -110,6 +110,7 @@ void main() {
     final nb = FontLoader('NotoSansBengali')..addFont(rootBundle.load('assets/fonts/NotoSansBengali.ttf'));
     await nb.load();
     appLang.value = const String.fromEnvironment('LANG', defaultValue: 'en');
+    appTheme.value = const String.fromEnvironment('THEME', defaultValue: 'dark');
   });
   tearDownAll(() {
     // ignore: avoid_print

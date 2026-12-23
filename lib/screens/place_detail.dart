@@ -187,12 +187,12 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
         Text(tr('About'), style: TextStyle(fontWeight: FontWeight.w600)),
         const SizedBox(height: 8),
         Text(_aboutText.isEmpty ? tr('Loading details...') : _aboutText,
-            maxLines: _more ? null : 4, overflow: _more ? TextOverflow.visible : TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 13, height: 1.6)),
+            maxLines: _more ? null : 4, overflow: _more ? TextOverflow.visible : TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 13, height: 1.6)),
         GestureDetector(
           onTap: () => setState(() => _more = !_more),
           child: Padding(
             padding: const EdgeInsets.only(top: 4),
-            child: Text(_more ? tr('Show less') : tr('Read more'), style: const TextStyle(color: C.danger, fontSize: 13)),
+            child: Text(_more ? tr('Show less') : tr('Read more'), style: TextStyle(color: C.danger, fontSize: 13)),
           ),
         ),
         if (_history != null) ...[
@@ -203,12 +203,12 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
             Text(tr('History'), style: TextStyle(fontWeight: FontWeight.w600)),
           ]),
           const SizedBox(height: 8),
-          Text(_history!, maxLines: _historyMore ? null : 6, overflow: _historyMore ? TextOverflow.visible : TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 13, height: 1.6)),
+          Text(_history!, maxLines: _historyMore ? null : 6, overflow: _historyMore ? TextOverflow.visible : TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 13, height: 1.6)),
           GestureDetector(
             onTap: () => setState(() => _historyMore = !_historyMore),
             child: Padding(
               padding: const EdgeInsets.only(top: 4),
-              child: Text(_historyMore ? tr('Show less') : tr('Read the full history'), style: const TextStyle(color: C.danger, fontSize: 13)),
+              child: Text(_historyMore ? tr('Show less') : tr('Read the full history'), style: TextStyle(color: C.danger, fontSize: 13)),
             ),
           ),
         ],
@@ -252,7 +252,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
         ],
         const SizedBox(height: 18),
         Row(children: [
-          const Icon(Icons.wb_sunny_outlined, size: 18, color: C.primary),
+          Icon(Icons.wb_sunny_outlined, size: 18, color: C.primary),
           const SizedBox(width: 8),
           Text(trf('Best time: {0}', [p.season]), style: const TextStyle(fontSize: 13)),
         ]),
@@ -266,14 +266,14 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               if (p.address != null)
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Icon(Icons.place_outlined, size: 18, color: C.primary),
+                  Icon(Icons.place_outlined, size: 18, color: C.primary),
                   const SizedBox(width: 8),
                   Expanded(child: Text(p.address!, style: const TextStyle(fontSize: 13))),
                 ]),
               if (p.hours != null) ...[
                 const SizedBox(height: 8),
                 Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  const Icon(Icons.schedule_rounded, size: 18, color: C.primary),
+                  Icon(Icons.schedule_rounded, size: 18, color: C.primary),
                   const SizedBox(width: 8),
                   Expanded(child: Text(p.hours!, style: const TextStyle(fontSize: 13))),
                 ]),
@@ -295,7 +295,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
               padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 9),
               decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(10), border: Border.all(color: C.line)),
               child: Row(mainAxisSize: MainAxisSize.min, children: [
-                const Icon(Icons.check_circle_rounded, size: 15, color: C.ok),
+                Icon(Icons.check_circle_rounded, size: 15, color: C.ok),
                 const SizedBox(width: 6),
                 Text(tr(f), style: const TextStyle(fontSize: 12)),
               ]),
@@ -378,13 +378,13 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Icon(modeIcon(p.lastMode), color: C.primary),
             const SizedBox(width: 10),
-            Expanded(child: Text('${p.lastDetail}${p.lastDuration.isNotEmpty ? '  (${p.lastDuration})' : ''}', style: const TextStyle(color: C.muted, fontSize: 12.5, height: 1.5))),
+            Expanded(child: Text('${p.lastDetail}${p.lastDuration.isNotEmpty ? '  (${p.lastDuration})' : ''}', style: TextStyle(color: C.muted, fontSize: 12.5, height: 1.5))),
           ]),
         ),
       ],
       if (p.season.isNotEmpty) ...[
         const SizedBox(height: 12),
-        Text(trf('Best time to visit: {0}', [p.season]), style: const TextStyle(color: C.muted, fontSize: 12.5)),
+        Text(trf('Best time to visit: {0}', [p.season]), style: TextStyle(color: C.muted, fontSize: 12.5)),
       ],
     ]);
   }
@@ -395,7 +395,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
       Row(children: [
         Text(avg.toStringAsFixed(1), style: const TextStyle(fontSize: 36, fontWeight: FontWeight.w600)),
         const SizedBox(width: 10),
-        Text(trf('{0} recent reviews', [_reviews.length]), style: const TextStyle(color: C.muted)),
+        Text(trf('{0} recent reviews', [_reviews.length]), style: TextStyle(color: C.muted)),
         const Spacer(),
         TextButton(onPressed: _addReview, child: Text(tr('Write a review'))),
       ]),
@@ -413,9 +413,9 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
               RatingText(r.rating),
             ]),
             const SizedBox(height: 8),
-            Text(r.text, style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.5)),
+            Text(r.text, style: TextStyle(fontSize: 12.5, color: C.muted, height: 1.5)),
             const SizedBox(height: 6),
-            Text(r.when, style: const TextStyle(fontSize: 11, color: C.muted)),
+            Text(r.when, style: TextStyle(fontSize: 11, color: C.muted)),
           ]),
         ),
     ]);
@@ -439,7 +439,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                 padding: const EdgeInsets.fromLTRB(16, 12, 16, 12),
                 child: p.price == 0
                     ? PrimaryButton('Plan a trip here', icon: Icons.map_rounded, onPressed: () => go(context, const CreateTripScreen()))
-                    : PrimaryButton(trf('Book a Trip  ·  {0}/person', [money(p.price)]),
+                    : PrimaryButton(trf('Plan this trip  ·  about {0}/person', [money(p.price)]),
                         onPressed: () => go(context, BookingFlowScreen(draft: BookingDraft(title: p.name, location: p.where, type: 'tour', seed: p.id, unitPrice: p.price)))),
               ),
             ),
@@ -465,7 +465,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
             preferredSize: const Size.fromHeight(24),
             child: Container(
               height: 24,
-              decoration: const BoxDecoration(color: C.bg, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
+              decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.vertical(top: Radius.circular(28))),
             ),
           ),
           flexibleSpace: FlexibleSpaceBar(
@@ -523,9 +523,9 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                 ]),
                 const SizedBox(height: 4),
                 Row(children: [
-                  const Icon(Icons.location_on, color: C.primary, size: 16),
+                  Icon(Icons.location_on, color: C.primary, size: 16),
                   const SizedBox(width: 3),
-                  Text(p.where, style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                  Text(p.where, style: TextStyle(color: C.muted, fontSize: 12.5)),
                 ]),
                 const SizedBox(height: 6),
                 RatingText(p.rating, reviews: p.reviews),
@@ -573,9 +573,9 @@ class _BudgetCard extends StatelessWidget {
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Icon(icon, size: 20, color: C.primary),
               const SizedBox(height: 6),
-              Text(tr(name), style: const TextStyle(fontSize: 12, color: C.muted)),
+              Text(tr(name), style: TextStyle(fontSize: 12, color: C.muted)),
               Text(moneyApprox(v), style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w700)),
-              Text(tr(what), style: const TextStyle(fontSize: 10.5, color: C.muted, height: 1.3)),
+              Text(tr(what), style: TextStyle(fontSize: 10.5, color: C.muted, height: 1.3)),
             ]),
           ),
         );
@@ -590,7 +590,7 @@ class _BudgetCard extends StatelessWidget {
         tier('Comfort', Icons.diamond_outlined, high, 'Upscale stay, tours, car'),
       ]),
       const SizedBox(height: 6),
-      Text(trf(appCurrency == 'USD' ? 'Estimated in US dollars from typical costs in {0}. Entry tickets and flights are extra.' : 'Estimated in Bangladeshi taka from typical costs in {0}. Entry tickets and flights are extra.', [p.country]), style: const TextStyle(fontSize: 11, color: C.muted)),
+      Text(trf(appCurrency == 'USD' ? 'Estimated in US dollars from typical costs in {0}. Entry tickets and flights are extra.' : 'Estimated in Bangladeshi taka from typical costs in {0}. Entry tickets and flights are extra.', [p.country]), style: TextStyle(fontSize: 11, color: C.muted)),
     ]);
   }
 }

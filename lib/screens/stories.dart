@@ -12,6 +12,7 @@ import '../data/social.dart';
 import '../state/app_state.dart';
 import '../state/social_state.dart';
 import '../widgets/common.dart';
+import '../widgets/safety_menu.dart';
 import 'place_detail.dart';
 
 /// Horizontal row of tall story cards (first card creates a story).
@@ -39,7 +40,7 @@ class StoryRow extends StatelessWidget {
                     padding: const EdgeInsets.all(2.5),
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(24),
-                      gradient: ring ? const LinearGradient(colors: [C.primary, Color(0xFFE5806F)], begin: Alignment.topLeft, end: Alignment.bottomRight) : null,
+                      gradient: ring ? LinearGradient(colors: [C.primary, Color(0xFFE5806F)], begin: Alignment.topLeft, end: Alignment.bottomRight) : null,
                       color: ring ? null : C.line,
                     ),
                     child: ClipRRect(borderRadius: BorderRadius.circular(21.5), child: image),
@@ -58,7 +59,7 @@ class StoryRow extends StatelessWidget {
         tile(
           onTap: () => _createStory(context),
           ring: false,
-          image: Container(color: C.card, child: const Icon(Icons.add_a_photo_rounded, color: C.primary, size: 26)),
+          image: Container(color: C.card, child: Icon(Icons.add_a_photo_rounded, color: C.primary, size: 26)),
           avatar: Avatar(s.avatarSeed, name: s.name, radius: 13),
           label: tr('Add moment'),
         ),
@@ -307,6 +308,7 @@ class _StoryViewerState extends State<StoryViewer> with SingleTickerProviderStat
                       const SizedBox(width: 8),
                       Text(st.time, style: const TextStyle(color: Colors.white70, fontSize: 12)),
                       const Spacer(),
+                      if (!mine) SafetyMenu(t!, color: Colors.white, onBlocked: () => Navigator.of(context).maybePop()),
                       if (mine)
                         IconButton(
                           tooltip: tr('Delete story'),
@@ -340,8 +342,8 @@ class _StoryViewerState extends State<StoryViewer> with SingleTickerProviderStat
                       const SizedBox(height: 10),
                       ActionChip(
                         backgroundColor: Colors.white,
-                        avatar: const Icon(Icons.location_on_rounded, color: C.on, size: 16),
-                        label: Text(place.name, style: const TextStyle(color: C.on, fontWeight: FontWeight.w700)),
+                        avatar: Icon(Icons.location_on_rounded, color: C.onGlow, size: 16),
+                        label: Text(place.name, style: TextStyle(color: C.onGlow, fontWeight: FontWeight.w700)),
                         onPressed: () {
                           _ac.stop();
                           go(context, PlaceDetailScreen(place: place)).then((_) => _ac.forward());
@@ -517,7 +519,7 @@ class _ViewersPillState extends State<_ViewersPill> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
             child: Row(children: [
-              const Icon(Icons.visibility_rounded, color: C.primary, size: 20),
+              Icon(Icons.visibility_rounded, color: C.primary, size: 20),
               const SizedBox(width: 8),
               Text('${v.length} ${v.length == 1 ? 'viewer' : 'viewers'}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
             ]),
@@ -532,7 +534,7 @@ class _ViewersPillState extends State<_ViewersPill> {
                     itemBuilder: (c, i) => ListTile(
                       leading: Avatar(v[i].$3, name: v[i].$2, radius: 20),
                       title: Text(v[i].$2, style: const TextStyle(fontWeight: FontWeight.w600)),
-                      subtitle: Text(_ago(v[i].$4), style: const TextStyle(fontSize: 12, color: C.muted)),
+                      subtitle: Text(_ago(v[i].$4), style: TextStyle(fontSize: 12, color: C.muted)),
                       trailing: v[i].$5 == null ? null : Text(v[i].$5!, style: const TextStyle(fontSize: 22)),
                     ),
                   ),

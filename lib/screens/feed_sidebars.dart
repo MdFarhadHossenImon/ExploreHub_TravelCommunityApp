@@ -45,8 +45,8 @@ class LeftSidebar extends StatelessWidget {
           trailing: social.unreadChats == 0 ? null : '${social.unreadChats}',
           onTap: () => go(context, const MessagesScreen())),
       ShortcutTile(leading: const IconBubble(Icons.groups_rounded, Color(0xFF7CC08D)), label: tr('Groups'), onTap: () => go(context, const GroupsScreen())),
-      ShortcutTile(leading: const IconBubble(Icons.map_rounded, C.primary), label: tr('Trip planner'), onTap: () => shellTab.value = 3),
-      ShortcutTile(leading: const IconBubble(Icons.smart_display_rounded, C.danger), label: tr('Watch'), onTap: () => shellTab.value = 2),
+      ShortcutTile(leading: IconBubble(Icons.map_rounded, C.primary), label: tr('Trip planner'), onTap: () => shellTab.value = 3),
+      ShortcutTile(leading: IconBubble(Icons.smart_display_rounded, C.danger), label: tr('Watch'), onTap: () => shellTab.value = 2),
       ShortcutTile(
           leading: const IconBubble(Icons.confirmation_number_rounded, Color(0xFFE9C46A)),
           label: tr('Bookings'),
@@ -79,7 +79,7 @@ class RightSidebar extends StatelessWidget {
   Widget _h(String t, {VoidCallback? onAll}) => Padding(
         padding: const EdgeInsets.fromLTRB(4, 18, 4, 8),
         child: Row(children: [
-          Expanded(child: Text(tr(t), style: const TextStyle(color: C.muted, fontWeight: FontWeight.w700, fontSize: 13.5))),
+          Expanded(child: Text(tr(t), style: TextStyle(color: C.muted, fontWeight: FontWeight.w700, fontSize: 13.5))),
           if (onAll != null) GestureDetector(onTap: onAll, child: Text(tr('See all'), style: TextStyle(color: C.primary, fontSize: 12.5))),
         ]),
       );
@@ -105,14 +105,14 @@ class RightSidebar extends StatelessWidget {
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   GestureDetector(onTap: () => go(context, TravelerProfileScreen(traveler: t)), child: VerifiedName(t, size: 13.5)),
-                  Text(trf('{0} mutual buddies', [social.mutuals(t)]), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                  Text(trf('{0} mutual buddies', [social.mutuals(t)]), style: TextStyle(color: C.muted, fontSize: 11.5)),
                   const SizedBox(height: 6),
                   Row(children: [
                     Expanded(child: FilledButton(style: FilledButton.styleFrom(visualDensity: VisualDensity.compact), onPressed: () => social.acceptRequest(t.id), child: Text(tr('Accept')))),
                     const SizedBox(width: 6),
                     Expanded(
                         child: OutlinedButton(
-                            style: OutlinedButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: C.ink, side: const BorderSide(color: C.line)),
+                            style: OutlinedButton.styleFrom(visualDensity: VisualDensity.compact, foregroundColor: C.ink, side: BorderSide(color: C.line)),
                             onPressed: () => social.declineRequest(t.id),
                             child: Text(tr('Delete')))),
                   ]),
@@ -213,7 +213,7 @@ class SuggestionCard extends StatelessWidget {
                 VerifiedName(t, size: 13),
                 const SizedBox(height: 2),
                 Text(going == null ? t.home : 'Going to ${going.name}',
-                    maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                    maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 11.5)),
               ]),
             ),
           ]),

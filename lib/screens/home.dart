@@ -68,7 +68,7 @@ class _HomeScreenState extends State<HomeScreen> {
             ),
 
             // Services marketplace
-            SectionHeader(tr('Book everything for your trip')),
+            SectionHeader(tr('Everything for your trip')),
             Padding(
               padding: const EdgeInsets.symmetric(horizontal: 12),
               child: Row(children: [
@@ -259,7 +259,7 @@ class _Header extends StatelessWidget {
           Row(children: [
             Container(
               padding: const EdgeInsets.all(2),
-              decoration: const BoxDecoration(shape: BoxShape.circle, border: Border.fromBorderSide(BorderSide(color: C.primary, width: 2))),
+              decoration: BoxDecoration(shape: BoxShape.circle, border: Border.fromBorderSide(BorderSide(color: C.primary, width: 2))),
               child: Avatar(context.read<AppState>().avatarSeed, name: name, radius: 18),
             ),
             const SizedBox(width: 10),
@@ -286,8 +286,8 @@ class _Header extends StatelessWidget {
                   top: -3,
                   child: Container(
                     padding: const EdgeInsets.all(4),
-                    decoration: const BoxDecoration(color: C.danger, shape: BoxShape.circle),
-                    child: Text('$unread', style: const TextStyle(color: C.on, fontSize: 9, fontWeight: FontWeight.w800)),
+                    decoration: BoxDecoration(color: C.danger, shape: BoxShape.circle),
+                    child: Text('$unread', style: TextStyle(color: C.on, fontSize: 9, fontWeight: FontWeight.w800)),
                   ),
                 ),
             ]),
@@ -302,14 +302,14 @@ class _Header extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
               decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.line)),
               child: Row(children: [
-                const Icon(Icons.search_rounded, color: C.muted, size: 18),
+                Icon(Icons.search_rounded, color: C.muted, size: 18),
                 const SizedBox(width: 10),
                 Expanded(child: Text(tr('Search places, hotels, guides'), style: TextStyle(color: C.muted, fontSize: 13))),
                 Container(
                   width: 40,
                   height: 40,
                   decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(12)),
-                  child: const Icon(Icons.search_rounded, color: C.on, size: 20),
+                  child: Icon(Icons.search_rounded, color: C.on, size: 20),
                 ),
               ]),
             ),
@@ -389,7 +389,7 @@ class _PlaceCard extends StatelessWidget {
               top: 14,
               child: Row(children: [
                 _tag(Row(mainAxisSize: MainAxisSize.min, children: [
-                  const Icon(Icons.star_rounded, color: C.star, size: 13),
+                  Icon(Icons.star_rounded, color: C.star, size: 13),
                   const SizedBox(width: 4),
                   // Same wording as everywhere else for places nobody has rated yet.
                   Text(p.rating > 0 ? '${p.rating}' : tr('New on ExploreHub'), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),
@@ -431,7 +431,7 @@ class _PlaceCard extends StatelessWidget {
                 width: 38,
                 height: 38,
                 decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(13)),
-                child: const Icon(Icons.arrow_outward_rounded, color: C.on, size: 20),
+                child: Icon(Icons.arrow_outward_rounded, color: C.on, size: 20),
               ),
             ),
           ]),

@@ -79,7 +79,7 @@ class _PlaceSafetyCardState extends State<PlaceSafetyCard> {
     return Panel(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.shield_rounded, color: C.primary, size: 20),
+          Icon(Icons.shield_rounded, color: C.primary, size: 20),
           const SizedBox(width: 8),
           Expanded(child: Text(tr('How safe is it?'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
           if (s != null)
@@ -93,7 +93,7 @@ class _PlaceSafetyCardState extends State<PlaceSafetyCard> {
         if (!_loaded)
           const LinearProgressIndicator(minHeight: 2)
         else if (s == null)
-          Text(tr('No safety ratings yet. Been here? Tell other travelers how safe it felt.'), style: const TextStyle(color: C.muted, fontSize: 13))
+          Text(tr('No safety ratings yet. Been here? Tell other travelers how safe it felt.'), style: TextStyle(color: C.muted, fontSize: 13))
         else ...[
           _bar('Overall', s.overall),
           _bar('For women', s.women),
@@ -110,7 +110,7 @@ class _PlaceSafetyCardState extends State<PlaceSafetyCard> {
             ]),
           ],
           const SizedBox(height: 8),
-          Text(trf('From {0} travelers. Ratings are personal experience, not an official advisory.', [s.ratings]), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+          Text(trf('From {0} travelers. Ratings are personal experience, not an official advisory.', [s.ratings]), style: TextStyle(color: C.muted, fontSize: 11.5)),
         ],
         const SizedBox(height: 8),
         Align(
@@ -157,7 +157,7 @@ class _RateSafetySheetState extends State<_RateSafetySheet> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(tr(label), style: const TextStyle(fontWeight: FontWeight.w600)),
-              if (hint != null) Text(tr(hint), style: const TextStyle(color: C.muted, fontSize: 11)),
+              if (hint != null) Text(tr(hint), style: TextStyle(color: C.muted, fontSize: 11)),
             ]),
           ),
           for (var i = 1; i <= 5; i++)
@@ -191,7 +191,7 @@ class _RateSafetySheetState extends State<_RateSafetySheet> {
           child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
             Text(trf('How safe did {0} feel?', [widget.place.name]), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
             const SizedBox(height: 4),
-            Text(tr('1 = unsafe, 5 = very safe. Your name is not shown with your rating.'), style: const TextStyle(color: C.muted, fontSize: 12)),
+            Text(tr('1 = unsafe, 5 = very safe. Your name is not shown with your rating.'), style: TextStyle(color: C.muted, fontSize: 12)),
             const SizedBox(height: 12),
             _stars('Overall *', _overall, (v) => setState(() => _overall = v)),
             _stars('For women', _women, (v) => setState(() => _women = v), hint: 'Skip if you are not sure'),

@@ -367,7 +367,7 @@ class _FeedVideoState extends State<FeedVideo> {
                 child: Align(
                   alignment: Alignment.bottomCenter,
                   child: VideoProgressIndicator(c,
-                      allowScrubbing: true, padding: const EdgeInsets.only(top: 10), colors: const VideoProgressColors(playedColor: C.primary, bufferedColor: Colors.white24, backgroundColor: Colors.white10)),
+                      allowScrubbing: true, padding: const EdgeInsets.only(top: 10), colors: VideoProgressColors(playedColor: C.glow, bufferedColor: Colors.white24, backgroundColor: Colors.white10)),
                 ),
               ),
             ),

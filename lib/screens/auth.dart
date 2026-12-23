@@ -4,7 +4,9 @@ import 'package:flutter/material.dart';
 import '../core/i18n.dart';
 import 'package:provider/provider.dart';
 import 'package:supabase_flutter/supabase_flutter.dart' show OAuthProvider, AuthException;
+import 'package:url_launcher/url_launcher.dart';
 
+import '../core/env.dart';
 import '../core/responsive.dart';
 import '../core/theme.dart';
 import '../data/backend.dart';
@@ -31,12 +33,11 @@ class WelcomeScreen extends StatelessWidget {
             maxWidth: 440,
             child: ListView(padding: const EdgeInsets.all(24), children: [
               const SizedBox(height: 56),
-              const Text('explorehub', textAlign: TextAlign.center, style: TextStyle(color: C.primary, fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -1)),
+              Text('explorehub', textAlign: TextAlign.center, style: TextStyle(color: C.primary, fontSize: 34, fontWeight: FontWeight.w800, letterSpacing: -1)),
               const SizedBox(height: 48),
               PrimaryButton('Log In', onPressed: () => go(context, const LoginScreen())),
               const SizedBox(height: 12),
               PrimaryButton('Sign Up', outlined: true, onPressed: () => go(context, const SignupScreen())),
-              const _OrDivider(),
               const SocialButtons(),
               const SizedBox(height: 16),
               Row(mainAxisAlignment: MainAxisAlignment.center, children: [
@@ -65,9 +66,45 @@ class _OrDivider extends StatelessWidget {
       );
 }
 
-/// Google, Apple and Facebook. Apple is required on iOS whenever other social logins are offered.
-class SocialButtons extends StatelessWidget {
+/// "By creating an account you agree…" with links to both documents.
+class LegalNote extends StatelessWidget {
+  const LegalNote({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    Widget link(String label, String url) => TextButton(
+          style: TextButton.styleFrom(visualDensity: VisualDensity.compact, textStyle: const TextStyle(fontSize: 12, fontWeight: FontWeight.w700)),
+          onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
+          child: Text(tr(label)),
+        );
+    return Column(children: [
+      Text(tr('By creating an account you agree to our Terms of Service and Privacy Policy.'), textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 11.5)),
+      Wrap(alignment: WrapAlignment.center, children: [link('Terms of Service', Env.termsUrl), link('Privacy Policy', Env.privacyUrl)]),
+    ]);
+  }
+}
+
+/// Google, Apple and Facebook. Only the ones switched on in Supabase are shown.
+/// Apple is required on iOS whenever other social logins are offered.
+class SocialButtons extends StatefulWidget {
   const SocialButtons({super.key});
+  @override
+  State<SocialButtons> createState() => _SocialButtonsState();
+}
+
+class _SocialButtonsState extends State<SocialButtons> {
+  static Set<String>? _known;
+  Set<String> _on = Backend.on ? (_known ?? const {}) : const {'google', 'apple', 'facebook'};
+
+  @override
+  void initState() {
+    super.initState();
+    if (!Backend.on || _known != null) return;
+    Backend.socialProviders().then((p) {
+      _known = p;
+      if (mounted) setState(() => _on = p);
+    }).catchError((_) {}); // offline: email sign-in stays available
+  }
 
   Future<void> _social(BuildContext c, OAuthProvider provider) async {
     if (!Backend.on) {
@@ -94,17 +131,19 @@ class SocialButtons extends StatelessWidget {
               style: OutlinedButton.styleFrom(
                 foregroundColor: C.ink,
                 backgroundColor: C.card,
-                side: const BorderSide(color: C.line),
+                side: BorderSide(color: C.line),
                 shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
               ),
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [icon, const SizedBox(width: 10), Text(tr(label))]),
             ),
           ),
         );
+    if (!_on.any(const {'google', 'apple', 'facebook'}.contains)) return const SizedBox.shrink();
     return Column(children: [
-      btn('Continue with Google', const Text('G', style: TextStyle(color: Color(0xFFDB4437), fontWeight: FontWeight.w800, fontSize: 20)), OAuthProvider.google),
-      btn('Continue with Apple', const Icon(Icons.apple, color: C.ink), OAuthProvider.apple),
-      btn('Continue with Facebook', const Icon(Icons.facebook, color: Color(0xFF1877F2)), OAuthProvider.facebook),
+      const _OrDivider(),
+      if (_on.contains('google')) btn('Continue with Google', const Text('G', style: TextStyle(color: Color(0xFFDB4437), fontWeight: FontWeight.w800, fontSize: 20)), OAuthProvider.google),
+      if (_on.contains('apple')) btn('Continue with Apple', Icon(Icons.apple, color: C.ink), OAuthProvider.apple),
+      if (_on.contains('facebook')) btn('Continue with Facebook', const Icon(Icons.facebook, color: Color(0xFF1877F2)), OAuthProvider.facebook),
     ]);
   }
 }
@@ -184,7 +223,6 @@ class _LoginScreenState extends State<LoginScreen> {
             ]),
             const SizedBox(height: 16),
             PrimaryButton(_busy ? 'Please wait...' : 'Log In', onPressed: _busy ? null : _submit),
-            const _OrDivider(),
             const SocialButtons(),
           ]),
         ),
@@ -274,9 +312,7 @@ class _SignupScreenState extends State<SignupScreen> {
             const SizedBox(height: 8),
             PrimaryButton(_busy ? 'Please wait...' : 'Create account', onPressed: _busy ? null : _submit),
             const SizedBox(height: 10),
-            Text(tr('By creating an account you agree to our Terms of Service and Privacy Policy.'),
-                textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 11.5)),
-            const _OrDivider(),
+            const LegalNote(),
             const SocialButtons(),
           ]),
         ),
@@ -436,7 +472,7 @@ class _OtpScreenState extends State<OtpScreen> {
               : widget.resetFlow
                   ? 'We sent a 6-digit code to ${widget.email}. Enter it below to set a new password. Check your spam folder if you do not see it.'
                   : 'We sent a 6-digit code to ${widget.email}. Enter it below to activate your account. Check your spam folder if you do not see it.',
-          style: const TextStyle(color: C.muted, fontSize: 13, height: 1.5),
+          style: TextStyle(color: C.muted, fontSize: 13, height: 1.5),
         ),
         const SizedBox(height: 32),
         TextField(
@@ -446,7 +482,7 @@ class _OtpScreenState extends State<OtpScreen> {
           keyboardType: TextInputType.number,
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 28, letterSpacing: 18, fontWeight: FontWeight.w500),
-          decoration: const InputDecoration(
+          decoration: InputDecoration(
             counterText: '',
             hintText: '------',
             filled: false,
@@ -458,7 +494,7 @@ class _OtpScreenState extends State<OtpScreen> {
         const SizedBox(height: 20),
         Center(
           child: _left > 0
-              ? Text(trf('Resend in {0}:{1}', [mm, ss]), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w500))
+              ? Text(trf('Resend in {0}:{1}', [mm, ss]), style: TextStyle(color: C.primary, fontWeight: FontWeight.w500))
               : TextButton(onPressed: _resend, child: Text(tr('Resend code'))),
         ),
         const SizedBox(height: 16),

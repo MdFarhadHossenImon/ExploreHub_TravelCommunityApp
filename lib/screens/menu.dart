@@ -16,6 +16,7 @@ import '../state/app_state.dart';
 import '../state/social_state.dart';
 import '../widgets/common.dart';
 import '../widgets/lang_switch.dart';
+import '../widgets/theme_switch.dart';
 import '../widgets/pull_refresh.dart';
 import '../widgets/social_widgets.dart';
 import 'bookings.dart';
@@ -95,7 +96,7 @@ class MenuScreen extends StatelessWidget {
                   Text(tr('See your traveler profile'), style: TextStyle(color: C.muted, fontSize: 12.5)),
                 ]),
               ),
-              const Icon(Icons.chevron_right_rounded, color: C.muted),
+              Icon(Icons.chevron_right_rounded, color: C.muted),
             ]),
           ),
           const SizedBox(height: 16),
@@ -113,7 +114,7 @@ class MenuScreen extends StatelessWidget {
                   Icon(it.$1, color: it.$2, size: 26),
                   const Spacer(),
                   Text(tr(it.$3), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                  if (it.$4 != null) Text(tr(it.$4!), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                  if (it.$4 != null) Text(tr(it.$4!), style: TextStyle(color: C.muted, fontSize: 11.5)),
                 ]),
               );
             },
@@ -148,7 +149,7 @@ class MenuScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                const Icon(Icons.translate_rounded, color: C.primary, size: 20),
+                Icon(Icons.translate_rounded, color: C.primary, size: 20),
                 const SizedBox(width: 8),
                 Text(tr('Language'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
               ]),
@@ -158,20 +159,33 @@ class MenuScreen extends StatelessWidget {
           ),
           const SizedBox(height: 16),
           Panel(
+            padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
+            child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              Row(children: [
+                Icon(Icons.contrast_rounded, color: C.primary, size: 20),
+                const SizedBox(width: 8),
+                Text(tr('Appearance'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
+              ]),
+              const SizedBox(height: 10),
+              const ThemeSwitch(),
+            ]),
+          ),
+          const SizedBox(height: 16),
+          Panel(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Column(children: [
               ListTile(
-                leading: const Icon(Icons.settings_rounded, color: C.muted),
+                leading: Icon(Icons.settings_rounded, color: C.muted),
                 title: Text(tr('Settings & privacy'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
-                trailing: const Icon(Icons.chevron_right_rounded, color: C.muted),
+                trailing: Icon(Icons.chevron_right_rounded, color: C.muted),
                 onTap: () => go(context, const ProfileScreen(standalone: true)),
               ),
               const Divider(height: 1),
               ListTile(
-                leading: const Icon(Icons.verified_user_rounded, color: C.muted),
+                leading: Icon(Icons.verified_user_rounded, color: C.muted),
                 title: Text(tr('Safety center'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
                 subtitle: Text(tr('Travel advisories, emergency numbers, report a user'), style: TextStyle(color: C.muted, fontSize: 12)),
-                trailing: const Icon(Icons.chevron_right_rounded, color: C.muted),
+                trailing: Icon(Icons.chevron_right_rounded, color: C.muted),
                 onTap: () => go(context, const SafetyCenterScreen()),
               ),
             ]),

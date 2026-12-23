@@ -83,9 +83,9 @@ class _AutoScrollToggle extends StatelessWidget {
             builder: (c, on, _) => Column(mainAxisSize: MainAxisSize.min, children: [
               const SizedBox(height: 8),
               SwitchListTile(
-                secondary: const Icon(Icons.swipe_up_rounded, color: C.primary),
+                secondary: Icon(Icons.swipe_up_rounded, color: C.primary),
                 title: Text(tr('Auto scroll'), style: const TextStyle(fontWeight: FontWeight.w700)),
-                subtitle: Text(tr('The next video starts when one ends'), style: const TextStyle(color: C.muted, fontSize: 12)),
+                subtitle: Text(tr('The next video starts when one ends'), style: TextStyle(color: C.muted, fontSize: 12)),
                 value: on,
                 activeColor: C.primary,
                 onChanged: (v) {
@@ -166,9 +166,9 @@ class _ReelState extends State<_Reel> {
                       tween: Tween(begin: 0, end: 1),
                       duration: const Duration(seconds: 8),
                       onEnd: () => widget.onEnded?.call(),
-                      builder: (c, v, _) => LinearProgressIndicator(value: v, minHeight: 3, color: C.primary, backgroundColor: Colors.white30),
+                      builder: (c, v, _) => LinearProgressIndicator(value: v, minHeight: 3, color: C.glow, backgroundColor: Colors.white30),
                     )
-                  : const LinearProgressIndicator(value: 0.4, minHeight: 3, color: C.primary, backgroundColor: Colors.white30),
+                  : LinearProgressIndicator(value: 0.4, minHeight: 3, color: C.glow, backgroundColor: Colors.white30),
             ),
           ),
         if (!_playing && !real) const Center(child: Icon(Icons.play_arrow_rounded, color: Colors.white, size: 84)),

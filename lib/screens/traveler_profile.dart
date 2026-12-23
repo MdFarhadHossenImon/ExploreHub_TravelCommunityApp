@@ -12,6 +12,7 @@ import '../data/social.dart';
 import '../state/app_state.dart';
 import '../state/social_state.dart';
 import '../widgets/common.dart';
+import '../widgets/safety_menu.dart';
 import 'guides.dart';
 import '../widgets/pull_refresh.dart';
 import '../widgets/social_widgets.dart';
@@ -85,7 +86,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     final wide = Bp.isWide(context);
     final w = MediaQuery.sizeOf(context).width;
 
-    final outline = OutlinedButton.styleFrom(foregroundColor: C.ink, side: const BorderSide(color: C.line), shape: const StadiumBorder());
+    final outline = OutlinedButton.styleFrom(foregroundColor: C.ink, side: BorderSide(color: C.line), shape: const StadiumBorder());
     // "Travel passport" header: rounded cover card, centred identity, stamp-style countries.
     final header = Padding(
       padding: EdgeInsets.fromLTRB(wide ? 24 : 12, 0, wide ? 24 : 12, 0),
@@ -103,13 +104,22 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
                   padding: const EdgeInsets.all(4),
                   decoration: BoxDecoration(
                     shape: BoxShape.circle,
-                    gradient: const LinearGradient(colors: [C.primary, Color(0xFFE5806F)]),
+                    gradient: LinearGradient(colors: [C.primary, Color(0xFFE5806F)]),
                     boxShadow: const [BoxShadow(color: Color(0x55000000), blurRadius: 18)],
                   ),
                   child: CircleAvatar(radius: wide ? 58 : 50, backgroundColor: C.bg, child: Avatar(t.seed, name: t.name, radius: wide ? 54 : 46)),
                 ),
               ),
               const Positioned(left: 4, top: 12, child: BackCircle()),
+              if (!isMe)
+                Positioned(
+                  right: 8,
+                  top: 16,
+                  child: Container(
+                    decoration: const BoxDecoration(color: Color(0x99132625), shape: BoxShape.circle),
+                    child: SafetyMenu(t, color: Colors.white, onBlocked: () => Navigator.of(context).maybePop()),
+                  ),
+                ),
             ]),
           ),
         ),
@@ -133,7 +143,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
             label: Text(tr('Get the Verified guide badge')),
           ),
         const SizedBox(height: 6),
-        Text('@${t.handle}  ·  ${t.home}', textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 13)),
+        Text('@${t.handle}  ·  ${t.home}', textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 13)),
         if (t.bio.isNotEmpty)
           Padding(
             padding: const EdgeInsets.fromLTRB(12, 10, 12, 0),
@@ -297,7 +307,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
           padding: const EdgeInsets.symmetric(horizontal: 4),
           child: Material(
             color: C.card,
-            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: const BorderSide(color: C.line)),
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16), side: BorderSide(color: C.line)),
             clipBehavior: Clip.antiAlias,
             child: InkWell(
               onTap: onTap,
@@ -305,7 +315,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
                 padding: const EdgeInsets.symmetric(vertical: 10),
                 child: Column(children: [
                   Text(v, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
-                  Text(tr(l), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                  Text(tr(l), style: TextStyle(color: C.muted, fontSize: 11.5)),
                 ]),
               ),
             ),
@@ -353,7 +363,7 @@ class _FollowListScreenState extends State<FollowListScreen> {
                       ListTile(
                         leading: Avatar(t.seed, name: t.name, radius: 22),
                         title: Text(t.name, style: const TextStyle(fontWeight: FontWeight.w600)),
-                        subtitle: t.home.trim().isEmpty ? null : Text(t.home, style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                        subtitle: t.home.trim().isEmpty ? null : Text(t.home, style: TextStyle(color: C.muted, fontSize: 12.5)),
                         onTap: () => go(context, TravelerProfileScreen(traveler: t)),
                       ),
                   ]),
