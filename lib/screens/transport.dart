@@ -73,7 +73,7 @@ Widget _linkButton(BuildContext context, String label, String url, {bool primary
         height: 44,
         child: primary
             ? FilledButton.icon(style: FilledButton.styleFrom(backgroundColor: C.primary), onPressed: () => openLink(context, url), icon: Icon(icon, size: 18), label: Text(tr(label)))
-            : OutlinedButton.icon(style: OutlinedButton.styleFrom(side: const BorderSide(color: C.line)), onPressed: () => openLink(context, url), icon: Icon(icon, size: 18), label: Text(tr(label))),
+            : OutlinedButton.icon(style: OutlinedButton.styleFrom(side: BorderSide(color: C.line)), onPressed: () => openLink(context, url), icon: Icon(icon, size: 18), label: Text(tr(label))),
       ),
     );
 
@@ -87,7 +87,7 @@ Widget _dateField(BuildContext context, DateTime d, ValueChanged<DateTime> on) =
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: C.line)),
         child: Row(children: [
-          const Icon(Icons.calendar_month_rounded, color: C.muted, size: 20),
+          Icon(Icons.calendar_month_rounded, color: C.muted, size: 20),
           const SizedBox(width: 10),
           Text(fmtDate(d)),
         ]),
@@ -143,7 +143,7 @@ class _FlightSearchState extends State<_FlightSearch> {
   }
 
   Widget _airportField(String label, Airport? v, ValueChanged<Airport> on) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(tr(label), style: const TextStyle(fontSize: 12, color: C.muted)),
+        Text(tr(label), style: TextStyle(fontSize: 12, color: C.muted)),
         const SizedBox(height: 4),
         Autocomplete<Airport>(
           key: ValueKey('$label-${v?.iata}'),
@@ -162,7 +162,7 @@ class _FlightSearchState extends State<_FlightSearch> {
                   for (final a in opts)
                     ListTile(
                       dense: true,
-                      leading: Text(a.iata, style: const TextStyle(fontWeight: FontWeight.w800, color: C.primary)),
+                      leading: Text(a.iata, style: TextStyle(fontWeight: FontWeight.w800, color: C.primary)),
                       title: Text(a.city.isEmpty ? a.name : a.city),
                       subtitle: Text('${a.name} · ${a.country}', maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11.5)),
                       onTap: () => select(a),
@@ -203,7 +203,7 @@ class _FlightSearchState extends State<_FlightSearch> {
                 _from = _to;
                 _to = x;
               }),
-              icon: const Icon(Icons.swap_vert_rounded, color: C.primary),
+              icon: Icon(Icons.swap_vert_rounded, color: C.primary),
             ),
           ),
           _airportField('To', _to, (a) => _to = a),
@@ -216,7 +216,7 @@ class _FlightSearchState extends State<_FlightSearch> {
               child: Row(children: [
                 IconButton(visualDensity: VisualDensity.compact, onPressed: _pax > 1 ? () => setState(() => _pax--) : null, icon: const Icon(Icons.remove_rounded, size: 18)),
                 Text('$_pax', style: const TextStyle(fontWeight: FontWeight.w700)),
-                const Icon(Icons.person_rounded, size: 16, color: C.muted),
+                Icon(Icons.person_rounded, size: 16, color: C.muted),
                 IconButton(visualDensity: VisualDensity.compact, onPressed: _pax < 9 ? () => setState(() => _pax++) : null, icon: const Icon(Icons.add_rounded, size: 18)),
               ]),
             ),
@@ -237,13 +237,13 @@ class _FlightSearchState extends State<_FlightSearch> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(child: Text(_from!.iata, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800))),
-              const Icon(Icons.flight_rounded, color: C.primary),
+              Icon(Icons.flight_rounded, color: C.primary),
               Expanded(child: Text(_to!.iata, textAlign: TextAlign.right, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800))),
             ]),
             Row(children: [
-              Expanded(child: Text(_from!.name, style: const TextStyle(color: C.muted, fontSize: 11.5))),
+              Expanded(child: Text(_from!.name, style: TextStyle(color: C.muted, fontSize: 11.5))),
               const SizedBox(width: 12),
-              Expanded(child: Text(_to!.name, textAlign: TextAlign.right, style: const TextStyle(color: C.muted, fontSize: 11.5))),
+              Expanded(child: Text(_to!.name, textAlign: TextAlign.right, style: TextStyle(color: C.muted, fontSize: 11.5))),
             ]),
             const Divider(height: 24),
             Wrap(spacing: 18, runSpacing: 6, children: [
@@ -340,7 +340,7 @@ class _GroundSearchState extends State<_GroundSearch> {
     final st = _stations;
     return Expanded(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(tr(label), style: const TextStyle(fontSize: 12, color: C.muted)),
+        Text(tr(label), style: TextStyle(fontSize: 12, color: C.muted)),
         const SizedBox(height: 4),
         DropdownButtonFormField<String>(
           value: st.contains(v) ? v : null,
@@ -359,7 +359,7 @@ class _GroundSearchState extends State<_GroundSearch> {
 
   @override
   Widget build(BuildContext context) {
-    if (_loading) return const Center(child: CircularProgressIndicator(color: C.primary));
+    if (_loading) return Center(child: CircularProgressIndicator(color: C.primary));
     final trains = _trains.where((t) => t.line.contains(_from) && t.line.contains(_to)).toList();
     final buses = _buses.where((b) => b.routes.contains(_from) && b.routes.contains(_to)).toList();
     final hits = _train ? trains.length : buses.length;
@@ -376,7 +376,7 @@ class _GroundSearchState extends State<_GroundSearch> {
                 _from = _to;
                 _to = x;
               }),
-              icon: const Icon(Icons.swap_horiz_rounded, color: C.primary),
+              icon: Icon(Icons.swap_horiz_rounded, color: C.primary),
             ),
             _drop('To', _to, (v) => _to = v),
           ]),
@@ -468,13 +468,13 @@ class _TrainCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.train_rounded, color: C.primary, size: 20),
+          Icon(Icons.train_rounded, color: C.primary, size: 20),
           const SizedBox(width: 8),
           Expanded(child: Text(t.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
           Container(
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
             decoration: BoxDecoration(color: C.primary.withValues(alpha: .15), borderRadius: BorderRadius.circular(8)),
-            child: Text('No. ${t.number}', style: const TextStyle(color: C.primary, fontSize: 11.5, fontWeight: FontWeight.w700)),
+            child: Text('No. ${t.number}', style: TextStyle(color: C.primary, fontSize: 11.5, fontWeight: FontWeight.w700)),
           ),
         ]),
         const SizedBox(height: 8),
@@ -486,7 +486,7 @@ class _TrainCard extends StatelessWidget {
             if (between == 0) 'no listed stops in between' else '$between main stop${between == 1 ? '' : 's'} on the way',
             if (t.note != null) t.note!,
           ].join('  ·  '),
-          style: const TextStyle(color: C.muted, fontSize: 11.5),
+          style: TextStyle(color: C.muted, fontSize: 11.5),
         ),
       ]),
     );
@@ -500,16 +500,16 @@ class _BusCard extends StatelessWidget {
   Widget build(BuildContext context) => _card(
         margin: const EdgeInsets.only(bottom: 12),
         child: Row(children: [
-          const Icon(Icons.directions_bus_rounded, color: C.primary),
+          Icon(Icons.directions_bus_rounded, color: C.primary),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(b.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               const SizedBox(height: 3),
-              Text('${b.ac ? 'AC coaches  ·  ' : ''}Also runs to ${b.routes.take(6).join(', ')}', style: const TextStyle(color: C.muted, fontSize: 11.5), maxLines: 2, overflow: TextOverflow.ellipsis),
+              Text('${b.ac ? 'AC coaches  ·  ' : ''}Also runs to ${b.routes.take(6).join(', ')}', style: TextStyle(color: C.muted, fontSize: 11.5), maxLines: 2, overflow: TextOverflow.ellipsis),
             ]),
           ),
-          if (b.website != null) IconButton(tooltip: tr('Website'), onPressed: () => openLink(context, b.website!), icon: const Icon(Icons.language_rounded, color: C.primary)),
+          if (b.website != null) IconButton(tooltip: tr('Website'), onPressed: () => openLink(context, b.website!), icon: Icon(Icons.language_rounded, color: C.primary)),
         ]),
       );
 }

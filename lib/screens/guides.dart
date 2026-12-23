@@ -120,7 +120,7 @@ class _GuidesScreenState extends State<GuidesScreen> {
           if (c != null && local.isEmpty && list.isNotEmpty)
             Padding(
               padding: const EdgeInsets.only(bottom: 12),
-              child: Text('No guides listed in $c yet. Showing guides in other countries.', style: const TextStyle(color: C.muted, fontSize: 12.5)),
+              child: Text('No guides listed in $c yet. Showing guides in other countries.', style: TextStyle(color: C.muted, fontSize: 12.5)),
             ),
           if (shown.isEmpty)
             const EmptyState(Icons.badge_rounded, 'No guides yet', 'Local guides who sign up appear here. Know your area well? Become the first guide.')
@@ -157,7 +157,7 @@ class _BecomeGuideCard extends StatelessWidget {
               g == null
                   ? 'Sign up with a few details. Add documents later to get verified.'
                   : (g.verified ? 'Travelers see the Verified guide badge.' : 'Submit your documents to get the Verified badge.'),
-              style: const TextStyle(color: C.muted, fontSize: 12),
+              style: TextStyle(color: C.muted, fontSize: 12),
             ),
           ]),
         ),
@@ -203,7 +203,7 @@ class _GuideCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(g.name, style: const TextStyle(fontWeight: FontWeight.w600)),
                 const SizedBox(height: 2),
-                Text('${g.base}${g.years > 0 ? '  ·  ${g.years} years' : ''}', style: const TextStyle(fontSize: 12, color: C.muted)),
+                Text('${g.base}${g.years > 0 ? '  ·  ${g.years} years' : ''}', style: TextStyle(fontSize: 12, color: C.muted)),
                 const SizedBox(height: 4),
                 Wrap(spacing: 8, runSpacing: 4, crossAxisAlignment: WrapCrossAlignment.center, children: [
                   GuideBadge(g),
@@ -212,7 +212,7 @@ class _GuideCard extends StatelessWidget {
               ]),
             ),
             Column(crossAxisAlignment: CrossAxisAlignment.end, children: [
-              Text(money(g.pricePerDay), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 17, color: C.primary)),
+              Text(money(g.pricePerDay), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 17, color: C.primary)),
               Text(tr('per day'), style: TextStyle(fontSize: 10.5, color: C.muted)),
             ]),
           ]),
@@ -222,7 +222,7 @@ class _GuideCard extends StatelessWidget {
           ],
           if (g.bio.isNotEmpty) ...[
             const SizedBox(height: 8),
-            Text(g.bio, style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.5)),
+            Text(g.bio, style: TextStyle(fontSize: 12.5, color: C.muted, height: 1.5)),
           ],
           const SizedBox(height: 10),
           Text(trf('Speaks {0}', [g.languages.join(', ')]), style: const TextStyle(fontSize: 11.5)),
@@ -432,13 +432,13 @@ class _GuideVerifyScreenState extends State<GuideVerifyScreen> {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: d == null ? C.line : const Color(0xFF2EB67D))),
             child: Row(children: [
               d == null
-                  ? const Icon(Icons.upload_file_rounded, color: C.muted)
+                  ? Icon(Icons.upload_file_rounded, color: C.muted)
                   : ClipRRect(borderRadius: BorderRadius.circular(6), child: Image.memory(d.bytes, width: 40, height: 40, fit: BoxFit.cover)),
               const SizedBox(width: 12),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text('$label${required ? ' *' : ''}', style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 13.5)),
-                  Text(d?.name ?? hint ?? tr('Tap to add a clear photo or scan'), style: const TextStyle(color: C.muted, fontSize: 11.5), overflow: TextOverflow.ellipsis),
+                  Text(d?.name ?? hint ?? tr('Tap to add a clear photo or scan'), style: TextStyle(color: C.muted, fontSize: 11.5), overflow: TextOverflow.ellipsis),
                 ]),
               ),
               Icon(d == null ? Icons.add_rounded : Icons.check_circle_rounded, color: d == null ? C.muted : const Color(0xFF2EB67D)),
@@ -630,7 +630,7 @@ class _GuideReviewScreenState extends State<GuideReviewScreen> {
   Widget build(BuildContext context) => ScreenScaffold(
         title: tr('Guide verification'),
         body: _apps == null
-            ? const Center(child: CircularProgressIndicator(color: C.primary))
+            ? Center(child: CircularProgressIndicator(color: C.primary))
             : _apps!.isEmpty
                 ? const EmptyState(Icons.inbox_rounded, 'No pending requests', 'New guide verification requests show up here.')
                 : ListView(padding: const EdgeInsets.all(16), children: [
@@ -705,7 +705,7 @@ class _ReviewDetailState extends State<_ReviewDetail> {
     Widget kv(String k, Object? v) => Padding(
           padding: const EdgeInsets.only(bottom: 6),
           child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-            SizedBox(width: 120, child: Text(tr(k), style: const TextStyle(color: C.muted, fontSize: 12.5))),
+            SizedBox(width: 120, child: Text(tr(k), style: TextStyle(color: C.muted, fontSize: 12.5))),
             Expanded(child: Text('${v ?? '-'}', style: const TextStyle(fontSize: 13))),
           ]),
         );

@@ -168,7 +168,7 @@ class _Summary extends StatelessWidget {
               Icon(i, color: C.primary, size: 20),
               const SizedBox(height: 4),
               Text(tr(big), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              Text(tr(small), style: const TextStyle(color: C.muted, fontSize: 11)),
+              Text(tr(small), style: TextStyle(color: C.muted, fontSize: 11)),
             ]),
           ),
         );
@@ -213,7 +213,7 @@ class _StopNode extends StatelessWidget {
             padding: EdgeInsets.symmetric(vertical: big ? 8 : 4),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.center, children: [
               Text(s['name'] as String, style: TextStyle(fontWeight: big ? FontWeight.w800 : FontWeight.w600, fontSize: big ? 15 : 13.5)),
-              if ((s['sub'] as String? ?? '').isNotEmpty) Text(s['sub'] as String, style: const TextStyle(color: C.muted, fontSize: 11.5), maxLines: 1, overflow: TextOverflow.ellipsis),
+              if ((s['sub'] as String? ?? '').isNotEmpty) Text(s['sub'] as String, style: TextStyle(color: C.muted, fontSize: 11.5), maxLines: 1, overflow: TextOverflow.ellipsis),
             ]),
           ),
         ),
@@ -262,7 +262,7 @@ class _LegEdge extends StatelessWidget {
                 const SizedBox(width: 8),
                 Text(tr(label), style: const TextStyle(fontWeight: FontWeight.w700)),
                 const Spacer(),
-                Text('≈ ${_dur(l['min'] as num)}', style: const TextStyle(fontWeight: FontWeight.w800, color: C.primary)),
+                Text('≈ ${_dur(l['min'] as num)}', style: TextStyle(fontWeight: FontWeight.w800, color: C.primary)),
               ]),
               const SizedBox(height: 4),
               Text(
@@ -271,7 +271,7 @@ class _LegEdge extends StatelessWidget {
                   if (roads.isNotEmpty) 'via ${roads.join(', ')}',
                   if (l['car'] != null) 'by car ≈ ${_dur(l['car'] as num)}',
                 ].join('  ·  '),
-                style: const TextStyle(color: C.muted, fontSize: 11.5),
+                style: TextStyle(color: C.muted, fontSize: 11.5),
               ),
               if (showTickets && (mode == 'flight' || mode == 'bus')) ...[
                 const SizedBox(height: 8),
@@ -329,7 +329,7 @@ class _OriginPickerState extends State<_OriginPicker> {
                 child: ListView(children: [
                   for (final o in _res)
                     ListTile(
-                      leading: const Icon(Icons.location_city_rounded, color: C.primary),
+                      leading: Icon(Icons.location_city_rounded, color: C.primary),
                       title: Text(o.name),
                       subtitle: Text(o.country),
                       onTap: () => Navigator.pop(context, o),

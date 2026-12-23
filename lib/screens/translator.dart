@@ -194,7 +194,7 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
             for (final l in [..._langs]..sort((a, b) => a.name.compareTo(b.name)))
               ListTile(
                 title: Text(l.label),
-                trailing: l.code == current.code ? const Icon(Icons.check_rounded, color: C.primary) : null,
+                trailing: l.code == current.code ? Icon(Icons.check_rounded, color: C.primary) : null,
                 onTap: () => Navigator.pop(c, l),
               ),
           ]),
@@ -209,7 +209,7 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
           },
           style: OutlinedButton.styleFrom(
             foregroundColor: C.ink,
-            side: const BorderSide(color: C.line),
+            side: BorderSide(color: C.line),
             padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 12),
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
           ),
@@ -241,7 +241,7 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
         ),
         const SizedBox(height: 6),
         Text(on ? tr('Listening…') : trf('Speak {0}', [lang.label]),
-            textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: C.muted)),
+            textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: C.muted)),
       ]),
     );
   }
@@ -261,20 +261,20 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Text(t.said, style: const TextStyle(color: C.muted, fontSize: 13)),
+                  Text(t.said, style: TextStyle(color: C.muted, fontSize: 13)),
                   const SizedBox(height: 4),
                   SelectableText(t.translated, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
                 ]),
               ),
               Column(children: [
-                IconButton(tooltip: tr('Listen'), onPressed: () => _speak(t.translated, t.toLang), icon: const Icon(Icons.volume_up_rounded, color: C.primary)),
+                IconButton(tooltip: tr('Listen'), onPressed: () => _speak(t.translated, t.toLang), icon: Icon(Icons.volume_up_rounded, color: C.primary)),
                 IconButton(
                   tooltip: tr('Copy'),
                   onPressed: () {
                     Clipboard.setData(ClipboardData(text: t.translated));
                     toast(context, 'Copied');
                   },
-                  icon: const Icon(Icons.copy_rounded, size: 18, color: C.muted),
+                  icon: Icon(Icons.copy_rounded, size: 18, color: C.muted),
                 ),
               ]),
             ]),
@@ -313,7 +313,7 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
                               _me = _them;
                               _them = t;
                             }),
-                    icon: const Icon(Icons.swap_horiz_rounded, color: C.primary),
+                    icon: Icon(Icons.swap_horiz_rounded, color: C.primary),
                   ),
                   _langBtn(_them, (v) => _them = v),
                 ]),
@@ -324,14 +324,14 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(24),
                           child: Column(mainAxisSize: MainAxisSize.min, children: [
-                            const Icon(Icons.record_voice_over_rounded, size: 48, color: C.muted),
+                            Icon(Icons.record_voice_over_rounded, size: 48, color: C.muted),
                             const SizedBox(height: 10),
                             Text(tr('Tap a mic and speak. The translation is shown and read out loud in the other language.'),
-                                textAlign: TextAlign.center, style: const TextStyle(color: C.muted)),
+                                textAlign: TextAlign.center, style: TextStyle(color: C.muted)),
                             if (!_sttOk) ...[
                               const SizedBox(height: 8),
                               Text(tr('Voice input needs Chrome, Edge or Safari and microphone access. You can also type below.'),
-                                  textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 12)),
+                                  textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 12)),
                             ],
                           ]),
                         ),
@@ -343,7 +343,7 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
                             alignment: _listeningMine == false ? Alignment.centerLeft : Alignment.centerRight,
                             child: Padding(
                               padding: const EdgeInsets.only(bottom: 10),
-                              child: Text(_partial, style: const TextStyle(color: C.muted, fontStyle: FontStyle.italic)),
+                              child: Text(_partial, style: TextStyle(color: C.muted, fontStyle: FontStyle.italic)),
                             ),
                           ),
                       ]),
@@ -363,7 +363,7 @@ class _TranslatorScreenState extends State<TranslatorScreen> {
                       decoration: InputDecoration(
                         hintText: trf('Or type in {0}', [_me.label]),
                         isDense: true,
-                        suffixIcon: IconButton(onPressed: _send, icon: const Icon(Icons.send_rounded, color: C.primary)),
+                        suffixIcon: IconButton(onPressed: _send, icon: Icon(Icons.send_rounded, color: C.primary)),
                       ),
                     ),
                   ]),

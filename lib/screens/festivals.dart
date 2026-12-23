@@ -154,7 +154,7 @@ class _FestivalsScreenState extends State<FestivalsScreen> {
                 if (keys.isEmpty)
                   Padding(
                     padding: const EdgeInsets.all(30),
-                    child: Text(tr('No festivals in this period yet.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted)),
+                    child: Text(tr('No festivals in this period yet.'), textAlign: TextAlign.center, style: TextStyle(color: C.muted)),
                   ),
                 for (final k in keys) ...[
                   Padding(
@@ -165,7 +165,7 @@ class _FestivalsScreenState extends State<FestivalsScreen> {
                 ],
                 const SizedBox(height: 8),
                 Text(tr('Dates marked "about" follow the moon or local calendars and can move by a day or two. Check locally before you book.'),
-                    style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                    style: TextStyle(color: C.muted, fontSize: 11.5)),
               ]),
             ),
     );
@@ -202,8 +202,8 @@ class FestivalCard extends StatelessWidget {
           padding: const EdgeInsets.symmetric(vertical: 8),
           decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(14)),
           child: Column(children: [
-            Text('${f.starts.day}', style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: C.primary)),
-            Text(tr(_mo[f.starts.month - 1]), style: const TextStyle(fontSize: 11.5, color: C.muted)),
+            Text('${f.starts.day}', style: TextStyle(fontWeight: FontWeight.w900, fontSize: 20, color: C.primary)),
+            Text(tr(_mo[f.starts.month - 1]), style: TextStyle(fontSize: 11.5, color: C.muted)),
           ]),
         ),
         const SizedBox(width: 12),
@@ -217,7 +217,7 @@ class FestivalCard extends StatelessWidget {
             const SizedBox(height: 3),
             Text(
               [f.city, f.country].whereType<String>().join(', '),
-              style: const TextStyle(color: C.muted, fontSize: 12),
+              style: TextStyle(color: C.muted, fontSize: 12),
             ),
             const SizedBox(height: 3),
             Wrap(spacing: 6, runSpacing: 4, children: [
@@ -314,14 +314,14 @@ class _FestivalStripState extends State<FestivalStrip> {
               decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(18), border: Border.all(color: C.line)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  const Icon(Icons.celebration_rounded, size: 16, color: C.primary),
+                  Icon(Icons.celebration_rounded, size: 16, color: C.primary),
                   const SizedBox(width: 6),
-                  Expanded(child: Text(f.approx ? '${tr('about')} ${festivalDates(f)}' : festivalDates(f), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.primary, fontSize: 11.5, fontWeight: FontWeight.w700))),
+                  Expanded(child: Text(f.approx ? '${tr('about')} ${festivalDates(f)}' : festivalDates(f), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.primary, fontSize: 11.5, fontWeight: FontWeight.w700))),
                 ]),
                 const SizedBox(height: 6),
                 Text(f.title, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 13.5)),
                 const Spacer(),
-                Text([f.city, f.country].whereType<String>().join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                Text([f.city, f.country].whereType<String>().join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 11.5)),
               ]),
             ),
           );

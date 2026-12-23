@@ -1,5 +1,3 @@
-import 'dart:math';
-
 import 'package:flutter/material.dart';
 import '../core/i18n.dart';
 import 'package:provider/provider.dart';
@@ -53,13 +51,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
   int _step = 0;
   int _adults = 1, _children = 0;
   DateTime? _start, _end;
-  String _payment = 'Mastercard';
   final _name = TextEditingController();
   final _phone = TextEditingController();
-  final _promo = TextEditingController();
   BookingOption? _option;
-  double _discount = 0;
-  String? _promoMsg;
   Booking? _done;
 
   BookingDraft get d => widget.draft;
@@ -72,9 +66,7 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
   }
 
   double get _pax => _adults + _children * 0.5;
-  double get _subtotal => (_option?.price ?? d.unitPrice) * _pax;
-  double get _fee => _subtotal * 0.05;
-  double get _total => _subtotal + _fee - _subtotal * _discount;
+  double get _total => (_option?.price ?? d.unitPrice) * _pax;
 
   String get _title => _step == 0 ? 'Reservation' : _step == 1 ? (d.type == 'tour' || d.type == 'hotel' ? 'Select Room' : d.type == 'guide' ? 'Choose Package' : 'Select Class') : 'Order Detail';
 
@@ -116,26 +108,13 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
     }
   }
 
-  void _applyPromo() {
-    final code = _promo.text.trim().toUpperCase();
-    setState(() {
-      if (code == 'EXPLORE10') {
-        _discount = 0.10;
-        _promoMsg = '10% off applied';
-      } else {
-        _discount = 0;
-        _promoMsg = 'Code not valid. Try EXPLORE10';
-      }
-    });
-  }
-
   @override
   Widget build(BuildContext context) {
     if (_done != null) return _success(_done!);
     return ScreenScaffold(
       title: _title,
       onBack: () => _step == 0 ? Navigator.pop(context) : setState(() => _step--),
-      bottom: PrimaryButton(_step == 2 ? 'Confirm and pay ${money(_total)}' : 'Next', onPressed: _step == 2 ? _confirm : _next),
+      bottom: PrimaryButton(_step == 2 ? 'Save this plan' : 'Next', onPressed: _step == 2 ? _confirm : _next),
       body: ListView(padding: const EdgeInsets.all(16), children: [
         StepBar(_step),
         const SizedBox(height: 18),
@@ -161,10 +140,10 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
               Row(children: [
                 Icon(modeIcon(d.type), size: 13, color: C.primary),
                 const SizedBox(width: 4),
-                Expanded(child: Text(d.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11.5, color: C.muted))),
+                Expanded(child: Text(d.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: C.muted))),
               ]),
               const SizedBox(height: 3),
-              Text('${money(_option?.price ?? d.unitPrice)}/person', style: const TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
+              Text('${money(_option?.price ?? d.unitPrice)}/person', style: TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
             ]),
           ),
         ]),
@@ -189,47 +168,11 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
           ],
         ]),
         const SizedBox(height: 14),
-        Text(tr('Payment method'), style: TextStyle(fontSize: 13, color: C.muted)),
-        const SizedBox(height: 6),
-        InkWell(
-          borderRadius: BorderRadius.circular(12),
-          onTap: () => showModalBottomSheet(
-            context: context,
-            builder: (c) => SafeArea(
-              child: Column(mainAxisSize: MainAxisSize.min, children: [
-                for (final m in ['Mastercard', 'Visa', 'bKash', 'Nagad', 'Pay at arrival'])
-                  ListTile(
-                    leading: Icon(m == 'Pay at arrival' ? Icons.payments_outlined : Icons.credit_card_rounded),
-                    title: Text(tr(m)),
-                    trailing: m == _payment ? const Icon(Icons.check_rounded, color: C.primary) : null,
-                    onTap: () {
-                      setState(() => _payment = m);
-                      Navigator.pop(c);
-                    },
-                  ),
-              ]),
-            ),
-          ),
-          child: Container(
-            padding: const EdgeInsets.all(14),
-            decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(12), border: Border.all(color: C.line)),
-            child: Row(children: [
-              const Icon(Icons.credit_card_rounded, color: C.muted),
-              const SizedBox(width: 10),
-              Expanded(child: Text(_payment)),
-              const Icon(Icons.chevron_right_rounded, color: C.muted),
-            ]),
-          ),
-        ),
-        const SizedBox(height: 18),
-        Text(tr('Note'), style: TextStyle(fontWeight: FontWeight.w600)),
-        const SizedBox(height: 6),
-        const Text('- Free for children under 3 years old\n- Free date change up to 48 hours before departure',
-            style: TextStyle(color: C.muted, fontSize: 12.5, height: 1.6)),
+        const PlanNotice(),
       ];
 
   Widget _dateBox(String label, DateTime? v, VoidCallback onTap) => Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-        Text(tr(label), style: const TextStyle(fontSize: 13, color: C.muted)),
+        Text(tr(label), style: TextStyle(fontSize: 13, color: C.muted)),
         const SizedBox(height: 6),
         InkWell(
           borderRadius: BorderRadius.circular(12),
@@ -265,9 +208,9 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 4),
                         child: Row(children: [
-                          const Icon(Icons.check_rounded, size: 14, color: C.ok),
+                          Icon(Icons.check_rounded, size: 14, color: C.ok),
                           const SizedBox(width: 6),
-                          Text(line, style: const TextStyle(fontSize: 12, color: C.muted)),
+                          Text(line, style: TextStyle(fontSize: 12, color: C.muted)),
                         ]),
                       ),
                   ]),
@@ -292,7 +235,7 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
       );
 
   List<Widget> _stepThree() => [
-        Text(tr('Book ticket'), style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
+        Text(tr('Your plan'), style: TextStyle(fontWeight: FontWeight.w600, fontSize: 16)),
         const SizedBox(height: 10),
         Container(
           padding: const EdgeInsets.all(16),
@@ -303,50 +246,37 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
             _row('Option', _option?.name ?? '-'),
             _row('Traveler', _name.text),
             _row('Passengers', '$_adults adult${_adults > 1 ? 's' : ''}${_children > 0 ? ', $_children child' : ''}'),
-            _row('Payment', _payment),
             const Divider(height: 24),
-            _row('Price', '${money(_option?.price ?? d.unitPrice)} x ${_pax % 1 == 0 ? _pax.toInt() : _pax}'),
-            _row('Apps fee', '5%'),
-            if (_discount > 0) _row('Promo', '-${money(_subtotal * _discount)}', color: C.ok),
-            Row(children: [
-              Expanded(child: TextField(controller: _promo, decoration: InputDecoration(hintText: tr('Promo code'), isDense: true))),
-              const SizedBox(width: 8),
-              TextButton(onPressed: _applyPromo, child: Text(tr('Apply'))),
-            ]),
-            if (_promoMsg != null)
-              Align(alignment: Alignment.centerLeft, child: Padding(
-                padding: const EdgeInsets.only(top: 4),
-                child: Text(_promoMsg!, style: TextStyle(fontSize: 11.5, color: _discount > 0 ? C.ok : C.danger)),
-              )),
+            _row('Estimated price', '${money(_option?.price ?? d.unitPrice)} x ${_pax % 1 == 0 ? _pax.toInt() : _pax}'),
             const Divider(height: 24),
-            _row('Total price', money(_total), bold: true, color: C.primary),
+            _row('Estimated total', money(_total), bold: true, color: C.primary),
           ]),
         ),
+        const SizedBox(height: 12),
+        const PlanNotice(),
       ];
 
   Widget _success(Booking b) => ScreenScaffold(
-        title: tr('Booking confirmed'),
+        title: tr('Plan saved'),
         onBack: () => openTab(context, 3),
-        bottom: Row(children: [
-          Expanded(child: PrimaryButton('Download Ticket', onPressed: () => toast(context, tr('Ticket saved (demo)')))),
-          const SizedBox(width: 12),
-          Expanded(child: PrimaryButton('Back Home', outlined: true, onPressed: () => openTab(context, 1))),
-        ]),
+        bottom: PrimaryButton('See my trips', onPressed: () => openTab(context, 3)),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const StepBar(2),
           const SizedBox(height: 20),
-          const Icon(Icons.check_circle_rounded, color: C.ok, size: 64),
+          Icon(Icons.check_circle_rounded, color: C.ok, size: 64),
           const SizedBox(height: 8),
-          Center(child: Text(tr('You are all set!'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600))),
+          Center(child: Text(tr('Saved to your trips'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600))),
           const SizedBox(height: 4),
-          Center(child: Text('Reference ${b.ref}', style: const TextStyle(color: C.muted))),
+          Center(child: Text(trf('Plan no. {0}', [b.ref]), style: TextStyle(color: C.muted))),
           const SizedBox(height: 18),
           TicketCard(booking: b),
+          const SizedBox(height: 12),
+          const PlanNotice(),
         ]),
       );
 }
 
-/// Ticket with a pseudo-QR block. Replace FakeQr with the `qr_flutter` package for real codes.
+/// Summary of a saved plan.
 class TicketCard extends StatelessWidget {
   final Booking booking;
   const TicketCard({super.key, required this.booking});
@@ -360,10 +290,10 @@ class TicketCard extends StatelessWidget {
             Icon(modeIcon(booking.type), color: C.primary),
             const SizedBox(width: 10),
             Expanded(child: Text(booking.title, style: const TextStyle(fontWeight: FontWeight.w600))),
-            Text(money(booking.amount), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
+            Text(money(booking.amount), style: TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
           ]),
           const SizedBox(height: 6),
-          Align(alignment: Alignment.centerLeft, child: Text(booking.location, style: const TextStyle(color: C.muted, fontSize: 12.5))),
+          Align(alignment: Alignment.centerLeft, child: Text(booking.location, style: TextStyle(color: C.muted, fontSize: 12.5))),
           const Divider(height: 24),
           Row(mainAxisAlignment: MainAxisAlignment.spaceBetween, children: [
             Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -376,40 +306,25 @@ class TicketCard extends StatelessWidget {
             ]),
           ]),
           const SizedBox(height: 16),
-          FakeQr(booking.ref),
-          const SizedBox(height: 6),
-          Text(booking.ref, style: const TextStyle(letterSpacing: 2, color: C.muted, fontSize: 12)),
+          Text(booking.ref, style: TextStyle(letterSpacing: 2, color: C.muted, fontSize: 12)),
         ]),
       );
 }
 
-class FakeQr extends StatelessWidget {
-  final String data;
-  const FakeQr(this.data, {super.key});
+/// Says plainly that nothing is bought here.
+class PlanNotice extends StatelessWidget {
+  const PlanNotice({super.key});
   @override
-  Widget build(BuildContext context) => CustomPaint(size: const Size(120, 120), painter: _QrPainter(data));
-}
-
-class _QrPainter extends CustomPainter {
-  final String data;
-  _QrPainter(this.data);
-  @override
-  void paint(Canvas canvas, Size size) {
-    const n = 21;
-    final cell = size.width / n;
-    final rnd = Random(data.hashCode);
-    final paint = Paint()..color = C.ink;
-    bool finder(int x, int y) => (x < 7 && y < 7) || (x > n - 8 && y < 7) || (x < 7 && y > n - 8);
-    for (var y = 0; y < n; y++) {
-      for (var x = 0; x < n; x++) {
-        final on = finder(x, y)
-            ? (x % (n - 7) == 0 || y % (n - 7) == 0 || x % (n - 7) == 6 || y % (n - 7) == 6 || ((x % (n - 7)) >= 2 && (x % (n - 7)) <= 4 && (y % (n - 7)) >= 2 && (y % (n - 7)) <= 4))
-            : rnd.nextBool();
-        if (on) canvas.drawRect(Rect.fromLTWH(x * cell, y * cell, cell, cell), paint);
-      }
-    }
-  }
-
-  @override
-  bool shouldRepaint(covariant _QrPainter old) => old.data != data;
+  Widget build(BuildContext context) => Container(
+        padding: const EdgeInsets.all(12),
+        decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(12)),
+        child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+          Icon(Icons.info_outline_rounded, size: 18, color: C.primary),
+          const SizedBox(width: 8),
+          Expanded(
+            child: Text(tr('This is a plan, not a ticket. ExploreHub takes no payment and reserves nothing. Prices and options are estimates, so confirm them with the hotel, operator or guide.'),
+                style: const TextStyle(fontSize: 12.5, height: 1.45)),
+          ),
+        ]),
+      );
 }

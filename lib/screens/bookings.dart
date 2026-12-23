@@ -70,10 +70,10 @@ class _BookingsScreenState extends State<BookingsScreen> {
                                 Row(children: [
                                   Icon(modeIcon(b.type), size: 13, color: C.primary),
                                   const SizedBox(width: 4),
-                                  Expanded(child: Text(b.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12, color: C.muted))),
+                                  Expanded(child: Text(b.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: C.muted))),
                                 ]),
                                 const SizedBox(height: 4),
-                                Text(money(b.amount), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
+                                Text(money(b.amount), style: TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
                               ]),
                             ),
                           ]),
@@ -108,22 +108,22 @@ class BookingDetailScreen extends StatelessWidget {
     return ScreenScaffold(
       title: tr('Order Detail'),
       bottom: b.status == 'Upcoming'
-          ? PrimaryButton('Cancel booking', outlined: true, onPressed: () async {
+          ? PrimaryButton('Cancel plan', outlined: true, onPressed: () async {
               final ok = await showDialog<bool>(
                 context: context,
                 builder: (c) => AlertDialog(
-                  title: Text(tr('Cancel this booking?')),
-                  content: Text(tr('Refunds follow the operator policy. This cannot be undone.')),
+                  title: Text(tr('Cancel this plan?')),
+                  content: Text(tr('This only removes the plan here. If you booked with an operator, cancel with them too.')),
                   actions: [
-                    TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Keep booking'))),
-                    FilledButton(style: FilledButton.styleFrom(backgroundColor: C.danger), onPressed: () => Navigator.pop(c, true), child: Text(tr('Cancel booking'))),
+                    TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Keep plan'))),
+                    FilledButton(style: FilledButton.styleFrom(backgroundColor: C.danger), onPressed: () => Navigator.pop(c, true), child: Text(tr('Cancel plan'))),
                   ],
                 ),
               );
               if (ok == true && context.mounted) {
                 try {
                   await context.read<AppState>().cancelBooking(b);
-                  if (context.mounted) toast(context, tr('Booking cancelled'));
+                  if (context.mounted) toast(context, tr('Plan cancelled'));
                 } catch (e) {
                   if (context.mounted) toast(context, errText(e));
                 }
@@ -133,7 +133,9 @@ class BookingDetailScreen extends StatelessWidget {
       body: ListView(padding: const EdgeInsets.all(16), children: [
         TicketCard(booking: b),
         const SizedBox(height: 12),
-        Center(child: Text('Status: ${b.status}', style: const TextStyle(color: C.muted))),
+        const PlanNotice(),
+        const SizedBox(height: 12),
+        Center(child: Text('Status: ${b.status}', style: TextStyle(color: C.muted))),
       ]),
     );
   }

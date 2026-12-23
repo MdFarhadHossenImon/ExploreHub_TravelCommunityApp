@@ -309,6 +309,12 @@ class SocialState extends ChangeNotifier {
 
   // ---------- messaging ----------
   final List<Conversation> conversations = seedConversations();
+  /// After blocking: remove the direct chat with this traveler.
+  void hideTraveler(String id) {
+    conversations.removeWhere((c) => !c.isGroup && c.memberIds.contains(id));
+    notifyListeners();
+  }
+
   int get unreadChats => conversations.where((c) => c.unread > 0).length;
 
   Future<void> _loadChats() async {

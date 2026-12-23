@@ -63,13 +63,13 @@ class _FriendsScreenState extends State<FriendsScreen> {
                           Row(children: [
                             LevelBadge(t),
                             const SizedBox(width: 6),
-                            Flexible(child: Text(trf('{0} mutual · {1} places', [social.mutuals(t), t.placesVisited]), overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12.5))),
+                            Flexible(child: Text(trf('{0} mutual · {1} places', [social.mutuals(t), t.placesVisited]), overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12.5))),
                           ]),
                           const SizedBox(height: 10),
                           Wrap(spacing: 8, runSpacing: 8, children: [
                             FilledButton(onPressed: () => social.acceptRequest(t.id), child: Text(tr('Confirm'))),
                             OutlinedButton(
-                              style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: const BorderSide(color: C.line)),
+                              style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: BorderSide(color: C.line)),
                               onPressed: () => social.declineRequest(t.id),
                               child: Text(tr('Delete')),
                             ),
@@ -104,13 +104,13 @@ class _FriendsScreenState extends State<FriendsScreen> {
                     const SizedBox(height: 4),
                     Pill('Going to ${placeById(t.nextTrip!).name}', icon: Icons.flight_takeoff_rounded),
                     const SizedBox(height: 4),
-                    Text(trf('From {0}', [t.home]), style: const TextStyle(color: C.muted, fontSize: 12)),
+                    Text(trf('From {0}', [t.home]), style: TextStyle(color: C.muted, fontSize: 12)),
                   ]),
                 ),
                 IconButton(
                   tooltip: tr('Message'),
                   onPressed: () => go(context, ChatScreen(conversation: social.chatWith(t))),
-                  icon: const Icon(Icons.chat_bubble_outline_rounded, color: C.primary),
+                  icon: Icon(Icons.chat_bubble_outline_rounded, color: C.primary),
                 ),
               ]),
             ),
@@ -123,15 +123,15 @@ class _FriendsScreenState extends State<FriendsScreen> {
               onTap: () => go(context, TravelerProfileScreen(traveler: t)),
               leading: PersonAvatar(t, radius: 24, showOnline: true),
               title: VerifiedName(t),
-              subtitle: Text(t.home, style: const TextStyle(color: C.muted, fontSize: 12.5)),
+              subtitle: Text(t.home, style: TextStyle(color: C.muted, fontSize: 12.5)),
               trailing: Row(mainAxisSize: MainAxisSize.min, children: [
                 IconButton(
                   tooltip: tr('Message'),
                   onPressed: () => go(context, ChatScreen(conversation: social.chatWith(t))),
-                  icon: const Icon(Icons.chat_bubble_outline_rounded, color: C.primary),
+                  icon: Icon(Icons.chat_bubble_outline_rounded, color: C.primary),
                 ),
                 PopupMenuButton<String>(
-                  icon: const Icon(Icons.more_horiz_rounded, color: C.muted),
+                  icon: Icon(Icons.more_horiz_rounded, color: C.muted),
                   onSelected: (_) => social.removeBuddy(t.id),
                   itemBuilder: (_) => [PopupMenuItem(value: 'remove', child: Text(tr('Remove buddy')))],
                 ),

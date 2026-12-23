@@ -114,9 +114,9 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Panel(
           child: Row(children: [
-            const Icon(Icons.auto_awesome_rounded, color: C.primary),
+            Icon(Icons.auto_awesome_rounded, color: C.primary),
             const SizedBox(width: 10),
-            Expanded(child: Text(tr('Tell us where, when and your budget. We build a free day-by-day plan with nearby sights, weather and costs. Save it as a trip and edit.'), style: const TextStyle(fontSize: 13, color: C.muted))),
+            Expanded(child: Text(tr('Tell us where, when and your budget. We build a free day-by-day plan with nearby sights, weather and costs. Save it as a trip and edit.'), style: TextStyle(fontSize: 13, color: C.muted))),
           ]),
         ),
         const SizedBox(height: 14),
@@ -157,7 +157,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                   if (d != null) setState(() => _start = d);
                 },
           child: Row(children: [
-            const Icon(Icons.event_rounded, color: C.primary),
+            Icon(Icons.event_rounded, color: C.primary),
             const SizedBox(width: 10),
             Expanded(child: Text(tr('Start date'))),
             Text(fmtDate(_start), style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -189,7 +189,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
             child: Column(children: [
               const CircularProgressIndicator(),
               const SizedBox(height: 12),
-              Text(tr('This can take up to a minute.'), style: const TextStyle(color: C.muted)),
+              Text(tr('This can take up to a minute.'), style: TextStyle(color: C.muted)),
             ]),
           ),
         if (_plan != null) ..._planView(_plan!, p.name),
@@ -209,9 +209,9 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
         TextButton.icon(onPressed: _busy ? null : _make, icon: const Icon(Icons.refresh_rounded, size: 18), label: Text(tr('Try again'))),
       ]),
       const SizedBox(height: 4),
-      Text('${plan['summary'] ?? ''}', style: const TextStyle(color: C.muted, height: 1.4)),
+      Text('${plan['summary'] ?? ''}', style: TextStyle(color: C.muted, height: 1.4)),
       const SizedBox(height: 8),
-      Text(trf('Estimated total: {0}', [amt(plan['total_estimate'] as num?)]), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w800)),
+      Text(trf('Estimated total: {0}', [amt(plan['total_estimate'] as num?)]), style: TextStyle(color: C.primary, fontWeight: FontWeight.w800)),
       const SizedBox(height: 10),
       for (final d in days)
         Padding(
@@ -222,15 +222,15 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                 CircleAvatar(radius: 14, backgroundColor: C.primary, child: Text('${d['day']}', style: const TextStyle(color: Colors.white, fontSize: 12, fontWeight: FontWeight.w800))),
                 const SizedBox(width: 10),
                 Expanded(child: Text('${d['title'] ?? ''}', style: const TextStyle(fontWeight: FontWeight.w800))),
-                Text(amt(d['cost'] as num?), style: const TextStyle(color: C.muted, fontSize: 12)),
+                Text(amt(d['cost'] as num?), style: TextStyle(color: C.muted, fontSize: 12)),
               ]),
               if ('${d['weather'] ?? ''}'.isNotEmpty)
                 Padding(
                   padding: const EdgeInsets.only(top: 6, left: 38),
                   child: Row(children: [
-                    const Icon(Icons.wb_cloudy_outlined, size: 14, color: C.muted),
+                    Icon(Icons.wb_cloudy_outlined, size: 14, color: C.muted),
                     const SizedBox(width: 4),
-                    Expanded(child: Text('${d['weather']}', style: const TextStyle(fontSize: 12, color: C.muted))),
+                    Expanded(child: Text('${d['weather']}', style: TextStyle(fontSize: 12, color: C.muted))),
                   ]),
                 ),
               const SizedBox(height: 8),
@@ -238,11 +238,11 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                 Padding(
                   padding: const EdgeInsets.only(bottom: 6),
                   child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                    SizedBox(width: 62, child: Text('${it['time'] ?? ''}', style: const TextStyle(fontSize: 12, color: C.primary, fontWeight: FontWeight.w700))),
+                    SizedBox(width: 62, child: Text('${it['time'] ?? ''}', style: TextStyle(fontSize: 12, color: C.primary, fontWeight: FontWeight.w700))),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text('${it['activity'] ?? ''}', style: const TextStyle(fontSize: 13.5, fontWeight: FontWeight.w600)),
-                        if ('${it['note'] ?? ''}'.isNotEmpty) Text('${it['note']}', style: const TextStyle(fontSize: 12, color: C.muted)),
+                        if ('${it['note'] ?? ''}'.isNotEmpty) Text('${it['note']}', style: TextStyle(fontSize: 12, color: C.muted)),
                       ]),
                     ),
                   ]),
@@ -258,13 +258,13 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
           Padding(
             padding: const EdgeInsets.only(bottom: 4),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              const Text('•  ', style: TextStyle(color: C.primary)),
+              Text('•  ', style: TextStyle(color: C.primary)),
               Expanded(child: Text('$t', style: const TextStyle(fontSize: 13))),
             ]),
           ),
       ],
       const SizedBox(height: 8),
-      Text(trf('Built from {0}. Costs are estimates; check prices and opening times before you go.', [((plan['sources'] as List?) ?? const ['Wikidata', 'OpenStreetMap']).join(', ')]), style: const TextStyle(fontSize: 11.5, color: C.muted)),
+      Text(trf('Built from {0}. Costs are estimates; check prices and opening times before you go.', [((plan['sources'] as List?) ?? const ['Wikidata', 'OpenStreetMap']).join(', ')]), style: TextStyle(fontSize: 11.5, color: C.muted)),
       const SizedBox(height: 20),
     ];
   }

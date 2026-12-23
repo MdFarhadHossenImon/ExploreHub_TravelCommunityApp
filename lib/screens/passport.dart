@@ -6,6 +6,7 @@ import '../core/i18n.dart';
 import '../core/theme.dart';
 import '../data/backend.dart';
 import '../widgets/common.dart';
+import '../widgets/passport_share.dart';
 import '../widgets/social_widgets.dart';
 
 /// Country names in the map file that differ from the names used in the app.
@@ -61,18 +62,20 @@ class _MapPainter extends CustomPainter {
   final List<_Shape> shapes;
   final Set<String> visited, said;
   final List<Offset> points;
-  _MapPainter(this.shapes, this.visited, this.said, this.points);
+  final bool dark; // the shared picture is always dark
+  _MapPainter(this.shapes, this.visited, this.said, this.points, {bool? dark}) : dark = dark ?? !isLight;
 
   static const _top = 84.0, _bottom = -58.0;
   Offset _p(Offset ll, Size s) => Offset((ll.dx + 180) / 360 * s.width, (_top - ll.dy) / (_top - _bottom) * s.height);
 
   @override
   void paint(Canvas canvas, Size size) {
-    final land = Paint()..color = const Color(0xFF2C4441);
-    final been = Paint()..color = C.primary;
-    final said = Paint()..color = C.primary.withValues(alpha: .45);
+    final land = Paint()..color = dark ? const Color(0xFF35514D) : const Color(0xFFD3DEDA);
+    final accent = dark ? C.glow : C.primary;
+    final been = Paint()..color = accent;
+    final said = Paint()..color = accent.withValues(alpha: .45);
     final edge = Paint()
-      ..color = const Color(0xFF1B2D2B)
+      ..color = dark ? const Color(0xFF1B2D2B) : const Color(0xFFFFFFFF)
       ..style = PaintingStyle.stroke
       ..strokeWidth = .6;
     for (final sh in shapes) {
@@ -102,7 +105,7 @@ class _MapPainter extends CustomPainter {
   }
 
   @override
-  bool shouldRepaint(covariant _MapPainter o) => o.visited != visited || o.points != points;
+  bool shouldRepaint(covariant _MapPainter o) => o.visited != visited || o.points != points || o.dark != dark;
 }
 
 class _Badge {
@@ -223,28 +226,61 @@ class _PassportScreenState extends State<PassportScreen> {
     ];
   }
 
-  void _shareYear() {
-    final y = _year;
-    if (y == null) return;
-    final countries = (y['countries'] as List).map((c) => c['country']).join(', ');
-    final text = isBangla
-        ? 'ExploreHub-এ আমার $_y সালের ভ্রমণ: ${_n(y, 'places')}টি জায়গা, ${(y['countries'] as List).length}টি দেশ ($countries), ${_n(y, 'trips')}টি ট্রিপ, ${_n(y, 'trip_days')} দিন পথে।'
-        : 'My $_y in travel on ExploreHub: ${_n(y, 'places')} places, ${(y['countries'] as List).length} countries ($countries), ${_n(y, 'trips')} trips, ${_n(y, 'trip_days')} days on the road.';
-    Clipboard.setData(ClipboardData(text: text));
-    toast(context, tr('Copied. Paste it in a post, story or chat.'));
+  /// Opens the share sheet: PNG download, share to other apps, or a link to this passport.
+  void _share() {
+    final a = _all, y = _year, world = _world;
+    if (a == null || y == null || world == null) return toast(context, tr('Still loading. Try again in a moment.'));
+    final mine = widget.userId == null;
+    final countries = (a['countries'] as List).cast<Map>();
+    final visited = {for (final c in countries) _mapName(c['country'] as String)};
+    final said = {for (final c in widget.saidCountries) _mapName(c)}..removeAll(visited);
+    final pts = [for (final p in (a['points'] as List).cast<Map>()) Offset((p['lng'] as num).toDouble(), (p['lat'] as num).toDouble())];
+    final pct = visited.length / 195 * 100;
+    final title = widget.name.trim().isEmpty ? tr(mine ? 'My travel passport' : 'Travel passport') : trf("{0}'s travel passport", [widget.name.trim()]);
+    final names = (y['countries'] as List).map((c) => c['country']).join(', ');
+    final n = (y['countries'] as List).length;
+    final list = names.isEmpty ? '' : ' ($names)';
+    final message = !mine
+        ? title
+        : isBangla
+            ? 'ExploreHub-এ আমার $_y সালের ভ্রমণ: ${_n(y, 'places')}টি জায়গা, $nটি দেশ$list, ${_n(y, 'trips')}টি ট্রিপ, ${_n(y, 'trip_days')} দিন পথে।'
+            : 'My $_y in travel on ExploreHub: ${_n(y, 'places')} places, $n countries$list, ${_n(y, 'trips')} trips, ${_n(y, 'trip_days')} days on the road.';
+    sharePassport(
+      context,
+      PassportCardData(
+        title: title,
+        link: passportLink(widget.userId ?? Backend.uid),
+        stats: [
+          ('${visited.length}', 'countries'),
+          ('${_n(a, 'places')}', 'places'),
+          ('${(a['continents'] as List).length}', 'continents'),
+          ('${pct.toStringAsFixed(pct < 1 ? 1 : 0)}%', 'of the world'),
+        ],
+        yearNumber: _y,
+        year: [
+          ('${_n(y, 'trips')}', 'trips'),
+          ('${_n(y, 'trip_days')}', 'days on the road'),
+          ('${_n(y, 'posts')}', 'posts'),
+          ('${_n(y, 'new_buddies')}', 'new buddies'),
+        ],
+        countries: [for (final c in countries) c['country'] as String],
+        paintMap: _MapPainter(world, visited, said, pts, dark: true).paint,
+      ),
+      message,
+    );
   }
 
   Widget _stat(String v, String l) => Expanded(
         child: Column(children: [
-          Text(v, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 20, color: C.primary)),
-          Text(tr(l), textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 11.5)),
+          Text(v, style: TextStyle(fontWeight: FontWeight.w800, fontSize: 20, color: C.primary)),
+          Text(tr(l), textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 11.5)),
         ]),
       );
 
   @override
   Widget build(BuildContext context) {
     final a = _all;
-    final title = widget.userId == null ? tr('My travel passport') : trf("{0}'s travel passport", [widget.name]);
+    final title = widget.userId == null ? tr('My travel passport') : widget.name.isEmpty ? tr('Travel passport') : trf("{0}'s travel passport", [widget.name]);
     if (a == null) {
       return ScreenScaffold(
         title: title,
@@ -262,6 +298,7 @@ class _PassportScreenState extends State<PassportScreen> {
     return ScreenScaffold(
       title: title,
       maxWidth: 900,
+      actions: [IconButton(tooltip: tr('Share or download'), onPressed: _share, icon: const Icon(Icons.ios_share_rounded))],
       body: ListView(padding: const EdgeInsets.all(16), children: [
         // ---- map ----
         Panel(
@@ -285,11 +322,11 @@ class _PassportScreenState extends State<PassportScreen> {
               Row(children: [
                 Container(width: 12, height: 12, decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(3))),
                 const SizedBox(width: 6),
-                Text(tr('Posted from there'), style: const TextStyle(fontSize: 11.5, color: C.muted)),
+                Text(tr('Posted from there'), style: TextStyle(fontSize: 11.5, color: C.muted)),
                 const SizedBox(width: 14),
                 Container(width: 12, height: 12, decoration: BoxDecoration(color: C.primary.withValues(alpha: .45), borderRadius: BorderRadius.circular(3))),
                 const SizedBox(width: 6),
-                Text(tr('Listed on profile'), style: const TextStyle(fontSize: 11.5, color: C.muted)),
+                Text(tr('Listed on profile'), style: TextStyle(fontSize: 11.5, color: C.muted)),
               ]),
             ],
           ]),
@@ -301,14 +338,14 @@ class _PassportScreenState extends State<PassportScreen> {
           data: _year,
           since: DateTime.tryParse('${a['since'] ?? ''}')?.year ?? DateTime.now().year,
           onYear: _pickYear,
-          onShare: widget.userId == null ? _shareYear : null,
+          onShare: _share,
         ),
         const SizedBox(height: 16),
         // ---- stamps ----
         Text(tr('Passport stamps'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
         const SizedBox(height: 10),
         if (countries.isEmpty)
-          Text(tr('Tag a place when you post and you get a stamp for its country.'), style: const TextStyle(color: C.muted))
+          Text(tr('Tag a place when you post and you get a stamp for its country.'), style: TextStyle(color: C.muted))
         else
           Wrap(spacing: 12, runSpacing: 12, children: [
             for (var i = 0; i < countries.length; i++) _Stamp(countries[i], i),
@@ -317,7 +354,7 @@ class _PassportScreenState extends State<PassportScreen> {
         // ---- badges ----
         Row(children: [
           Expanded(child: Text(tr('Badges'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
-          Text(trf('{0} of {1}', [got, badges.length]), style: const TextStyle(color: C.muted)),
+          Text(trf('{0} of {1}', [got, badges.length]), style: TextStyle(color: C.muted)),
         ]),
         const SizedBox(height: 10),
         LayoutBuilder(builder: (context, c) {
@@ -340,7 +377,7 @@ class _PassportScreenState extends State<PassportScreen> {
                       ),
                       const SizedBox(height: 6),
                       Text(tr(b.title), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
-                      Text(tr(b.how), textAlign: TextAlign.center, maxLines: 2, style: const TextStyle(color: C.muted, fontSize: 10.5)),
+                      Text(tr(b.how), textAlign: TextAlign.center, maxLines: 2, style: TextStyle(color: C.muted, fontSize: 10.5)),
                     ]),
                   ),
                 ),
@@ -403,12 +440,12 @@ class _YearCard extends StatelessWidget {
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(22),
-        gradient: const LinearGradient(colors: [Color(0xFF2E5B55), Color(0xFF1C3532)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+        gradient: LinearGradient(colors: isLight ? const [Color(0xFFE3EFEB), Color(0xFFFFFFFF)] : const [Color(0xFF2E5B55), Color(0xFF1C3532)], begin: Alignment.topLeft, end: Alignment.bottomRight),
         border: Border.all(color: C.line),
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.auto_awesome_rounded, color: C.primary),
+          Icon(Icons.auto_awesome_rounded, color: C.primary),
           const SizedBox(width: 8),
           Expanded(child: Text(trf('Your {0} in travel', [year]), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18))),
           if (years.length > 1)
@@ -434,7 +471,7 @@ class _YearCard extends StatelessWidget {
             _tile(Icons.favorite_rounded, '${_n('likes_got')}', 'likes'),
           ]),
           const SizedBox(height: 14),
-          Text(tr('Posts by month'), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, color: C.muted)),
+          Text(tr('Posts by month'), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 12.5, color: C.muted)),
           const SizedBox(height: 6),
           SizedBox(
             height: 64,
@@ -448,7 +485,7 @@ class _YearCard extends StatelessWidget {
                       decoration: BoxDecoration(color: (months['$m'] ?? 0) == 0 ? C.line : C.primary, borderRadius: BorderRadius.circular(4)),
                     ),
                     const SizedBox(height: 4),
-                    Text(mo[m - 1], style: const TextStyle(fontSize: 10, color: C.muted)),
+                    Text(mo[m - 1], style: TextStyle(fontSize: 10, color: C.muted)),
                   ]),
                 ),
             ]),
@@ -462,11 +499,11 @@ class _YearCard extends StatelessWidget {
           if (_n('posts') == 0 && _n('trips') == 0)
             Padding(
               padding: const EdgeInsets.only(top: 10),
-              child: Text(tr('Nothing logged for this year yet. Tag places in your posts and plan trips to fill it in.'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
+              child: Text(tr('Nothing logged for this year yet. Tag places in your posts and plan trips to fill it in.'), style: TextStyle(color: C.muted, fontSize: 12.5)),
             ),
           if (onShare != null) ...[
             const SizedBox(height: 12),
-            OutlinedButton.icon(onPressed: onShare, icon: const Icon(Icons.ios_share_rounded, size: 18), label: Text(tr('Share my year'))),
+            OutlinedButton.icon(onPressed: onShare, icon: const Icon(Icons.ios_share_rounded, size: 18), label: Text(tr('Share or download'))),
           ],
         ],
       ]),
@@ -476,12 +513,12 @@ class _YearCard extends StatelessWidget {
   Widget _tile(IconData i, String v, String l) => Container(
         width: 96,
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
-        decoration: BoxDecoration(color: const Color(0x22FFFFFF), borderRadius: BorderRadius.circular(14)),
+        decoration: BoxDecoration(color: isLight ? const Color(0xB3FFFFFF) : const Color(0x22FFFFFF), borderRadius: BorderRadius.circular(14)),
         child: Column(children: [
           Icon(i, size: 18, color: C.primary),
           const SizedBox(height: 4),
           Text(v, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
-          Text(tr(l), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 10.5)),
+          Text(tr(l), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 10.5)),
         ]),
       );
 

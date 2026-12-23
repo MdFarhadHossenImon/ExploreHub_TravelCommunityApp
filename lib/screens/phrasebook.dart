@@ -92,11 +92,11 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
             child: SingleChildScrollView(
               padding: const EdgeInsets.all(24),
               child: Column(mainAxisSize: MainAxisSize.min, children: [
-                Text(l.rows[i].$1, textAlign: TextAlign.center, style: const TextStyle(color: C.ink, fontSize: 44, fontWeight: FontWeight.w800, height: 1.25)),
+                Text(l.rows[i].$1, textAlign: TextAlign.center, style: TextStyle(color: C.ink, fontSize: 44, fontWeight: FontWeight.w800, height: 1.25)),
                 const SizedBox(height: 16),
-                Text(l.rows[i].$2, textAlign: TextAlign.center, style: const TextStyle(color: C.primary, fontStyle: FontStyle.italic, fontSize: 18)),
+                Text(l.rows[i].$2, textAlign: TextAlign.center, style: TextStyle(color: C.primary, fontStyle: FontStyle.italic, fontSize: 18)),
                 const SizedBox(height: 8),
-                Text(mine, textAlign: TextAlign.center, style: const TextStyle(color: C.muted, fontSize: 16)),
+                Text(mine, textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 16)),
                 const SizedBox(height: 24),
                 FilledButton.icon(onPressed: () => _say(i, l.rows[i].$1), icon: const Icon(Icons.volume_up_rounded), label: Text(tr('Listen'))),
               ]),
@@ -156,8 +156,8 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
             ListTile(
               title: Text(isBangla ? l.bn : l.name),
               subtitle:
-                  Text(l.countries.take(4).join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12)),
-              trailing: l == _lang ? const Icon(Icons.check_rounded, color: C.primary) : null,
+                  Text(l.countries.take(4).join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12)),
+              trailing: l == _lang ? Icon(Icons.check_rounded, color: C.primary) : null,
               onTap: () => Navigator.pop(c, l),
             ),
         ]),
@@ -210,17 +210,17 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                     Container(
                       padding: const EdgeInsets.all(9),
                       decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(12)),
-                      child: const Icon(Icons.translate_rounded, color: C.primary),
+                      child: Icon(Icons.translate_rounded, color: C.primary),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                         Text(isBangla ? l.bn : l.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                         Text(trf('Spoken in {0}', [l.countries.take(3).join(', ')]),
-                            maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12)),
+                            maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12)),
                       ]),
                     ),
-                    Text(tr('Change'), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
+                    Text(tr('Change'), style: TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
                   ]),
                 ),
               ),
@@ -255,7 +255,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                         ? 'Tap the star on a phrase to keep it here.'
                         : 'No phrase found. Try the voice translator for anything else.'),
                     textAlign: TextAlign.center,
-                    style: const TextStyle(color: C.muted),
+                    style: TextStyle(color: C.muted),
                   ),
                 ),
               for (final i in shown)
@@ -273,11 +273,11 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                         // The phrase in the traveler's own language comes first and largest,
                         // then the local-language version and how to say it, smaller.
                         Text(isBangla ? Phrasebook.phrases[i]['bn'] as String : Phrasebook.phrases[i]['en'] as String,
-                            style: const TextStyle(color: C.ink, fontWeight: FontWeight.w800, fontSize: 18)),
+                            style: TextStyle(color: C.ink, fontWeight: FontWeight.w800, fontSize: 18)),
                         const SizedBox(height: 4),
-                        SelectableText(l.rows[i].$1, style: const TextStyle(color: C.muted, fontWeight: FontWeight.w600, fontSize: 13.5)),
+                        SelectableText(l.rows[i].$1, style: TextStyle(color: C.muted, fontWeight: FontWeight.w600, fontSize: 13.5)),
                         const SizedBox(height: 2),
-                        Text(l.rows[i].$2, style: const TextStyle(color: C.primary, fontStyle: FontStyle.italic, fontSize: 12.5)),
+                        Text(l.rows[i].$2, style: TextStyle(color: C.primary, fontStyle: FontStyle.italic, fontSize: 12.5)),
                       ]),
                     ),
                     Column(mainAxisSize: MainAxisSize.min, children: [
@@ -292,7 +292,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                           tooltip: tr('Show to someone'),
                           visualDensity: VisualDensity.compact,
                           onPressed: () => _show(i),
-                          icon: const Icon(Icons.fullscreen_rounded, color: C.muted, size: 20),
+                          icon: Icon(Icons.fullscreen_rounded, color: C.muted, size: 20),
                         ),
                         IconButton(
                           tooltip: tr(_saved.contains(Phrasebook.phrases[i]['en']) ? 'Remove from saved' : 'Save'),
@@ -308,7 +308,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
               const SizedBox(height: 6),
               Text(
                   tr('Tap the speaker to hear it, or the full-screen button to show it to someone. Sound uses your phone or browser voice, so a few languages may not play on every device.'),
-                  style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                  style: TextStyle(color: C.muted, fontSize: 11.5)),
             ]),
     );
   }

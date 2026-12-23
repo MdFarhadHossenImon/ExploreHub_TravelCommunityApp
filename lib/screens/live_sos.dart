@@ -258,7 +258,7 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
                         on
                             ? '${trf('Until {0}. It updates while the app is open.', ['${until!.hour.toString().padLeft(2, '0')}:${until.minute.toString().padLeft(2, '0')}'])} ${_audienceText()}.'
                             : tr('With buddies, anyone you pick on ExploreHub, or family by a private link. Only for the time you choose.'),
-                        style: const TextStyle(color: C.muted, fontSize: 12),
+                        style: TextStyle(color: C.muted, fontSize: 12),
                       ),
                     ]),
                   ),
@@ -284,12 +284,12 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: const Icon(Icons.person_pin_circle_rounded, color: C.primary),
+                      leading: Icon(Icons.person_pin_circle_rounded, color: C.primary),
                       title: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w700)),
-                      subtitle: Text(trf('Updated {0}', [_ago(p.updated)]), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+                      subtitle: Text(trf('Updated {0}', [_ago(p.updated)]), style: TextStyle(color: C.muted, fontSize: 11.5)),
                       trailing: IconButton(
                         tooltip: tr('Open in Maps'),
-                        icon: const Icon(Icons.directions_rounded, color: C.primary),
+                        icon: Icon(Icons.directions_rounded, color: C.primary),
                         onPressed: () => launchUrl(Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${p.at.latitude},${p.at.longitude}'), mode: LaunchMode.externalApplication),
                       ),
                       onTap: () => _map.move(p.at, 15),
@@ -297,7 +297,7 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
                 ] else if (!_loading)
                   Padding(
                     padding: const EdgeInsets.only(top: 10),
-                    child: Text(tr('No one is sharing with you right now.'), style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                    child: Text(tr('No one is sharing with you right now.'), style: TextStyle(color: C.muted, fontSize: 12.5)),
                   ),
               ]),
             );
@@ -440,7 +440,7 @@ class _SosScreenState extends State<SosScreen> with SingleTickerProviderStateMix
               ? tr('Your buddies got an alert with your location. Your live location is shared with them for 2 hours.')
               : trf('Sends an alert with your location to your {0} travel buddies and shares your live location with them.', [buddies]),
           textAlign: TextAlign.center,
-          style: const TextStyle(color: C.muted, fontSize: 13),
+          style: TextStyle(color: C.muted, fontSize: 13),
         ),
         const SizedBox(height: 14),
         if (!_sent)
@@ -452,7 +452,7 @@ class _SosScreenState extends State<SosScreen> with SingleTickerProviderStateMix
         Panel(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              const Icon(Icons.local_phone_rounded, color: C.danger),
+              Icon(Icons.local_phone_rounded, color: C.danger),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(_country == null ? tr('Emergency numbers') : trf('Emergency numbers in {0}', [_country]),
@@ -462,7 +462,7 @@ class _SosScreenState extends State<SosScreen> with SingleTickerProviderStateMix
             const SizedBox(height: 8),
             if (nums.isEmpty)
               Text(_lat == null ? tr('Allow location access to find the local emergency number.') : tr('Finding the local number...'),
-                  style: const TextStyle(color: C.muted, fontSize: 12.5))
+                  style: TextStyle(color: C.muted, fontSize: 12.5))
             else
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final n in nums)
@@ -475,7 +475,7 @@ class _SosScreenState extends State<SosScreen> with SingleTickerProviderStateMix
               ]),
             if (_lat != null) ...[
               const SizedBox(height: 10),
-              Text(trf('Your location: {0}, {1}', [_lat!.toStringAsFixed(5), _lng!.toStringAsFixed(5)]), style: const TextStyle(color: C.muted, fontSize: 12)),
+              Text(trf('Your location: {0}, {1}', [_lat!.toStringAsFixed(5), _lng!.toStringAsFixed(5)]), style: TextStyle(color: C.muted, fontSize: 12)),
             ],
           ]),
         ),

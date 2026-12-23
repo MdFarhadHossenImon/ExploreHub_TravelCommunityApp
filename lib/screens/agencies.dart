@@ -42,7 +42,7 @@ class Pill extends StatelessWidget {
 }
 
 List<Widget> agencyPills(Agency a) => [
-      if (a.sample) const Pill(Icons.science_rounded, 'Sample', C.muted),
+      if (a.sample) Pill(Icons.science_rounded, 'Sample', C.muted),
       if (a.verified && !a.sample) const Pill(Icons.verified_rounded, 'Verified agency', _green),
       if (a.womenLed) const Pill(Icons.female_rounded, 'Women-led', _pink),
       if (a.womenOnlyTours) const Pill(Icons.groups_rounded, 'Women-only trips', _pink),
@@ -120,7 +120,7 @@ class _AgenciesScreenState extends State<AgenciesScreen> {
                 label: Text(trf('Review agency requests ({0})', [_pending])),
               ),
             ),
-          Text(tr('Book a whole trip with a verified agency: transport, stay, food and guide in one package.'), style: const TextStyle(color: C.muted, fontSize: 13, height: 1.4)),
+          Text(tr('Book a whole trip with a verified agency: transport, stay, food and guide in one package.'), style: TextStyle(color: C.muted, fontSize: 13, height: 1.4)),
           const SizedBox(height: 12),
           SegmentedButton<int>(
             segments: [
@@ -179,12 +179,12 @@ class _AgencyCard extends StatelessWidget {
               Text(a.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
               const SizedBox(height: 2),
               Text([if (a.base.isNotEmpty) a.base, if (a.areas.isNotEmpty) trf('Trips to {0}', [a.areas])].join(' · '),
-                  maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                  maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12.5)),
               const SizedBox(height: 8),
               Wrap(spacing: 6, runSpacing: 6, children: agencyPills(a)),
             ]),
           ),
-          const Icon(Icons.chevron_right_rounded, color: C.muted),
+          Icon(Icons.chevron_right_rounded, color: C.muted),
         ]),
       );
 }
@@ -214,15 +214,15 @@ class TourCard extends StatelessWidget {
             Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
             const SizedBox(height: 2),
             Text([if (t.agency != null) t.agency!.name, if (t.destination.isNotEmpty) t.destination].join(' · '),
-                maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12.5)),
             const SizedBox(height: 10),
             Row(children: [
               Expanded(
                 child: Text(next.isEmpty ? tr('Ask for dates') : trf('Next: {0}', [_date(next.first)]),
                     maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5)),
               ),
-              Text(money(t.price), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w800, fontSize: 16)),
-              Text(' ${tr('/ person')}', style: const TextStyle(color: C.muted, fontSize: 11.5)),
+              Text(money(t.price), style: TextStyle(color: C.primary, fontWeight: FontWeight.w800, fontSize: 16)),
+              Text(' ${tr('/ person')}', style: TextStyle(color: C.muted, fontSize: 11.5)),
             ]),
           ]),
         ),
@@ -251,12 +251,12 @@ class _OwnerCard extends StatelessWidget {
       decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.primary.withValues(alpha: .4))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          const Icon(Icons.storefront_rounded, color: C.primary),
+          Icon(Icons.storefront_rounded, color: C.primary),
           const SizedBox(width: 10),
           Expanded(child: Text(tr(title), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
         ]),
         const SizedBox(height: 6),
-        Text(tr(sub), style: const TextStyle(color: C.muted, fontSize: 12.5, height: 1.4)),
+        Text(tr(sub), style: TextStyle(color: C.muted, fontSize: 12.5, height: 1.4)),
         const SizedBox(height: 10),
         PrimaryButton(btn, outlined: true, onPressed: () async {
           if (!Backend.on) return toast(context, 'Sign in with the live app to list an agency.');
@@ -296,7 +296,7 @@ class _AgencyDetailScreenState extends State<AgencyDetailScreen> {
   Widget build(BuildContext context) {
     final a = widget.agency;
     Widget contact(IconData i, String label, String url) => OutlinedButton.icon(
-          style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: const BorderSide(color: C.line)),
+          style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: BorderSide(color: C.line)),
           onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
           icon: Icon(i, size: 18, color: C.primary),
           label: Text(tr(label)),
@@ -312,7 +312,7 @@ class _AgencyDetailScreenState extends State<AgencyDetailScreen> {
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(a.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 19)),
-              if (a.base.isNotEmpty) Text(a.base, style: const TextStyle(color: C.muted, fontSize: 13)),
+              if (a.base.isNotEmpty) Text(a.base, style: TextStyle(color: C.muted, fontSize: 13)),
             ]),
           ),
         ]),
@@ -343,7 +343,7 @@ class _AgencyDetailScreenState extends State<AgencyDetailScreen> {
         if (_tours == null)
           const Center(child: Padding(padding: EdgeInsets.all(20), child: CircularProgressIndicator()))
         else if (_tours!.isEmpty)
-          Text(tr('No trips listed yet. Call or message the agency to ask.'), style: const TextStyle(color: C.muted))
+          Text(tr('No trips listed yet. Call or message the agency to ask.'), style: TextStyle(color: C.muted))
         else
           for (final t in _tours!) TourCard(t..agency ??= a),
       ]),
@@ -357,7 +357,7 @@ class _AgencyDetailScreenState extends State<AgencyDetailScreen> {
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(tr(label), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+              Text(tr(label), style: TextStyle(color: C.muted, fontSize: 11.5)),
               Text(value, style: const TextStyle(fontSize: 13.5)),
             ]),
           ),
@@ -400,8 +400,8 @@ class TourDetailScreen extends StatelessWidget {
         child: Row(children: [
           Expanded(
             child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Text(money(t.price), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w800, fontSize: 19)),
-              Text(tr('per person'), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+              Text(money(t.price), style: TextStyle(color: C.primary, fontWeight: FontWeight.w800, fontSize: 19)),
+              Text(tr('per person'), style: TextStyle(color: C.muted, fontSize: 11.5)),
             ]),
           ),
           SizedBox(
@@ -422,7 +422,7 @@ class TourDetailScreen extends StatelessWidget {
         ]),
         const SizedBox(height: 8),
         Text(t.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 21, height: 1.25)),
-        if (t.destination.isNotEmpty) Text(t.destination, style: const TextStyle(color: C.muted)),
+        if (t.destination.isNotEmpty) Text(t.destination, style: TextStyle(color: C.muted)),
         if (a != null) ...[
           const SizedBox(height: 12),
           Panel(
@@ -438,13 +438,13 @@ class TourDetailScreen extends StatelessWidget {
                   Wrap(spacing: 6, runSpacing: 6, children: agencyPills(a)),
                 ]),
               ),
-              const Icon(Icons.chevron_right_rounded, color: C.muted),
+              Icon(Icons.chevron_right_rounded, color: C.muted),
             ]),
           ),
         ],
         section('Departure dates', [
           if (dates.isEmpty)
-            Text(tr('No fixed dates. Pick a date and the agency will confirm.'), style: const TextStyle(color: C.muted))
+            Text(tr('No fixed dates. Pick a date and the agency will confirm.'), style: TextStyle(color: C.muted))
           else
             Wrap(spacing: 8, runSpacing: 8, children: [for (final d in dates) Chip(label: Text(_date(d)))]),
         ]),
@@ -460,7 +460,7 @@ class TourDetailScreen extends StatelessWidget {
                     padding: const EdgeInsets.symmetric(vertical: 4),
                     decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(8)),
                     alignment: Alignment.center,
-                    child: Text(trf('Day {0}', [i + 1]), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w700, fontSize: 12)),
+                    child: Text(trf('Day {0}', [i + 1]), style: TextStyle(color: C.primary, fontWeight: FontWeight.w700, fontSize: 12)),
                   ),
                   const SizedBox(width: 10),
                   Expanded(child: Text(t.itinerary[i], style: const TextStyle(height: 1.45))),
@@ -543,7 +543,7 @@ class _BookSheetState extends State<_BookSheet> {
       child: SingleChildScrollView(
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(tr('Book this trip'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
-          Text(t.title, style: const TextStyle(color: C.muted)),
+          Text(t.title, style: TextStyle(color: C.muted)),
           const SizedBox(height: 14),
           Text(tr('Date'), style: const TextStyle(fontWeight: FontWeight.w600)),
           const SizedBox(height: 6),
@@ -565,10 +565,10 @@ class _BookSheetState extends State<_BookSheet> {
           TextField(controller: _note, maxLines: 2, decoration: InputDecoration(labelText: tr('Note for the agency'), hintText: tr('e.g. 2 women traveling together, need a ground-floor room'))),
           const SizedBox(height: 14),
           Row(children: [
-            Expanded(child: Text(tr('Total'), style: const TextStyle(color: C.muted))),
-            Text(money(t.price * _people), style: const TextStyle(color: C.primary, fontWeight: FontWeight.w800, fontSize: 18)),
+            Expanded(child: Text(tr('Total'), style: TextStyle(color: C.muted))),
+            Text(money(t.price * _people), style: TextStyle(color: C.primary, fontWeight: FontWeight.w800, fontSize: 18)),
           ]),
-          Text(tr('You pay the agency after they confirm. ExploreHub never asks for card details.'), style: const TextStyle(color: C.muted, fontSize: 11.5)),
+          Text(tr('You pay the agency after they confirm. ExploreHub never asks for card details.'), style: TextStyle(color: C.muted, fontSize: 11.5)),
           const SizedBox(height: 12),
           PrimaryButton(_busy ? 'Sending...' : 'Send booking request', icon: Icons.send_rounded, onPressed: _busy ? null : _send),
         ]),
@@ -645,7 +645,7 @@ class _AgencyApplyScreenState extends State<AgencyApplyScreen> {
         title: widget.existing == null ? tr('List my agency') : tr('Edit agency'),
         body: ListView(padding: const EdgeInsets.all(16), children: [
           Text(tr('Travelers only see verified agencies. We check your trade licence and phone number before your agency goes live.'),
-              style: const TextStyle(color: C.muted, fontSize: 12.5, height: 1.4)),
+              style: TextStyle(color: C.muted, fontSize: 12.5, height: 1.4)),
           const SizedBox(height: 14),
           _f(_name, 'Agency name *'),
           _f(_license, 'Trade licence or tourism registration no. *'),
@@ -763,7 +763,7 @@ class _MyAgencyScreenState extends State<MyAgencyScreen> {
                     Expanded(child: Text(trf('Booking requests ({0})', [_requests.where((r) => r.status == 'requested').length]), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16))),
                   ]),
                   const SizedBox(height: 8),
-                  if (_requests.isEmpty) Text(tr('No requests yet.'), style: const TextStyle(color: C.muted)),
+                  if (_requests.isEmpty) Text(tr('No requests yet.'), style: TextStyle(color: C.muted)),
                   for (final r in _requests)
                     Panel(
                       margin: const EdgeInsets.only(bottom: 10),
@@ -771,7 +771,7 @@ class _MyAgencyScreenState extends State<MyAgencyScreen> {
                         Text(r.tourTitle, style: const TextStyle(fontWeight: FontWeight.w700)),
                         const SizedBox(height: 4),
                         Text('${r.userName} · ${trf('{0} people', [r.people])} · ${_date(r.startDate)}', style: const TextStyle(fontSize: 13)),
-                        Text('${r.phone} · ${money(r.total)}', style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                        Text('${r.phone} · ${money(r.total)}', style: TextStyle(color: C.muted, fontSize: 12.5)),
                         if (r.note.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 4), child: Text('"${r.note}"', style: const TextStyle(fontStyle: FontStyle.italic, fontSize: 12.5))),
                         const SizedBox(height: 8),
                         if (r.status == 'requested')
@@ -796,7 +796,7 @@ class _MyAgencyScreenState extends State<MyAgencyScreen> {
                     ),
                   ]),
                   const SizedBox(height: 8),
-                  if (_tours.isEmpty) Text(tr('Add your first trip so travelers can book it.'), style: const TextStyle(color: C.muted)),
+                  if (_tours.isEmpty) Text(tr('Add your first trip so travelers can book it.'), style: TextStyle(color: C.muted)),
                   for (final t in _tours)
                     Panel(
                       margin: const EdgeInsets.only(bottom: 10),
@@ -807,10 +807,10 @@ class _MyAgencyScreenState extends State<MyAgencyScreen> {
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(t.title, style: const TextStyle(fontWeight: FontWeight.w700)),
-                            Text('${trf('{0} days', [t.days])} · ${money(t.price)}${t.active ? '' : ' · ${tr('Hidden')}'}', style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                            Text('${trf('{0} days', [t.days])} · ${money(t.price)}${t.active ? '' : ' · ${tr('Hidden')}'}', style: TextStyle(color: C.muted, fontSize: 12.5)),
                           ]),
                         ),
-                        const Icon(Icons.edit_rounded, color: C.muted, size: 18),
+                        Icon(Icons.edit_rounded, color: C.muted, size: 18),
                       ]),
                     ),
                 ],
@@ -1015,7 +1015,7 @@ class _AgencyReviewScreenState extends State<AgencyReviewScreen> {
                 ? const EmptyState(Icons.inbox_rounded, 'Nothing to review', 'New agency requests appear here.')
                 : ListView(padding: const EdgeInsets.all(16), children: [
                     Text(tr('Before approving: call the phone number and check the trade licence or tourism board registration.'),
-                        style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                        style: TextStyle(color: C.muted, fontSize: 12.5)),
                     const SizedBox(height: 12),
                     for (final a in _list!)
                       Panel(
@@ -1023,8 +1023,8 @@ class _AgencyReviewScreenState extends State<AgencyReviewScreen> {
                         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                           Text(a.name, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                           Text('${tr('Licence')}: ${a.licenseNo}', style: const TextStyle(fontSize: 13)),
-                          Text('${a.base} · ${a.phone}${a.email.isEmpty ? '' : ' · ${a.email}'}', style: const TextStyle(color: C.muted, fontSize: 12.5)),
-                          if (a.website.isNotEmpty) Text(a.website, style: const TextStyle(color: C.primary, fontSize: 12.5)),
+                          Text('${a.base} · ${a.phone}${a.email.isEmpty ? '' : ' · ${a.email}'}', style: TextStyle(color: C.muted, fontSize: 12.5)),
+                          if (a.website.isNotEmpty) Text(a.website, style: TextStyle(color: C.primary, fontSize: 12.5)),
                           if (a.about.isNotEmpty) Padding(padding: const EdgeInsets.only(top: 6), child: Text(a.about, style: const TextStyle(fontSize: 13))),
                           const SizedBox(height: 6),
                           Wrap(spacing: 6, runSpacing: 6, children: agencyPills(a)),

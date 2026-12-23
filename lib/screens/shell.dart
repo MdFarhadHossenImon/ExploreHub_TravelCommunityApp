@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../core/responsive.dart';
 import '../core/theme.dart';
+import '../data/backend.dart';
 import '../data/social.dart';
 import '../state/app_state.dart';
 import '../state/social_state.dart';
@@ -16,6 +17,7 @@ import 'home.dart';
 import 'menu.dart';
 import 'messages.dart';
 import 'notifications.dart';
+import 'passport.dart';
 import 'traveler_profile.dart';
 import 'trips.dart';
 import 'watch.dart';
@@ -60,8 +62,32 @@ List<Widget> headerActions(BuildContext context, {bool withSearch = true}) {
   ];
 }
 
-class Shell extends StatelessWidget {
+/// Traveler id from a shared passport link (…/?passport=ID). Opened once, after signing in.
+String? _passportId = () {
+  final id = Uri.base.queryParameters['passport'];
+  return id != null && RegExp(r'^[0-9a-fA-F-]{36}$').hasMatch(id) ? id : null;
+}();
+
+class Shell extends StatefulWidget {
   const Shell({super.key});
+  @override
+  State<Shell> createState() => _ShellState();
+}
+
+class _ShellState extends State<Shell> {
+  @override
+  void initState() {
+    super.initState();
+    if (_passportId != null) WidgetsBinding.instance.addPostFrameCallback((_) => _openPassport());
+  }
+
+  void _openPassport() {
+    final id = _passportId;
+    if (id == null || !mounted) return;
+    _passportId = null;
+    final s = context.read<AppState>();
+    go(context, id == Backend.uid ? PassportScreen(name: s.name, saidCountries: s.countries) : PassportScreen(userId: id));
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -123,7 +149,7 @@ class _SideRail extends StatelessWidget {
 
     return Container(
       width: 88,
-      decoration: const BoxDecoration(color: C.card, border: Border(right: BorderSide(color: C.line))),
+      decoration: BoxDecoration(color: C.card, border: Border(right: BorderSide(color: C.line))),
       child: SafeArea(
         // Scrolls on short windows (e.g. a laptop at 700 px) instead of overflowing.
         child: LayoutBuilder(builder: (context, box) => SingleChildScrollView(
@@ -139,7 +165,7 @@ class _SideRail extends StatelessWidget {
               width: 46,
               height: 46,
               decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(15)),
-              child: const Icon(Icons.travel_explore_rounded, color: C.on, size: 26),
+              child: Icon(Icons.travel_explore_rounded, color: C.on, size: 26),
             ),
           ),
           const SizedBox(height: 18),
@@ -152,7 +178,7 @@ class _SideRail extends StatelessWidget {
                 width: 46,
                 height: 46,
                 decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: C.primary, width: 1.5)),
-                child: const Icon(Icons.add_rounded, color: C.primary),
+                child: Icon(Icons.add_rounded, color: C.primary),
               ),
             ),
           ),
@@ -243,10 +269,10 @@ class _PillBar extends StatelessWidget {
             child: Container(
               height: 64,
               decoration: BoxDecoration(
-                color: const Color(0xF2152827),
+                color: C.bar,
                 borderRadius: BorderRadius.circular(32),
                 border: Border.all(color: C.line),
-                boxShadow: const [BoxShadow(color: Color(0x66000000), blurRadius: 24, offset: Offset(0, 8))],
+                boxShadow: [BoxShadow(color: Color(isLight ? 0x1F000000 : 0x66000000), blurRadius: 24, offset: Offset(0, 8))],
               ),
               child: Row(children: [
                 tab(0),
@@ -259,7 +285,7 @@ class _PillBar extends StatelessWidget {
                     child: InkWell(
                       customBorder: const CircleBorder(),
                       onTap: () => go(context, const CreatePostScreen()),
-                      child: const SizedBox(width: 50, height: 50, child: Icon(Icons.add_rounded, color: C.on, size: 28)),
+                      child: SizedBox(width: 50, height: 50, child: Icon(Icons.add_rounded, color: C.on, size: 28)),
                     ),
                   ),
                 ),

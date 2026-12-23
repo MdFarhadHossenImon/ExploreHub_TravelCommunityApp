@@ -393,7 +393,7 @@ class _WayloScreenState extends State<WayloScreen> {
                     ActionChip(
                       backgroundColor: C.tint,
                       side: BorderSide.none,
-                      label: Text(a, style: const TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
+                      label: Text(a, style: TextStyle(color: C.primary, fontWeight: FontWeight.w600)),
                       onPressed: () => _send(a),
                     ),
                 ]),
@@ -433,7 +433,7 @@ class _WayloScreenState extends State<WayloScreen> {
                     const Text('Waylo', style: TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                     const SizedBox(height: 2),
                     Text(tr('Hi! I\'m Waylo, your travel buddy in ExploreHub. Ask me where to go, how to get there, the best time, the cost, the weather, or how to use the app. You can write in English, বাংলা or Banglish.'),
-                        style: const TextStyle(color: C.muted, height: 1.4)),
+                        style: TextStyle(color: C.muted, height: 1.4)),
                   ]),
                 ),
               ]),
@@ -444,7 +444,7 @@ class _WayloScreenState extends State<WayloScreen> {
                 ]),
               for (var i = 0; i < _msgs.length; i++) _bubble(_msgs[i], g.data, last: i == _msgs.length - 1),
               if (_busy)
-                const Padding(
+                Padding(
                   padding: EdgeInsets.symmetric(vertical: 8),
                   child: Row(children: [
                     SizedBox(width: 18, height: 18, child: CircularProgressIndicator(strokeWidth: 2)),

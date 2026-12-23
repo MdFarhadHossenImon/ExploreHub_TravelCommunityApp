@@ -12,6 +12,7 @@ import '../core/theme.dart';
 import '../data/social.dart';
 import '../state/social_state.dart';
 import '../widgets/common.dart';
+import '../widgets/safety_menu.dart';
 import '../widgets/pull_refresh.dart';
 import '../widgets/social_widgets.dart';
 import 'traveler_profile.dart';
@@ -107,7 +108,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
                           ? Container(
                               padding: const EdgeInsets.symmetric(horizontal: 7, vertical: 3),
                               decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(10)),
-                              child: Text('${cv.unread}', style: const TextStyle(color: C.on, fontWeight: FontWeight.w800, fontSize: 11)),
+                              child: Text('${cv.unread}', style: TextStyle(color: C.on, fontWeight: FontWeight.w800, fontSize: 11)),
                             )
                           : null,
                     ),
@@ -119,7 +120,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
 
     final newChat = IconButton(
       tooltip: tr('New message'),
-      icon: const Icon(Icons.edit_square, color: C.primary),
+      icon: Icon(Icons.edit_square, color: C.primary),
       onPressed: () async {
         final t = await showModalBottomSheet<Traveler>(
           context: context,
@@ -145,7 +146,7 @@ class _MessagesScreenState extends State<MessagesScreen> {
       appBar: AppBar(leading: const BackCircle(), leadingWidth: 56, title: Text(tr('Messages')), actions: [newChat]),
       body: Row(children: [
         SizedBox(width: 360, child: inbox),
-        const VerticalDivider(width: 1, color: C.line),
+        VerticalDivider(width: 1, color: C.line),
         Expanded(child: _open == null ? const EmptyState(Icons.forum_outlined, 'Pick a chat', 'Your conversations show here.') : ChatView(key: ValueKey(_open!.id), conversation: _open!)),
       ]),
     );
@@ -175,15 +176,16 @@ class ChatScreen extends StatelessWidget {
                 Text(conversation.title, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 15, fontWeight: FontWeight.w700)),
                 Text(
                   conversation.isGroup ? '${people.length + 1} travelers' : (context.watch<SocialState>().isOnline(people.first) ? 'Active now' : 'Offline'),
-                  style: const TextStyle(fontSize: 11.5, color: C.muted, fontWeight: FontWeight.w400),
+                  style: TextStyle(fontSize: 11.5, color: C.muted, fontWeight: FontWeight.w400),
                 ),
               ]),
             ),
           ]),
         ),
         actions: [
-          IconButton(tooltip: tr('Voice call'), onPressed: () => toast(context, tr('Calling is coming soon')), icon: const Icon(Icons.call_rounded, color: C.primary)),
-          IconButton(tooltip: tr('Video call'), onPressed: () => toast(context, tr('Video calls are coming soon')), icon: const Icon(Icons.videocam_rounded, color: C.primary)),
+          IconButton(tooltip: tr('Voice call'), onPressed: () => toast(context, tr('Calling is coming soon')), icon: Icon(Icons.call_rounded, color: C.primary)),
+          IconButton(tooltip: tr('Video call'), onPressed: () => toast(context, tr('Video calls are coming soon')), icon: Icon(Icons.videocam_rounded, color: C.primary)),
+          if (!conversation.isGroup) SafetyMenu(people.first, onBlocked: () => Navigator.of(context).maybePop()),
         ],
       ),
       body: Constrained(maxWidth: 760, child: ChatView(conversation: conversation, showHeader: false)),
@@ -352,7 +354,7 @@ class _ChatViewState extends State<ChatView> {
       if (widget.showHeader)
         Container(
           padding: const EdgeInsets.fromLTRB(16, 10, 8, 10),
-          decoration: const BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
+          decoration: BoxDecoration(border: Border(bottom: BorderSide(color: C.line))),
           child: Row(children: [
             cv.isGroup ? AvatarStack(people, radius: 14) : PersonAvatar(people.first, radius: 20, showOnline: true),
             const SizedBox(width: 10),
@@ -360,13 +362,13 @@ class _ChatViewState extends State<ChatView> {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(cv.title, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                 Text(cv.isGroup ? '${people.length + 1} travelers' : (context.watch<SocialState>().isOnline(people.first) ? 'Active now' : 'Offline'),
-                    style: const TextStyle(color: C.muted, fontSize: 12)),
+                    style: TextStyle(color: C.muted, fontSize: 12)),
               ]),
             ),
-            IconButton(tooltip: tr('Voice call'), onPressed: () => toast(context, tr('Calling is coming soon')), icon: const Icon(Icons.call_rounded, color: C.primary)),
-            IconButton(tooltip: tr('Video call'), onPressed: () => toast(context, tr('Video calls are coming soon')), icon: const Icon(Icons.videocam_rounded, color: C.primary)),
+            IconButton(tooltip: tr('Voice call'), onPressed: () => toast(context, tr('Calling is coming soon')), icon: Icon(Icons.call_rounded, color: C.primary)),
+            IconButton(tooltip: tr('Video call'), onPressed: () => toast(context, tr('Video calls are coming soon')), icon: Icon(Icons.videocam_rounded, color: C.primary)),
             if (!cv.isGroup)
-              IconButton(tooltip: tr('Profile'), onPressed: () => go(context, TravelerProfileScreen(traveler: people.first)), icon: const Icon(Icons.info_outline_rounded, color: C.primary)),
+              IconButton(tooltip: tr('Profile'), onPressed: () => go(context, TravelerProfileScreen(traveler: people.first)), icon: Icon(Icons.info_outline_rounded, color: C.primary)),
           ]),
         ),
       Expanded(
@@ -383,7 +385,7 @@ class _ChatViewState extends State<ChatView> {
                   cv.isGroup ? AvatarStack(people, radius: 22) : Avatar(people.first.seed, name: people.first.name, radius: 34),
                   const SizedBox(height: 8),
                   Text(cv.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                  Text(cv.isGroup ? tr('Group chat for your trip') : tr('You are travel buddies on ExploreHub'), style: const TextStyle(color: C.muted, fontSize: 12)),
+                  Text(cv.isGroup ? tr('Group chat for your trip') : tr('You are travel buddies on ExploreHub'), style: TextStyle(color: C.muted, fontSize: 12)),
                 ]),
               );
             }
@@ -408,7 +410,7 @@ class _ChatViewState extends State<ChatView> {
                         if (cv.isGroup && !mine && !prevSame)
                           Padding(
                             padding: const EdgeInsets.only(left: 4, bottom: 2),
-                            child: Text(sender!.first, style: const TextStyle(color: C.muted, fontSize: 11)),
+                            child: Text(sender!.first, style: TextStyle(color: C.muted, fontSize: 11)),
                           ),
                         GestureDetector(
                           onLongPress: mine ? () => _confirmDelete(context, cv, m) : null,
@@ -427,7 +429,7 @@ class _ChatViewState extends State<ChatView> {
                         if (mine && i == cv.messages.length)
                           Padding(
                             padding: const EdgeInsets.only(top: 3, right: 4),
-                            child: Text('${_status(cv)} · ${tr('Hold to delete')}', style: const TextStyle(color: C.muted, fontSize: 10.5)),
+                            child: Text('${_status(cv)} · ${tr('Hold to delete')}', style: TextStyle(color: C.muted, fontSize: 10.5)),
                           ),
                       ]),
                     ),
@@ -442,15 +444,15 @@ class _ChatViewState extends State<ChatView> {
         top: false,
         child: Container(
           padding: const EdgeInsets.fromLTRB(8, 8, 8, 8),
-          decoration: const BoxDecoration(border: Border(top: BorderSide(color: C.line))),
+          decoration: BoxDecoration(border: Border(top: BorderSide(color: C.line))),
           child: Row(children: [
-            IconButton(tooltip: tr('Share location'), onPressed: () => _send('📍 Shared my location'), icon: const Icon(Icons.location_on_rounded, color: C.primary)),
+            IconButton(tooltip: tr('Share location'), onPressed: () => _send('📍 Shared my location'), icon: Icon(Icons.location_on_rounded, color: C.primary)),
             IconButton(
               tooltip: tr('Send a photo'),
               onPressed: _sendingPhoto ? null : _pickPhoto,
               icon: _sendingPhoto
                   ? const SizedBox(width: 20, height: 20, child: CircularProgressIndicator(strokeWidth: 2))
-                  : const Icon(Icons.image_rounded, color: C.primary),
+                  : Icon(Icons.image_rounded, color: C.primary),
             ),
             Expanded(
               child: TextField(
@@ -460,13 +462,13 @@ class _ChatViewState extends State<ChatView> {
                 decoration: InputDecoration(
                   hintText: tr('Message...'),
                   isDense: true,
-                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: C.line)),
-                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: C.line)),
-                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: const BorderSide(color: C.primary)),
+                  border: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: C.line)),
+                  enabledBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: C.line)),
+                  focusedBorder: OutlineInputBorder(borderRadius: BorderRadius.circular(24), borderSide: BorderSide(color: C.primary)),
                 ),
               ),
             ),
-            IconButton(tooltip: tr('Send'), onPressed: _send, icon: const Icon(Icons.send_rounded, color: C.primary)),
+            IconButton(tooltip: tr('Send'), onPressed: _send, icon: Icon(Icons.send_rounded, color: C.primary)),
           ]),
         ),
       ),
@@ -513,14 +515,14 @@ class _TypingBubbleState extends State<_TypingBubble> with SingleTickerProviderS
                     width: 7,
                     height: 7,
                     margin: const EdgeInsets.symmetric(horizontal: 2),
-                    decoration: const BoxDecoration(color: C.muted, shape: BoxShape.circle),
+                    decoration: BoxDecoration(color: C.muted, shape: BoxShape.circle),
                   ),
                 ),
             ]),
           ),
         ),
         const SizedBox(width: 8),
-        Flexible(child: Text(label, style: const TextStyle(color: C.muted, fontSize: 11.5), overflow: TextOverflow.ellipsis)),
+        Flexible(child: Text(label, style: TextStyle(color: C.muted, fontSize: 11.5), overflow: TextOverflow.ellipsis)),
       ]),
     );
   }
@@ -575,7 +577,7 @@ class _PhotoMissing extends StatelessWidget {
   const _PhotoMissing();
   @override
   Widget build(BuildContext context) =>
-      Center(child: Column(mainAxisSize: MainAxisSize.min, children: [const Icon(Icons.broken_image_outlined, color: C.muted), Text(tr('Photo unavailable'), style: const TextStyle(color: C.muted, fontSize: 11))]));
+      Center(child: Column(mainAxisSize: MainAxisSize.min, children: [Icon(Icons.broken_image_outlined, color: C.muted), Text(tr('Photo unavailable'), style: TextStyle(color: C.muted, fontSize: 11))]));
 }
 
 Future<void> _confirmDelete(BuildContext context, Conversation cv, Message m) async {
@@ -585,7 +587,7 @@ Future<void> _confirmDelete(BuildContext context, Conversation cv, Message m) as
     builder: (c) => SafeArea(
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         ListTile(
-          leading: const Icon(Icons.delete_outline_rounded, color: C.danger),
+          leading: Icon(Icons.delete_outline_rounded, color: C.danger),
           title: Text(tr('Delete for everyone'), style: TextStyle(color: C.danger)),
           onTap: () => Navigator.pop(c, true),
         ),

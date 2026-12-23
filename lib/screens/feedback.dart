@@ -33,7 +33,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         padding: const EdgeInsets.only(top: 22, bottom: 10),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(tr(title), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
-          if (hint != null) Text(tr(hint), style: const TextStyle(color: C.muted, fontSize: 12)),
+          if (hint != null) Text(tr(hint), style: TextStyle(color: C.muted, fontSize: 12)),
         ]),
       );
 
@@ -74,7 +74,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       await showDialog(
         context: context,
         builder: (c) => AlertDialog(
-          icon: const Icon(Icons.favorite_rounded, color: C.primary, size: 40),
+          icon: Icon(Icons.favorite_rounded, color: C.primary, size: 40),
           title: Text(tr('Thank you!')),
           content: Text(tr('Your feedback helps make ExploreHub better for every traveler.')),
           actions: [FilledButton(onPressed: () => Navigator.pop(c), child: Text(tr('Done')))],

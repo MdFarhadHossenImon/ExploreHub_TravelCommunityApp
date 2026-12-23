@@ -200,14 +200,14 @@ class _NotificationTile extends StatelessWidget {
                 Text(n.title, style: TextStyle(fontWeight: n.read ? FontWeight.w500 : FontWeight.w700, fontSize: 14, height: 1.3)),
                 if (n.body.isNotEmpty) ...[
                   const SizedBox(height: 3),
-                  Text(n.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: C.muted, height: 1.35)),
+                  Text(n.body, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: C.muted, height: 1.35)),
                 ],
                 const SizedBox(height: 4),
                 Text(n.time, style: TextStyle(fontSize: 11.5, color: n.read ? C.muted : C.primary, fontWeight: FontWeight.w600)),
               ]),
             ),
             if (!n.read)
-              Container(width: 10, height: 10, margin: const EdgeInsets.only(left: 8), decoration: const BoxDecoration(color: C.primary, shape: BoxShape.circle)),
+              Container(width: 10, height: 10, margin: const EdgeInsets.only(left: 8), decoration: BoxDecoration(color: C.primary, shape: BoxShape.circle)),
           ]),
         ),
       ),

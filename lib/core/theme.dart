@@ -1,23 +1,49 @@
 import 'package:flutter/material.dart';
 import 'package:google_fonts/google_fonts.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
-/// Brand tokens: deep green surfaces with warm tan accents.
-/// (Names kept from the first version so every screen picks up the new look.)
+/// 'dark' (default) or 'light'. Remembered on this device; changing it repaints the whole app.
+final appTheme = ValueNotifier<String>('dark');
+bool get isLight => appTheme.value == 'light';
+
+Future<void> loadThemeMode() async {
+  try {
+    final p = await SharedPreferences.getInstance();
+    appTheme.value = p.getString('theme') == 'light' ? 'light' : 'dark';
+  } catch (_) {}
+}
+
+Future<void> setThemeMode(String v) async {
+  appTheme.value = v == 'light' ? 'light' : 'dark';
+  try {
+    final p = await SharedPreferences.getInstance();
+    await p.setString('theme', appTheme.value);
+  } catch (_) {}
+}
+
+/// Brand tokens. Dark: deep green surfaces with warm tan accents. Light: white surfaces with a
+/// deeper bronze accent, so text and icons in the accent colour stay readable on white.
 class C {
-  static const primary = Color(0xFFE8B16D); // tan accent
-  static const primaryDark = Color(0xFFC98F4A);
-  static const on = Color(0xFF1B2B2A); // text/icons placed on the accent
-  static const sky = Color(0xFF8FB3AC); // sage
-  static const ink = Color(0xFFF1ECE2); // main text
-  static const muted = Color(0xFF8EA6A2);
-  static const line = Color(0xFF2E4B49);
-  static const bg = Color(0xFF1B3130);
-  static const card = Color(0xFF223D3C);
-  static const tint = Color(0x24E8B16D);
+  static Color _c(int dark, int light) => Color(isLight ? light : dark);
+
+  static Color get primary => _c(0xFFE8B16D, 0xFF9A5B17); // accent
+  static Color get on => _c(0xFF1B2B2A, 0xFFFFFFFF); // text/icons placed on the accent
+  static Color get sky => _c(0xFF8FB3AC, 0xFF3F736B); // sage
+  static Color get ink => _c(0xFFF1ECE2, 0xFF1B2B2A); // main text
+  static Color get muted => _c(0xFF8EA6A2, 0xFF5B706D);
+  static Color get line => _c(0xFF2E4B49, 0xFFDFE5E2);
+  static Color get bg => _c(0xFF1B3130, 0xFFF6F8F7);
+  static Color get card => _c(0xFF223D3C, 0xFFFFFFFF);
+  static Color get bar => _c(0xF2152827, 0xF7FFFFFF); // floating bottom bar
+  static Color get tint => _c(0x24E8B16D, 0x1F9A5B17);
+  static Color get star => _c(0xFFF5B301, 0xFFC78500);
+  static Color get ok => _c(0xFFE8B16D, 0xFF9A5B17);
+  static Color get danger => _c(0xFFE5806F, 0xFFC0432F);
+
+  /// The tan accent on photos, videos and the globe, which stay dark in both modes.
+  static const glow = Color(0xFFE8B16D);
+  static const onGlow = Color(0xFF1B2B2A);
   static const cream = Color(0xFFF5F0E6); // light splash / logo background
-  static const star = Color(0xFFF5B301);
-  static const ok = Color(0xFFE8B16D);
-  static const danger = Color(0xFFE5806F);
 }
 
 /// Cards are separated by a hairline border instead of a drop shadow on dark surfaces.
@@ -28,20 +54,33 @@ OutlineInputBorder _border(Color c) => OutlineInputBorder(
       borderSide: BorderSide(color: c),
     );
 
+// Built with the light / dark constructors, not copyWith: colours that are not named here then follow
+// the brand accent instead of Material's default purple.
 ThemeData buildTheme() {
   final base = ThemeData(
     useMaterial3: true,
-    brightness: Brightness.dark,
-    colorScheme: const ColorScheme.dark(
-      primary: C.primary,
-      onPrimary: C.on,
-      secondary: C.sky,
-      onSecondary: C.on,
-      surface: C.card,
-      onSurface: C.ink,
-      error: C.danger,
-      outline: C.line,
-    ),
+    brightness: isLight ? Brightness.light : Brightness.dark,
+    colorScheme: isLight
+        ? ColorScheme.light(
+            primary: C.primary,
+            onPrimary: C.on,
+            secondary: C.sky,
+            onSecondary: C.on,
+            surface: C.card,
+            onSurface: C.ink,
+            error: C.danger,
+            outline: C.line,
+          )
+        : ColorScheme.dark(
+            primary: C.primary,
+            onPrimary: C.on,
+            secondary: C.sky,
+            onSecondary: C.on,
+            surface: C.card,
+            onSurface: C.ink,
+            error: C.danger,
+            outline: C.line,
+          ),
     scaffoldBackgroundColor: C.bg,
     canvasColor: C.bg,
     dividerColor: C.line,
@@ -69,9 +108,9 @@ ThemeData buildTheme() {
       focusedErrorBorder: _border(C.danger),
     ),
     cardColor: C.card,
-    dividerTheme: const DividerThemeData(color: C.line, thickness: 1),
+    dividerTheme: DividerThemeData(color: C.line, thickness: 1),
     dialogTheme: DialogThemeData(backgroundColor: C.card, shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(22))),
-    bottomSheetTheme: const BottomSheetThemeData(
+    bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: C.card,
       surfaceTintColor: Colors.transparent,
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.vertical(top: Radius.circular(26))),
@@ -89,7 +128,7 @@ ThemeData buildTheme() {
         foregroundColor: C.muted,
         selectedBackgroundColor: C.primary,
         selectedForegroundColor: C.on,
-        side: const BorderSide(color: C.line),
+        side: BorderSide(color: C.line),
       ),
     ),
     switchTheme: SwitchThemeData(
@@ -100,6 +139,6 @@ ThemeData buildTheme() {
       style: FilledButton.styleFrom(backgroundColor: C.primary, foregroundColor: C.on),
     ),
     textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: C.primary)),
-    navigationBarTheme: const NavigationBarThemeData(backgroundColor: C.card, indicatorColor: C.primary),
+    navigationBarTheme: NavigationBarThemeData(backgroundColor: C.card, indicatorColor: C.primary),
   );
 }

@@ -81,7 +81,7 @@ class _SearchScreenState extends State<SearchScreen> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: tr('Search here'),
-            prefixIcon: const Icon(Icons.search_rounded, color: C.muted),
+            prefixIcon: Icon(Icons.search_rounded, color: C.muted),
             suffixIcon: _q.text.isEmpty ? null : IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _q.clear())),
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
           ),
@@ -96,13 +96,13 @@ class _SearchScreenState extends State<SearchScreen> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line)),
             child: Row(children: [
-              const Icon(Icons.location_on, color: C.primary, size: 20),
+              Icon(Icons.location_on, color: C.primary, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                   Text(tr('Dhaka, Bangladesh'), style: TextStyle(fontWeight: FontWeight.w500)),
                   const SizedBox(height: 4),
-                  Text('${fmtDate(_range.start)} to ${fmtDate(_range.end)}  ·  $_guests guests', style: const TextStyle(fontSize: 11.5, color: C.muted)),
+                  Text('${fmtDate(_range.start)} to ${fmtDate(_range.end)}  ·  $_guests guests', style: TextStyle(fontSize: 11.5, color: C.muted)),
                 ]),
               ),
               TextButton.icon(onPressed: _edit, icon: const Icon(Icons.edit_calendar_rounded, size: 18), label: Text(tr('Edit'))),
@@ -147,9 +147,9 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(8),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    const Icon(Icons.public_rounded, size: 16, color: C.primary),
+                    Icon(Icons.public_rounded, size: 16, color: C.primary),
                     const SizedBox(width: 4),
-                    Text(_region ?? tr('Anywhere'), style: const TextStyle(color: C.primary, fontSize: 13)),
+                    Text(_region ?? tr('Anywhere'), style: TextStyle(color: C.primary, fontSize: 13)),
                   ]),
                 ),
               ),
@@ -158,7 +158,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 itemBuilder: (_) => [for (var i = 0; i < _sorts.length; i++) PopupMenuItem(value: i, child: Text(_sorts[i]))],
                 child: Padding(
                   padding: const EdgeInsets.all(8),
-                  child: Text(_sorts[_sort], style: const TextStyle(color: C.primary, fontSize: 13)),
+                  child: Text(_sorts[_sort], style: TextStyle(color: C.primary, fontSize: 13)),
                 ),
               ),
             ]),
@@ -216,9 +216,9 @@ class PlaceCard extends StatelessWidget {
                 ]),
                 RatingText(p.rating),
                 Row(children: [
-                  const Icon(Icons.location_on, color: C.primary, size: 13),
+                  Icon(Icons.location_on, color: C.primary, size: 13),
                   const SizedBox(width: 2),
-                  Expanded(child: Text(p.where, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11, color: C.muted))),
+                  Expanded(child: Text(p.where, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: C.muted))),
                 ]),
                 const Spacer(),
                 Row(children: [
@@ -229,7 +229,7 @@ class PlaceCard extends StatelessWidget {
                     Text('from ${moneyApprox(p.dailyBudget)}', style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
                     Text(tr(' /day'), style: TextStyle(fontSize: 11, color: C.muted)),
                   ] else
-                    Text(tr(p.category), style: const TextStyle(fontSize: 12, color: C.muted)),
+                    Text(tr(p.category), style: TextStyle(fontSize: 12, color: C.muted)),
                   const Spacer(),
                   Container(
                     padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 6),

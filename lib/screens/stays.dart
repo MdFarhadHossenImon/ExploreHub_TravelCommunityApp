@@ -142,7 +142,7 @@ class _StaysScreenState extends State<StaysScreen> {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: C.line)),
                       child: Row(children: [
-                        const Icon(Icons.date_range_rounded, color: C.muted, size: 19),
+                        Icon(Icons.date_range_rounded, color: C.muted, size: 19),
                         const SizedBox(width: 8),
                         Expanded(child: Text('${fmtDate(_in)} – ${fmtDate(_out)}  ·  $nights night${nights == 1 ? '' : 's'}', style: const TextStyle(fontSize: 12.5), overflow: TextOverflow.ellipsis)),
                       ]),
@@ -155,7 +155,7 @@ class _StaysScreenState extends State<StaysScreen> {
                   child: Row(children: [
                     IconButton(visualDensity: VisualDensity.compact, onPressed: _guests > 1 ? () => setState(() => _guests--) : null, icon: const Icon(Icons.remove_rounded, size: 18)),
                     Text('$_guests', style: const TextStyle(fontWeight: FontWeight.w700)),
-                    const Icon(Icons.person_rounded, size: 16, color: C.muted),
+                    Icon(Icons.person_rounded, size: 16, color: C.muted),
                     IconButton(visualDensity: VisualDensity.compact, onPressed: _guests < 12 ? () => setState(() => _guests++) : null, icon: const Icon(Icons.add_rounded, size: 18)),
                   ]),
                 ),
@@ -173,7 +173,7 @@ class _StaysScreenState extends State<StaysScreen> {
           else if (_error != null)
             EmptyState(Icons.cloud_off_rounded, 'Could not load stays', _error!)
           else if (_stays == null)
-            const Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator(color: C.primary)))
+            Padding(padding: EdgeInsets.all(40), child: Center(child: CircularProgressIndicator(color: C.primary)))
           else if (_stays!.isEmpty)
             const EmptyState(Icons.hotel_rounded, 'No listed stays nearby', 'Nothing is mapped near this spot yet. Use "Compare prices" above to search hotels in the area.')
           else ...[
@@ -230,7 +230,7 @@ class _StayCard extends StatelessWidget {
     Widget act(IconData i, String label, String url) => Padding(
           padding: const EdgeInsets.only(right: 8),
           child: OutlinedButton.icon(
-            style: OutlinedButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 10), side: const BorderSide(color: C.line)),
+            style: OutlinedButton.styleFrom(visualDensity: VisualDensity.compact, padding: const EdgeInsets.symmetric(horizontal: 10), side: BorderSide(color: C.line)),
             onPressed: () => openLink(context, url),
             icon: Icon(i, size: 16),
             label: Text(tr(label), style: const TextStyle(fontSize: 12.5)),
@@ -255,13 +255,13 @@ class _StayCard extends StatelessWidget {
               Text(s.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15)),
               const SizedBox(height: 3),
               Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
-                Text(s.kindLabel, style: const TextStyle(color: C.muted, fontSize: 12)),
+                Text(s.kindLabel, style: TextStyle(color: C.muted, fontSize: 12)),
                 if (s.stars != null) Text('★' * s.stars!.round(), style: const TextStyle(color: Color(0xFFFFC107), fontSize: 12)),
-                if (s.distanceKm != null) Text('${s.distanceKm! < 1 ? '${(s.distanceKm! * 1000).round()} m' : '${s.distanceKm} km'} away', style: const TextStyle(color: C.muted, fontSize: 12)),
+                if (s.distanceKm != null) Text('${s.distanceKm! < 1 ? '${(s.distanceKm! * 1000).round()} m' : '${s.distanceKm} km'} away', style: TextStyle(color: C.muted, fontSize: 12)),
               ]),
               if (s.address != null) ...[
                 const SizedBox(height: 3),
-                Text(s.address!, style: const TextStyle(color: C.muted, fontSize: 12), maxLines: 2, overflow: TextOverflow.ellipsis),
+                Text(s.address!, style: TextStyle(color: C.muted, fontSize: 12), maxLines: 2, overflow: TextOverflow.ellipsis),
               ],
             ]),
           ),

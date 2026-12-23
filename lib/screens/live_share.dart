@@ -84,7 +84,7 @@ class _ShareSheetState extends State<_ShareSheet> {
             Text(tr(widget.askDuration ? 'Share live location' : 'Who can see your location'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 18)),
             if (widget.askDuration) ...[
               const SizedBox(height: 12),
-              Text(tr('For how long'), style: const TextStyle(color: C.muted, fontWeight: FontWeight.w700, fontSize: 12.5)),
+              Text(tr('For how long'), style: TextStyle(color: C.muted, fontWeight: FontWeight.w700, fontSize: 12.5)),
               const SizedBox(height: 6),
               Wrap(spacing: 8, runSpacing: 8, children: [
                 for (final o in [(const Duration(hours: 1), '1 hour'), (const Duration(hours: 8), '8 hours'), (const Duration(hours: 24), '24 hours')])
@@ -92,20 +92,20 @@ class _ShareSheetState extends State<_ShareSheet> {
               ]),
             ],
             const SizedBox(height: 14),
-            Text(tr('With whom'), style: const TextStyle(color: C.muted, fontWeight: FontWeight.w700, fontSize: 12.5)),
+            Text(tr('With whom'), style: TextStyle(color: C.muted, fontWeight: FontWeight.w700, fontSize: 12.5)),
             CheckboxListTile(
               contentPadding: EdgeInsets.zero,
               value: _buddies,
               onChanged: (v) => setState(() => _buddies = v ?? false),
-              secondary: const Icon(Icons.handshake_rounded, color: C.primary),
+              secondary: Icon(Icons.handshake_rounded, color: C.primary),
               title: Text(tr('All my travel buddies'), style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(trf('{0} buddies', [buddyCount]), style: const TextStyle(color: C.muted, fontSize: 12)),
+              subtitle: Text(trf('{0} buddies', [buddyCount]), style: TextStyle(color: C.muted, fontSize: 12)),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: const Icon(Icons.person_add_alt_1_rounded, color: C.primary),
+              leading: Icon(Icons.person_add_alt_1_rounded, color: C.primary),
               title: Text(tr('Choose people on ExploreHub'), style: const TextStyle(fontWeight: FontWeight.w700)),
-              subtitle: Text(tr('Anyone, not only buddies. They get a notification.'), style: const TextStyle(color: C.muted, fontSize: 12)),
+              subtitle: Text(tr('Anyone, not only buddies. They get a notification.'), style: TextStyle(color: C.muted, fontSize: 12)),
               trailing: TextButton(onPressed: _add, child: Text(tr(_people.isEmpty ? 'Add' : 'Edit'))),
               onTap: _add,
             ),
@@ -125,10 +125,10 @@ class _ShareSheetState extends State<_ShareSheet> {
               contentPadding: EdgeInsets.zero,
               value: _link,
               onChanged: (v) => setState(() => _link = v ?? false),
-              secondary: const Icon(Icons.link_rounded, color: C.primary),
+              secondary: Icon(Icons.link_rounded, color: C.primary),
               title: Text(tr('Family and friends without the app'), style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(tr('Get a private link to send by WhatsApp, SMS or anywhere. It stops working when sharing ends.'),
-                  style: const TextStyle(color: C.muted, fontSize: 12)),
+                  style: TextStyle(color: C.muted, fontSize: 12)),
             ),
             const SizedBox(height: 8),
             FilledButton.icon(
@@ -142,7 +142,7 @@ class _ShareSheetState extends State<_ShareSheet> {
             if (empty)
               Padding(
                 padding: const EdgeInsets.only(top: 6),
-                child: Text(tr('Pick at least one: buddies, people, or a link.'), style: const TextStyle(color: C.muted, fontSize: 12)),
+                child: Text(tr('Pick at least one: buddies, people, or a link.'), style: TextStyle(color: C.muted, fontSize: 12)),
               ),
           ]),
         ),
@@ -194,7 +194,7 @@ class _PeoplePickerState extends State<_PeoplePicker> {
         ),
         Expanded(
           child: people.isEmpty
-              ? Center(child: Text(tr('No one found'), style: const TextStyle(color: C.muted)))
+              ? Center(child: Text(tr('No one found'), style: TextStyle(color: C.muted)))
               : ListView.builder(
                   controller: sc,
                   itemCount: people.length,
@@ -206,7 +206,7 @@ class _PeoplePickerState extends State<_PeoplePicker> {
                       secondary: PersonAvatar(t),
                       title: Text(t.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700)),
                       subtitle: Text(social.buddies.contains(t.id) ? tr('Travel buddy') : (t.home.isEmpty ? '@${t.handle}' : t.home),
-                          maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12)),
+                          maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12)),
                     );
                   },
                 ),
@@ -228,7 +228,7 @@ Future<void> showLiveLink(BuildContext context, String url, {VoidCallback? onTur
               Text(tr('Your live location link'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
               const SizedBox(height: 4),
               Text(tr('Anyone with this link can see where you are until sharing ends. Send it only to people you trust.'),
-                  style: const TextStyle(color: C.muted, fontSize: 12.5)),
+                  style: TextStyle(color: C.muted, fontSize: 12.5)),
               const SizedBox(height: 10),
               Container(
                 width: double.infinity,
@@ -344,11 +344,11 @@ class _LiveLinkScreenState extends State<LiveLinkScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      const Icon(Icons.location_off_rounded, size: 48, color: C.muted),
+                      Icon(Icons.location_off_rounded, size: 48, color: C.muted),
                       const SizedBox(height: 10),
                       Text(tr('This live location is no longer shared'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                       const SizedBox(height: 6),
-                      Text(tr('Sharing ended or the link was turned off. Ask them to send a new link.'), textAlign: TextAlign.center, style: const TextStyle(color: C.muted)),
+                      Text(tr('Sharing ended or the link was turned off. Ask them to send a new link.'), textAlign: TextAlign.center, style: TextStyle(color: C.muted)),
                     ]),
                   ),
                 )
@@ -384,7 +384,7 @@ class _LiveLinkScreenState extends State<LiveLinkScreen> {
                         Expanded(
                           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                             Text(name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
-                            Text(trf('Updated {0}', [_ago(DateTime.parse(d['updated_at'] as String).toLocal())]), style: const TextStyle(color: C.muted, fontSize: 12)),
+                            Text(trf('Updated {0}', [_ago(DateTime.parse(d['updated_at'] as String).toLocal())]), style: TextStyle(color: C.muted, fontSize: 12)),
                           ]),
                         ),
                         FilledButton.icon(

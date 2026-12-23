@@ -43,7 +43,7 @@ class Panel extends StatelessWidget {
         padding: margin,
         child: Material(
           color: C.card,
-          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: const BorderSide(color: C.line)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(18), side: BorderSide(color: C.line)),
           clipBehavior: Clip.antiAlias,
           child: InkWell(onTap: onTap, child: Padding(padding: padding, child: child)),
         ),
@@ -65,7 +65,7 @@ class CircleAction extends StatelessWidget {
         child: Stack(clipBehavior: Clip.none, children: [
           Material(
             color: active ? C.primary : C.card,
-            shape: const CircleBorder(side: BorderSide(color: C.line)),
+            shape: CircleBorder(side: BorderSide(color: C.line)),
             child: InkWell(
               customBorder: const CircleBorder(),
               onTap: onTap,
@@ -167,7 +167,7 @@ class BuddyButton extends StatelessWidget {
     return filled
         ? FilledButton.icon(style: style, onPressed: tap, icon: Icon(icon, size: 17), label: Text(tr(label)))
         : OutlinedButton.icon(
-            style: style.copyWith(foregroundColor: const WidgetStatePropertyAll(C.ink), side: const WidgetStatePropertyAll(BorderSide(color: C.line))),
+            style: style.copyWith(foregroundColor: WidgetStatePropertyAll(C.ink), side: WidgetStatePropertyAll(BorderSide(color: C.line))),
             onPressed: tap,
             icon: Icon(icon, size: 17),
             label: Text(tr(label)));
@@ -193,7 +193,7 @@ class ComposerCard extends StatelessWidget {
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
                 Icon(i, color: c, size: 20),
                 const SizedBox(width: 6),
-                Flexible(child: Text(tr(l), overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600))),
+                Flexible(child: Text(tr(l), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600))),
               ]),
             ),
           ),
@@ -211,7 +211,7 @@ class ComposerCard extends StatelessWidget {
               child: Container(
                 padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 11),
                 decoration: BoxDecoration(color: C.bg, borderRadius: BorderRadius.circular(24), border: Border.all(color: C.line)),
-                child: Text(tr(hint), style: const TextStyle(color: C.muted, fontSize: 13.5)),
+                child: Text(tr(hint), style: TextStyle(color: C.muted, fontSize: 13.5)),
               ),
             ),
           ),
@@ -250,7 +250,7 @@ class ShortcutTile extends StatelessWidget {
                   ? Text(tr(label), overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14))
                   : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                       Text(tr(label), maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14, height: 1.25)),
-                      Text(tr(subtitle!), maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(color: C.muted, fontSize: 12)),
+                      Text(tr(subtitle!), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12)),
                     ]),
             ),
             if (trailing != null)
@@ -282,10 +282,12 @@ class IconBubble extends StatelessWidget {
 class Pill extends StatelessWidget {
   final String text;
   final IconData? icon;
-  final Color color;
-  const Pill(this.text, {super.key, this.icon, this.color = C.primary});
+  final Color? _color;
+  const Pill(this.text, {super.key, this.icon, Color? color}) : _color = color;
   @override
-  Widget build(BuildContext context) => Container(
+  Widget build(BuildContext context) {
+    final color = _color ?? C.primary;
+    return Container(
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(color: color.withOpacity(.14), borderRadius: BorderRadius.circular(20)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
@@ -293,6 +295,7 @@ class Pill extends StatelessWidget {
           Text(tr(text), style: TextStyle(color: color, fontSize: 11.5, fontWeight: FontWeight.w600)),
         ]),
       );
+  }
 }
 
 /// Overlapping avatars ("Ayesha, Tanvir and 3 others").
@@ -368,10 +371,10 @@ class LevelCard extends StatelessWidget {
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Text(l.name, style: TextStyle(color: l.color, fontWeight: FontWeight.w800, fontSize: 16)),
                 Text('${lp.places} ${lp.places == 1 ? 'place' : tr('places')} · ${lp.countries} ${lp.countries == 1 ? 'country' : 'countries'} · ${lp.continents} ${lp.continents == 1 ? 'continent' : 'continents'}',
-                    style: const TextStyle(color: C.muted, fontSize: 12)),
+                    style: TextStyle(color: C.muted, fontSize: 12)),
               ]),
             ),
-            const Icon(Icons.info_outline_rounded, size: 18, color: C.muted),
+            Icon(Icons.info_outline_rounded, size: 18, color: C.muted),
           ]),
           if (lp.next != null) ...[
             const SizedBox(height: 10),

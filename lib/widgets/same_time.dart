@@ -98,7 +98,7 @@ class _SameTimeTravelersState extends State<SameTimeTravelers> {
       return IconButton(
         tooltip: tr('Message'),
         onPressed: () => _open(m, chat: true),
-        icon: const Icon(Icons.chat_bubble_outline_rounded, size: 19, color: C.primary),
+        icon: Icon(Icons.chat_bubble_outline_rounded, size: 19, color: C.primary),
       );
     }
     if (social.incoming.contains(id)) {
@@ -132,33 +132,33 @@ class _SameTimeTravelersState extends State<SameTimeTravelers> {
           Container(
             padding: const EdgeInsets.all(7),
             decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(11)),
-            child: const Icon(Icons.groups_rounded, color: C.primary, size: 20),
+            child: Icon(Icons.groups_rounded, color: C.primary, size: 20),
           ),
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Text(title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
-              Text(sub, style: const TextStyle(color: C.muted, fontSize: 12)),
+              Text(sub, style: TextStyle(color: C.muted, fontSize: 12)),
             ]),
           ),
           if (list != null && list.isNotEmpty)
             Container(
               padding: const EdgeInsets.symmetric(horizontal: 9, vertical: 3),
               decoration: BoxDecoration(color: C.primary, borderRadius: BorderRadius.circular(20)),
-              child: Text('${list.length}', style: const TextStyle(color: C.on, fontWeight: FontWeight.w800, fontSize: 12)),
+              child: Text('${list.length}', style: TextStyle(color: C.on, fontWeight: FontWeight.w800, fontSize: 12)),
             ),
         ]),
         const SizedBox(height: 8),
         if (list == null && !_failed)
           const Padding(padding: EdgeInsets.all(14), child: Center(child: SizedBox(width: 22, height: 22, child: CircularProgressIndicator(strokeWidth: 2.4))))
         else if (_failed)
-          Text(tr('Could not load travelers right now.'), style: const TextStyle(color: C.muted, fontSize: 12.5))
+          Text(tr('Could not load travelers right now.'), style: TextStyle(color: C.muted, fontSize: 12.5))
         else if (list!.isEmpty)
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Text(
               _trip != null ? tr('No one else has planned these dates yet. We will show them here when they do.') : tr('No trips planned here yet. Plan yours and travelers going at the same time will find you.'),
-              style: const TextStyle(color: C.muted, fontSize: 12.5),
+              style: TextStyle(color: C.muted, fontSize: 12.5),
             ),
           )
         else
@@ -169,23 +169,23 @@ class _SameTimeTravelersState extends State<SameTimeTravelers> {
               leading: _MatchAvatar(m),
               title: Row(children: [
                 Flexible(child: Text(m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-                if (m.verified) const Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.verified_rounded, size: 15, color: C.primary)),
+                if (m.verified) Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.verified_rounded, size: 15, color: C.primary)),
               ]),
               subtitle: Text(
                 '${_d(m.start)} – ${_d(m.end)}  ·  ${_trip != null ? (m.overlapDays == 1 ? tr('1 day together') : trf('{0} days together', [m.overlapDays])) : (m.home.isEmpty ? '' : trf('From {0}', [m.home]))}',
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(color: C.muted, fontSize: 12),
+                style: TextStyle(color: C.muted, fontSize: 12),
               ),
               trailing: _action(social, m),
             ),
         const SizedBox(height: 4),
         Row(children: [
-          const Icon(Icons.shield_outlined, size: 14, color: C.muted),
+          Icon(Icons.shield_outlined, size: 14, color: C.muted),
           const SizedBox(width: 6),
           Expanded(
             child: Text(tr('Only your name and dates are shown. Meet new buddies in public places first.'),
-                style: const TextStyle(color: C.muted, fontSize: 11)),
+                style: TextStyle(color: C.muted, fontSize: 11)),
           ),
         ]),
       ]),

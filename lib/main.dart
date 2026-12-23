@@ -26,6 +26,7 @@ Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
   GoogleFonts.config.allowRuntimeFetching = !kPreview; // fonts are bundled in assets/google_fonts
   await loadLang();
+  await loadThemeMode();
   await loadVideoPrefs();
   await Offline.init();
   await Backend.init(); // no-op in demo mode (no --dart-define keys)
@@ -57,6 +58,7 @@ class _ExploreHubAppState extends State<ExploreHubApp> {
   @override
   void initState() {
     super.initState();
+    appTheme.addListener(_repaint);
     if (!Backend.on) return;
     final state = context.read<AppState>();
     final social = context.read<SocialState>();
@@ -101,8 +103,22 @@ class _ExploreHubAppState extends State<ExploreHubApp> {
     });
   }
 
+  /// Light / dark switch: colours are read while building, so every built widget (const ones too)
+  /// is rebuilt in place. Open screens, scroll positions and typed text are kept.
+  void _repaint() {
+    if (!mounted) return;
+    setState(() {});
+    void rebuild(Element e) {
+      e.markNeedsBuild();
+      e.visitChildren(rebuild);
+    }
+
+    (context as Element).visitChildren(rebuild);
+  }
+
   @override
   void dispose() {
+    appTheme.removeListener(_repaint);
     _sub?.cancel();
     super.dispose();
   }
@@ -116,6 +132,7 @@ class _ExploreHubAppState extends State<ExploreHubApp> {
       navigatorObservers: [TabUrlNavObserver()],
       scaffoldMessengerKey: messengerKey,
       theme: buildTheme(),
+      themeAnimationDuration: Duration.zero,
       scrollBehavior: const _AppScroll(),
       // A live-location link (…/?live=TOKEN) opens the shared map straight away, no account needed.
       home: _liveToken != null ? LiveLinkScreen(token: _liveToken!) : const SplashScreen(),

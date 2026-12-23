@@ -16,6 +16,9 @@ class Env {
   /// Public web address of the app (used in shared links).
   static const webUrl = 'https://mdfarhadhossenimon.github.io/ExploreHub_TravelCommunityApp/';
 
+  static const privacyUrl = '${webUrl}privacy.html';
+  static const termsUrl = '${webUrl}terms.html';
+
   static bool get configured => supabaseUrl.isNotEmpty && supabaseAnonKey.isNotEmpty;
 }
 

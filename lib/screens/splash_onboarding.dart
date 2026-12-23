@@ -57,7 +57,7 @@ class _SplashScreenState extends State<SplashScreen> {
               opacity: v,
               child: Transform.scale(scale: 0.9 + 0.1 * v, child: child),
             ),
-            child: const Text('explorehub', style: TextStyle(color: C.primary, fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1.2)),
+            child: Text('explorehub', style: TextStyle(color: C.primary, fontSize: 40, fontWeight: FontWeight.w800, letterSpacing: -1.2)),
           ),
         ),
       );
@@ -71,7 +71,7 @@ class _Slide {
 const _slides = [
   _Slide('The earth has music for those who listen', 'William Shakespeare', 'onboard-mountain'),
   _Slide('Share every mile with people who get it', 'The ExploreHub community', 'onboard-friends'),
-  _Slide('Plan, book and go. Flights, trains, buses and guides in one place', 'Your whole trip, start to end', 'onboard-road'),
+  _Slide('Plan and go. Flights, trains, buses and guides in one place', 'Your whole trip, start to end', 'onboard-road'),
 ];
 
 class OnboardingScreen extends StatefulWidget {
@@ -139,7 +139,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                       child: Column(children: [
                         Text(_slides[i].quote, textAlign: TextAlign.center, style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w500, height: 1.3)),
                         const SizedBox(height: 12),
-                        Text(_slides[i].by, style: const TextStyle(color: C.muted, fontSize: 13)),
+                        Text(_slides[i].by, style: TextStyle(color: C.muted, fontSize: 13)),
                       ]),
                     ),
                   ),
