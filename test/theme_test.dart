@@ -34,6 +34,16 @@ void main() {
     }
   });
 
+  test('no default Material purple leaks into the theme', () {
+    for (final mode in ['dark', 'light']) {
+      appTheme.value = mode;
+      const material = ColorScheme.dark(), materialLight = ColorScheme.light();
+      final c = buildTheme().colorScheme;
+      expect(c.primary, C.primary);
+      expect([material.primary, materialLight.primary], isNot(contains(c.primaryContainer)), reason: mode);
+    }
+  });
+
   testWidgets('tapping Light switches the mode', (t) async {
     SharedPreferences.setMockInitialValues({});
     await t.pumpWidget(const MaterialApp(home: Scaffold(body: ThemeSwitch())));

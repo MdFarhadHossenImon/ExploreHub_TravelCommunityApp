@@ -54,20 +54,33 @@ OutlineInputBorder _border(Color c) => OutlineInputBorder(
       borderSide: BorderSide(color: c),
     );
 
+// Built with the light / dark constructors, not copyWith: colours that are not named here then follow
+// the brand accent instead of Material's default purple.
 ThemeData buildTheme() {
   final base = ThemeData(
     useMaterial3: true,
     brightness: isLight ? Brightness.light : Brightness.dark,
-    colorScheme: (isLight ? const ColorScheme.light() : const ColorScheme.dark()).copyWith(
-      primary: C.primary,
-      onPrimary: C.on,
-      secondary: C.sky,
-      onSecondary: C.on,
-      surface: C.card,
-      onSurface: C.ink,
-      error: C.danger,
-      outline: C.line,
-    ),
+    colorScheme: isLight
+        ? ColorScheme.light(
+            primary: C.primary,
+            onPrimary: C.on,
+            secondary: C.sky,
+            onSecondary: C.on,
+            surface: C.card,
+            onSurface: C.ink,
+            error: C.danger,
+            outline: C.line,
+          )
+        : ColorScheme.dark(
+            primary: C.primary,
+            onPrimary: C.on,
+            secondary: C.sky,
+            onSecondary: C.on,
+            surface: C.card,
+            onSurface: C.ink,
+            error: C.danger,
+            outline: C.line,
+          ),
     scaffoldBackgroundColor: C.bg,
     canvasColor: C.bg,
     dividerColor: C.line,
