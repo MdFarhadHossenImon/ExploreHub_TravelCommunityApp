@@ -67,6 +67,10 @@ class Backend {
   static Future<void> resendSignupCode(String email) =>
       _c.auth.resend(type: OtpType.signup, email: email, emailRedirectTo: returnUrl);
 
+  /// True while the code screen handles a password reset. Verifying the code also fires the
+  /// passwordRecovery event, and without this the app would ask for the new password twice.
+  static bool resettingWithCode = false;
+
   static Future<void> sendResetCode(String email) => _c.auth.resetPasswordForEmail(email, redirectTo: returnUrl);
 
   static Future<void> updatePassword(String password) async {

@@ -71,21 +71,16 @@ class _ExploreHubAppState extends State<ExploreHubApp> {
     _sub = Backend.authChanges.listen((e) async {
       final ctx = navKey.currentContext;
       // Load buddies, chats, groups, trips and stories whenever a session starts.
-      if ((e.event == AuthChangeEvent.initialSession || e.event == AuthChangeEvent.signedIn) && e.session != null) {
+      if ((e.event == AuthChangeEvent.initialSession || e.event == AuthChangeEvent.signedIn || e.event == AuthChangeEvent.passwordRecovery) &&
+          e.session != null) {
         social.load();
       }
       if (e.event == AuthChangeEvent.signedOut) social.clear();
       // Opened the password reset link from the email: ask for the new password right away.
-      if (e.event == AuthChangeEvent.passwordRecovery && ctx != null && ctx.mounted) {
-        final pw = await askNewPassword(ctx);
-        if (pw != null) {
-          try {
-            await Backend.updatePassword(pw);
-            say('Password updated');
-          } catch (err) {
-            say(errText(err));
-          }
-        }
+      if (e.event == AuthChangeEvent.passwordRecovery && !Backend.resettingWithCode) {
+        await SplashScreen.done;
+        final top = navKey.currentContext;
+        if (top != null && top.mounted && await askNewPassword(top, Backend.updatePassword)) say(tr('Password updated'));
       }
       // Returning from Google / Apple / Facebook: finish the sign-in and open the app.
       if (e.event == AuthChangeEvent.signedIn && !state.loggedIn) {

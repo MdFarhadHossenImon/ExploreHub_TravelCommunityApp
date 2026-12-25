@@ -20,8 +20,8 @@ The live backend is the Supabase project **explorehub-live** (Mumbai, ap-south-1
 
 Dashboard steps that only the owner can do:
 
-1. **Authentication > Email Templates**: in **Confirm signup** and **Reset password**, add `Your ExploreHub code is {{ .Token }}` so the 6-digit code screen works.
-2. **Authentication > URL Configuration**: set **Site URL** to the web app address, and add `io.explorehub.app://login-callback/` under **Redirect URLs**.
+1. **Authentication > Email Templates**: in **Confirm signup** and **Reset password**, add `Your ExploreHub code is {{ .Token }}` so the 6-digit code screen works. Leave the link out of **Reset password**: it works once, and chat previews or mail scanners can use it up before the person does.
+2. **Authentication > URL Configuration**: set **Site URL** to the web app address, and add both the web app address and `io.explorehub.app://login-callback/` under **Redirect URLs**. While the Site URL is still `http://localhost:3000`, email links open a dead page.
 3. **Authentication > SMTP Settings**: connect your own mail provider (Resend, Brevo, etc.) before launch. The built-in mailer only sends a few emails an hour.
 4. Social logins (Google, Apple, Facebook) need their own client IDs. If you skip one, remove its button in `SocialButtons` in `lib/screens/auth.dart`.
 
