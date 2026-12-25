@@ -494,7 +494,7 @@ const _bn = <String, String>{
   'Enter the email associated with your account and we will send an email with a code to reset your password.': 'আপনার অ্যাকাউন্টের ইমেইল দিন, পাসওয়ার্ড রিসেট করার কোড ইমেইলে পাঠানো হবে।',
   'A new code is on its way': 'নতুন কোড পাঠানো হচ্ছে',
   'Enter the 6-digit code': '৬ সংখ্যার কোড দিন',
-  'Password not changed. Use at least 8 characters.': 'পাসওয়ার্ড বদলায়নি। কমপক্ষে ৮ অক্ষর দিন।',
+  'Password not changed. Press Confirm to try again.': 'পাসওয়ার্ড বদলায়নি। আবার চেষ্টা করতে নিশ্চিত করুন চাপুন।',
   'Password updated': 'পাসওয়ার্ড আপডেট হয়েছে',
   'Password updated. Log in with your new password.': 'পাসওয়ার্ড আপডেট হয়েছে। নতুন পাসওয়ার্ড দিয়ে লগ ইন করুন।',
   'Verify your email': 'ইমেইল ভেরিফাই করুন',

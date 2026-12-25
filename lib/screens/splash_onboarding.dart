@@ -14,6 +14,13 @@ import 'shell.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});
+
+  static final _done = Completer<void>();
+
+  /// Completes when the splash has opened the first real screen. A dialog shown before that
+  /// would be replaced by the splash's own navigation.
+  static Future<void> get done => _done.future;
+
   @override
   State<SplashScreen> createState() => _SplashScreenState();
 }
@@ -35,6 +42,7 @@ class _SplashScreenState extends State<SplashScreen> {
           pageBuilder: (_, __, ___) => signedIn ? const Shell() : const OnboardingScreen(),
           transitionsBuilder: (_, a, __, child) => FadeTransition(opacity: a, child: child),
         ));
+        if (!SplashScreen._done.isCompleted) SplashScreen._done.complete();
       }
     });
   }

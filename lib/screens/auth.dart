@@ -385,6 +385,7 @@ class _OtpScreenState extends State<OtpScreen> {
   Timer? _timer;
   int _left = 57;
   bool _busy = false;
+  bool _verified = false;
 
   @override
   void initState() {
@@ -407,11 +408,10 @@ class _OtpScreenState extends State<OtpScreen> {
   @override
   void dispose() {
     _timer?.cancel();
+    if (widget.resetFlow) Backend.resettingWithCode = false;
     _code.dispose();
     super.dispose();
   }
-
-  Future<String?> _askNewPassword() => askNewPassword(context);
 
   Future<void> _resend() async {
     setState(_startTimer);
@@ -429,20 +429,23 @@ class _OtpScreenState extends State<OtpScreen> {
     setState(() => _busy = true);
     try {
       if (Backend.on) {
-        await Backend.verifyOtp(widget.email, _code.text, recovery: widget.resetFlow);
+        // A code works only once, so do not send it again if the person cancelled the password step.
+        if (!_verified) {
+          Backend.resettingWithCode = widget.resetFlow;
+          await Backend.verifyOtp(widget.email, _code.text, recovery: widget.resetFlow);
+          _verified = true;
+        }
         if (widget.resetFlow) {
-          final pw = await _askNewPassword();
-          if (pw == null) {
-            if (mounted) toast(context, tr('Password not changed. Use at least 8 characters.'));
+          if (!mounted) return;
+          if (!await askNewPassword(context, Backend.updatePassword)) {
+            if (mounted) toast(context, tr('Password not changed. Press Confirm to try again.'));
             return;
           }
-          await Backend.updatePassword(pw);
           if (mounted) toast(context, tr('Password updated'));
         }
         if (mounted) await _enterApp(context);
       } else if (widget.resetFlow) {
-        final pw = await _askNewPassword();
-        if (pw != null && mounted) {
+        if (await askNewPassword(context, (_) async {}) && mounted) {
           goRoot(context, const LoginScreen());
           toast(context, tr('Password updated. Log in with your new password.'));
         }
@@ -504,18 +507,67 @@ class _OtpScreenState extends State<OtpScreen> {
   }
 }
 
-/// Dialog asking for a new password (at least 8 characters). Returns null if cancelled.
-Future<String?> askNewPassword(BuildContext context) {
-  final pw = TextEditingController();
-  return showDialog<String>(
-    context: context,
-    builder: (c) => AlertDialog(
-      title: Text(tr('Create a new password')),
-      content: TextField(controller: pw, obscureText: true, decoration: InputDecoration(hintText: tr('At least 8 characters'))),
-      actions: [
-        TextButton(onPressed: () => Navigator.pop(c), child: Text(tr('Cancel'))),
-        FilledButton(onPressed: () => Navigator.pop(c, pw.text.length >= 8 ? pw.text : null), child: Text(tr('Save password'))),
-      ],
-    ),
-  );
+/// Asks for a new password (at least 8 characters) and passes it to [save]. Stays open and shows
+/// the reason if saving fails. Returns true once saved, false if cancelled.
+Future<bool> askNewPassword(BuildContext context, Future<void> Function(String) save) async =>
+    await showDialog<bool>(
+      context: context,
+      barrierDismissible: false,
+      builder: (_) => _NewPasswordDialog(save),
+    ) ??
+    false;
+
+class _NewPasswordDialog extends StatefulWidget {
+  final Future<void> Function(String) save;
+  const _NewPasswordDialog(this.save);
+  @override
+  State<_NewPasswordDialog> createState() => _NewPasswordDialogState();
+}
+
+class _NewPasswordDialogState extends State<_NewPasswordDialog> {
+  final _pw = TextEditingController();
+  String? _error;
+  bool _busy = false;
+
+  Future<void> _save() async {
+    if (_busy) return;
+    if (_pw.text.length < 8) return setState(() => _error = tr('At least 8 characters'));
+    setState(() {
+      _busy = true;
+      _error = null;
+    });
+    try {
+      await widget.save(_pw.text);
+      if (mounted) Navigator.pop(context, true);
+    } catch (e) {
+      if (mounted) {
+        setState(() {
+          _busy = false;
+          _error = errText(e);
+        });
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _pw.dispose();
+    super.dispose();
+  }
+
+  @override
+  Widget build(BuildContext context) => AlertDialog(
+        title: Text(tr('Create a new password')),
+        content: TextField(
+          controller: _pw,
+          obscureText: true,
+          autofocus: true,
+          onSubmitted: (_) => _save(),
+          decoration: InputDecoration(hintText: tr('At least 8 characters'), errorText: _error, errorMaxLines: 3),
+        ),
+        actions: [
+          TextButton(onPressed: _busy ? null : () => Navigator.pop(context, false), child: Text(tr('Cancel'))),
+          FilledButton(onPressed: _busy ? null : _save, child: Text(tr('Save password'))),
+        ],
+      );
 }
