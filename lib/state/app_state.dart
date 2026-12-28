@@ -4,6 +4,7 @@ import 'dart:typed_data';
 import 'package:flutter/foundation.dart';
 
 import '../core/env.dart';
+import '../core/media_compress.dart' show VideoPoster;
 import '../core/i18n.dart';
 import '../data/backend.dart';
 import '../data/offline.dart';
@@ -430,10 +431,11 @@ class AppState extends ChangeNotifier with ProfileExtrasState {
     required String caption,
     TagPlace? place,
     bool isVideo = false,
+    VideoPoster? poster,
     String audience = 'public',
   }) async {
     try {
-      final url = bytes == null ? '' : await Backend.upload(bytes, ext, mime);
+      final url = bytes == null ? '' : (isVideo && poster != null ? await Backend.uploadVideo(bytes, poster) : await Backend.upload(bytes, ext, mime));
       await Backend.createPost(caption: caption, mediaUrl: url, place: place, isVideo: bytes != null && isVideo, audience: audience);
       posts..clear()..addAll(await Backend.posts());
       loadVideoViews(myPosts);
