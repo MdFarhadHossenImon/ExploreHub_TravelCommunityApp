@@ -60,7 +60,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 borderRadius: BorderRadius.circular(24),
                 child: Container(
                   decoration: BoxDecoration(
-                    gradient: const RadialGradient(center: Alignment(0, -.2), radius: 1.1, colors: [Color(0xFF1F3B3A), Color(0xFF0F1F1F)]),
+                    gradient: RadialGradient(center: const Alignment(0, -.2), radius: isLight ? .9 : 1.1, colors: C.globeBox),
                     border: Border.all(color: C.line),
                     borderRadius: BorderRadius.circular(24),
                   ),

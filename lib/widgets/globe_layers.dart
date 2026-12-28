@@ -5,6 +5,8 @@ import 'dart:typed_data';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart' show rootBundle;
 
+import '../core/theme.dart';
+
 /// Map detail for the globe when you zoom in: sharper coastlines, state / division and
 /// district borders, and city, district and upazila names, like a map app.
 /// Data: Natural Earth (public domain) for the world, geoBoundaries (BBS / OCHA, CC BY 3.0 IGO)
@@ -189,12 +191,12 @@ class GeoView {
   }
 }
 
-/// Map-style text: a fill with a soft dark halo, cached by text and style.
+/// Map-style text: a fill with a soft halo, cached by theme, text and style.
 class MapText {
   static final Map<String, (TextPainter, TextPainter)> _cache = {};
 
-  static (TextPainter, TextPainter) of(String text, TextStyle style, {Color halo = const Color(0xE60B1F21), double haloWidth = 3, String kind = ''}) {
-    return _cache.putIfAbsent('$kind|${style.fontSize}|$text', () {
+  static (TextPainter, TextPainter) of(String text, TextStyle style, {Color? halo, double haloWidth = 3, String kind = ''}) {
+    return _cache.putIfAbsent('${appTheme.value}|$kind|${style.fontSize}|$text', () {
       TextPainter tp(TextStyle s) => TextPainter(text: TextSpan(text: text, style: s), textDirection: TextDirection.ltr, maxLines: 2, textAlign: TextAlign.center)..layout(maxWidth: 170);
       final stroke = tp(style.copyWith(
           color: null,
@@ -203,7 +205,7 @@ class MapText {
             ..style = PaintingStyle.stroke
             ..strokeWidth = haloWidth
             ..strokeJoin = StrokeJoin.round
-            ..color = halo));
+            ..color = halo ?? C.globeHalo));
       return (stroke, tp(style));
     });
   }

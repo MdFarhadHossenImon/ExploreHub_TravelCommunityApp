@@ -46,7 +46,32 @@ class C {
   static Color get icon => _c(0xFFE8B16D, 0xFFBE7A28);
   static Color get iconSoft => _c(0xFFFFFFFF, 0xFF748B87);
 
-  /// The tan accent on photos, videos and the globe, which stay dark in both modes.
+  // The globe: deep green with tan places in dark mode; pale sage with orange places in light mode.
+  static List<Color> get globeBox => [_c(0xFF1F3B3A, 0xFFF1F6F3), _c(0xFF0F1F1F, 0xFFD5E3DD)]; // panel, centre to edge
+  static List<Color> get globeSea => [_c(0xFF2F6E73, 0xFFD3E9E8), _c(0xFF16393C, 0xFFB3D5D4), _c(0xFF0C2224, 0xFF8DBBBA)];
+  static Color get globeAir => _c(0x38E8B16D, 0x4D5E9A8C); // glow around the globe
+  static Color get globeGrid => _c(0x0FFFFFFF, 0x59FFFFFF);
+  static Color get globeLand => _c(0xFF3F7A64, 0xFF86B999);
+  static Color get globeCoast => _c(0xB3A9D6BC, 0xB33F7A64); // zoomed in
+  static Color get globeBorder => _c(0x8C8CC3A5, 0x8C3F7A64); // zoomed out
+  static Color get globeRegion => _c(0xFFD4EADD, 0xFF2F6350); // state and district lines
+  static Color get globeDivision => _c(0xFFE9D9B8, 0xFF7A4512);
+  static Color get globeLight => _c(0x1AFFFFFF, 0x38FFFFFF); // shading, lit side
+  static Color get globeShade => _c(0x73000000, 0x471F4A45); // shading, far side
+  static Color get globeDot => _c(0xFFE8B16D, 0xFFE07B1A); // places
+  static Color get globeDotRing => _c(0x40E8B16D, 0x8CFFFFFF);
+  static Color get globeHalo => _c(0xE60B1F21, 0xE6F4FAF6); // outline behind map text
+  static Color get globeHaloSoft => _c(0xA60B1F21, 0xCCF4FAF6);
+  static Color get globeCountry => _c(0xFFF7EFE2, 0xFF1F3A35);
+  static Color get globePlace => _c(0xFFFFC98B, 0xFF7A3D0C);
+  static Color get globeCity => _c(0xFFFFFFFF, 0xFF16302C);
+  static Color get globeDivName => _c(0xFFEAD9B6, 0xFF6B3E12);
+  static Color get globeDistName => _c(0xFFE8F1EC, 0xFF1F3A35);
+  static Color get globeStateName => _c(0xFFBCD6C8, 0xFF2F5A4B);
+  static Color get globeUpaName => _c(0xFFC9DDD2, 0xFF2F5A4B);
+  static Color get globeHint => _c(0x99FFFFFF, 0xFF3D5753);
+
+  /// The tan accent on photos and videos, which stay dark in both modes.
   static const glow = Color(0xFFE8B16D);
   static const onGlow = Color(0xFF1B2B2A);
   static const cream = Color(0xFFF5F0E6); // light splash / logo background
