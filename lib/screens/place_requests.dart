@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import '../core/levels.dart';
 import '../core/theme.dart';
@@ -134,7 +135,7 @@ class _PlaceReviewScreenState extends State<PlaceReviewScreen> {
         gap,
         TextField(controller: _country, decoration: InputDecoration(labelText: tr('Country'))),
         gap,
-        TextField(controller: _about, maxLines: 3, maxLength: 2000, decoration: InputDecoration(labelText: tr('Short description (optional)'), counterText: '')),
+        TextField(controller: _about, inputFormatters: multiline, maxLines: 3, maxLength: 2000, decoration: InputDecoration(labelText: tr('Short description (optional)'), counterText: '')),
         gap,
         Text(tr('Category'), style: const TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 6),
@@ -157,7 +158,7 @@ class _PlaceReviewScreenState extends State<PlaceReviewScreen> {
           ]),
         ],
         gap,
-        TextField(controller: _note, maxLines: 2, decoration: InputDecoration(labelText: tr('Reason for declining (optional)'))),
+        TextField(controller: _note, inputFormatters: multiline, maxLines: 2, decoration: InputDecoration(labelText: tr('Reason for declining (optional)'))),
         const SizedBox(height: 16),
         Row(children: [
           Expanded(child: OutlinedButton(onPressed: _busy ? null : () => _decide(false), child: Text(tr('Decline')))),

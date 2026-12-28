@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -455,7 +456,7 @@ class _CreateMeetupScreenState extends State<CreateMeetupScreen> {
           ),
           TextField(controller: _capacity, keyboardType: TextInputType.number, decoration: InputDecoration(labelText: tr('Spots (optional)'), hintText: tr('Leave empty for no limit'))),
           const SizedBox(height: 12),
-          TextField(controller: _about, maxLines: 5, minLines: 3, maxLength: 2000, decoration: InputDecoration(labelText: tr('Details'), hintText: tr('Plan, what to bring, costs to share, contact on the day'))),
+          TextField(controller: _about, inputFormatters: multiline, maxLines: 5, minLines: 3, maxLength: 2000, decoration: InputDecoration(labelText: tr('Details'), hintText: tr('Plan, what to bring, costs to share, contact on the day'))),
           const SizedBox(height: 6),
           Text(tr('Meet in public places and share your plans with someone you trust.'), style: TextStyle(color: C.muted, fontSize: 12)),
         ]),

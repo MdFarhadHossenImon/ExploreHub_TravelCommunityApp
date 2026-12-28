@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -147,7 +148,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
             TextField(controller: _user, decoration: const InputDecoration(prefixText: '@')),
             const SizedBox(height: 14),
             _label('Bio'),
-            TextField(controller: _bio, maxLines: 3, maxLength: 160, decoration: InputDecoration(hintText: tr('What kind of traveler are you?'))),
+            TextField(controller: _bio, inputFormatters: multiline, maxLines: 3, maxLength: 160, decoration: InputDecoration(hintText: tr('What kind of traveler are you?'))),
             const SizedBox(height: 6),
             _label('Home base'),
             TextField(controller: _home, decoration: InputDecoration(hintText: tr('City, Country'), prefixIcon: Icon(Icons.home_rounded))),

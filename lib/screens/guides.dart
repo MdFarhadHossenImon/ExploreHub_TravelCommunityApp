@@ -1,6 +1,7 @@
 import 'dart:typed_data';
 
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
@@ -327,7 +328,7 @@ class _GuideSignupScreenState extends State<GuideSignupScreen> {
 
   Widget _f(TextEditingController c, String label, {String? hint, TextInputType? kb, int lines = 1}) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: TextField(controller: c, keyboardType: kb, maxLines: lines, decoration: InputDecoration(labelText: label, hintText: hint)),
+        child: TextField(controller: c, keyboardType: kb, inputFormatters: multiline, maxLines: lines, decoration: InputDecoration(labelText: label, hintText: hint)),
       );
 
   @override
@@ -535,7 +536,7 @@ class _GuideVerifyScreenState extends State<GuideVerifyScreen> {
           child: InputDecorator(decoration: InputDecoration(labelText: tr('Date of birth *')), child: Text(_dob == null ? tr('Select') : fmtDate(_dob!))),
         ),
         const SizedBox(height: 10),
-        TextField(controller: _address, maxLines: 2, decoration: InputDecoration(labelText: tr('Present address *'))),
+        TextField(controller: _address, inputFormatters: multiline, maxLines: 2, decoration: InputDecoration(labelText: tr('Present address *'))),
         const SizedBox(height: 18),
         Text(tr('Identity document'), style: TextStyle(fontWeight: FontWeight.w700)),
         const SizedBox(height: 8),
@@ -556,6 +557,7 @@ class _GuideVerifyScreenState extends State<GuideVerifyScreen> {
         TextField(
           controller: _experience,
           maxLines: 5,
+          inputFormatters: multiline,
           decoration: InputDecoration(labelText: tr('Experience details *'), hintText: tr('Where have you guided, for how long, for which agencies, what tours you lead...')),
         ),
         const SizedBox(height: 10),
@@ -746,7 +748,7 @@ class _ReviewDetailState extends State<_ReviewDetail> {
             ),
         ]),
         const SizedBox(height: 16),
-        TextField(controller: _note, maxLines: 2, decoration: InputDecoration(labelText: tr('Note to the guide (required to decline)'))),
+        TextField(controller: _note, inputFormatters: multiline, maxLines: 2, decoration: InputDecoration(labelText: tr('Note to the guide (required to decline)'))),
         const SizedBox(height: 12),
         Row(children: [
           Expanded(child: OutlinedButton(onPressed: _busy ? null : () => _decide(false), child: Text(tr('Decline')))),

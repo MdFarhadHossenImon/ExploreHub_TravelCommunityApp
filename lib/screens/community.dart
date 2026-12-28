@@ -1,5 +1,6 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import 'package:flutter/services.dart';
 import 'package:image_picker/image_picker.dart';
@@ -152,25 +153,29 @@ class _CommunityScreenState extends State<CommunityScreen> {
       body: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Expanded(
           child: PullRefresh(
-              child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: const EdgeInsets.only(bottom: 40), children: [
-            header,
-            const SizedBox(height: 16),
-            const StoryRow(padding: 28),
-            const SizedBox(height: 18),
-            chips,
-            const SizedBox(height: 18),
-            if (posts.isEmpty) empty,
+              child: CustomScrollView(physics: const AlwaysScrollableScrollPhysics(), slivers: [
+            SliverList.list(children: [
+              header,
+              const SizedBox(height: 16),
+              const StoryRow(padding: 28),
+              const SizedBox(height: 18),
+              chips,
+              const SizedBox(height: 18),
+              if (posts.isEmpty) empty,
+            ]),
             // First row of posts, then "Travelers you may know" across the feed (Facebook style), then the rest.
             for (final (from, to) in [(0, 1), (1, 1 << 30)]) ...[
-              if (from == 1 && _filter == 'For you') const Padding(padding: EdgeInsets.symmetric(horizontal: 16), child: PeopleStrip()),
-              Padding(
+              if (from == 1 && _filter == 'For you')
+                const SliverPadding(padding: EdgeInsets.symmetric(horizontal: 16), sliver: SliverToBoxAdapter(child: PeopleStrip())),
+              // Two lists side by side that build only the posts near the screen.
+              SliverPadding(
                 padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Expanded(child: Column(children: [for (final p in left.skip(from).take(to - from)) PostCard(p)])),
-                  Expanded(child: Column(children: [for (final p in right.skip(from).take(to - from)) PostCard(p)])),
+                sliver: SliverCrossAxisGroup(slivers: [
+                  for (final side in [left, right]) SliverList.list(children: [for (final p in side.skip(from).take(to - from)) PostCard(p)]),
                 ]),
               ),
             ],
+            const SliverPadding(padding: EdgeInsets.only(bottom: 40)),
           ])),
         ),
         Container(
@@ -270,7 +275,7 @@ class PostCard extends StatelessWidget {
           Row(children: [
             Avatar(s.avatarSeed, name: s.name, radius: 18),
             const SizedBox(width: 10),
-            Expanded(child: TextField(controller: note, maxLines: 2, minLines: 1, decoration: InputDecoration(hintText: tr('Say something about this (optional)')))),
+            Expanded(child: TextField(controller: note, inputFormatters: multiline, maxLines: 2, minLines: 1, decoration: InputDecoration(hintText: tr('Say something about this (optional)')))),
           ]),
           const SizedBox(height: 10),
           PrimaryButton('Share to my feed', icon: Icons.repeat_rounded, onPressed: () async {
@@ -337,7 +342,7 @@ class PostCard extends StatelessWidget {
                 AudienceButton(value: aud, onChanged: (v) => setD(() => aud = v)),
                 const SizedBox(height: 10),
               ],
-              TextField(controller: ctl, maxLines: 6, minLines: 2, maxLength: 2000),
+              TextField(controller: ctl, inputFormatters: multiline, maxLines: 6, minLines: 2, maxLength: 2000),
               MentionBar(controller: ctl, picked: picked),
             ]),
           ),

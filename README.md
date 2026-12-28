@@ -113,7 +113,7 @@ flutter run              # or: flutter run -d chrome
 
 ### Run in live mode
 
-1. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/social.sql` (and optionally `seed.sql` and `photos_and_grants.sql`), then the other files in `supabase/`, ending with `place_requests.sql`.
+1. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/social.sql` (and optionally `seed.sql` and `photos_and_grants.sql`), then the other files in `supabase/`, ending with `place_requests.sql` and `feedback_photos.sql`.
 2. Deploy the Edge Functions in `supabase/functions/` (`waylo`, `free-planner`, `ai-planner`).
 3. Start the app with your project keys:
 

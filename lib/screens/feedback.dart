@@ -1,11 +1,31 @@
 import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/theme.dart';
 import '../data/backend.dart';
 import '../widgets/common.dart';
+
+/// Photo type from the first bytes of the file: (extension, MIME type), or null when browsers can't show it.
+@visibleForTesting
+(String, String)? photoType(Uint8List b) {
+  bool at(int i, List<int> sig) => b.length >= i + sig.length && [for (var k = 0; k < sig.length; k++) b[i + k] == sig[k]].every((x) => x);
+  if (at(0, const [0xFF, 0xD8, 0xFF])) return ('jpg', 'image/jpeg');
+  if (at(0, const [0x89, 0x50, 0x4E, 0x47])) return ('png', 'image/png');
+  if (at(0, const [0x47, 0x49, 0x46, 0x38])) return ('gif', 'image/gif');
+  if (at(0, const [0x52, 0x49, 0x46, 0x46]) && at(8, const [0x57, 0x45, 0x42, 0x50])) return ('webp', 'image/webp');
+  return null;
+}
+
+class _Shot {
+  final Uint8List bytes;
+  final String ext, mime;
+  String? path; // set once uploaded, so trying again doesn't upload it twice
+  _Shot(this.bytes, this.ext, this.mime);
+}
 
 /// Feedback form for people using the app. Answers go to the `app_feedback` table,
 /// which feeds the owner's Google Sheet.
@@ -22,6 +42,89 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
   final _improve = TextEditingController();
   final _wish = TextEditingController();
   bool _busy = false;
+  final _shots = <_Shot>[];
+  static const _maxShots = 5;
+
+  @override
+  void dispose() {
+    _improve.dispose();
+    _wish.dispose();
+    super.dispose();
+  }
+
+  Future<void> _addShots() async {
+    final room = _maxShots - _shots.length;
+    final List<XFile> files;
+    try {
+      files = await ImagePicker().pickMultiImage(maxWidth: 1600, imageQuality: 85);
+    } catch (e) {
+      if (mounted) toast(context, errText(e));
+      return;
+    }
+    String? problem;
+    final added = <_Shot>[];
+    for (final f in files) {
+      if (added.length == room) {
+        problem = 'You can add up to 5 photos';
+        break;
+      }
+      final Uint8List bytes;
+      try {
+        bytes = await f.readAsBytes();
+      } catch (_) {
+        problem = "This photo can't be used. Pick a JPG or PNG.";
+        continue;
+      }
+      final type = photoType(bytes);
+      if (type == null) {
+        problem = "This photo can't be used. Pick a JPG or PNG.";
+      } else if (bytes.length > 10 * 1024 * 1024) {
+        problem = 'Photo is too large. Pick one up to 10 MB.';
+      } else {
+        added.add(_Shot(bytes, type.$1, type.$2));
+      }
+    }
+    if (!mounted) return;
+    setState(() => _shots.addAll(added));
+    if (problem != null) toast(context, problem);
+  }
+
+  Widget _photos() => Wrap(spacing: 10, runSpacing: 10, children: [
+        for (final s in _shots)
+          SizedBox(
+            width: 92,
+            height: 92,
+            child: Stack(fit: StackFit.expand, children: [
+              ClipRRect(borderRadius: BorderRadius.circular(14), child: Image.memory(s.bytes, fit: BoxFit.cover, gaplessPlayback: true)),
+              Positioned(
+                right: 0,
+                top: 0,
+                child: IconButton(
+                  tooltip: tr('Remove'),
+                  onPressed: _busy ? null : () => setState(() => _shots.remove(s)),
+                  style: IconButton.styleFrom(backgroundColor: const Color(0x99000000), minimumSize: const Size(30, 30), padding: EdgeInsets.zero),
+                  icon: const Icon(Icons.close_rounded, color: Colors.white, size: 18),
+                ),
+              ),
+            ]),
+          ),
+        if (_shots.length < _maxShots)
+          OutlinedButton(
+            onPressed: _busy ? null : _addShots,
+            style: OutlinedButton.styleFrom(
+              fixedSize: const Size(92, 92),
+              padding: const EdgeInsets.all(6),
+              foregroundColor: C.primary,
+              side: BorderSide(color: C.line),
+              shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(14)),
+            ),
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+              const Icon(Icons.add_a_photo_rounded),
+              const SizedBox(height: 6),
+              Text(tr('Add photo'), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 11.5)),
+            ]),
+          ),
+      ]);
 
   static const _easeOpts = ['Very easy', 'Easy', 'Okay', 'Hard to use'];
   static const _featureOpts = ['Feed & posts', 'Stories', 'Explore places', 'Trip planner', 'Messages', 'Meetups', 'Groups', 'Bookings', 'Watch videos'];
@@ -59,6 +162,9 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
     }
     setState(() => _busy = true);
     try {
+      for (final s in _shots) {
+        s.path ??= await Backend.uploadFeedbackPhoto(s.bytes, s.ext, s.mime);
+      }
       await Supabase.instance.client.from('app_feedback').insert({
         'rating': _rating,
         'ease': _ease,
@@ -68,6 +174,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
         'had_bug': _bug,
         'improve': _improve.text.trim(),
         'wish': _wish.text.trim().isEmpty ? null : _wish.text.trim(),
+        if (_shots.isNotEmpty) 'photos': [for (final s in _shots) s.path],
         'platform': kIsWeb ? 'web' : defaultTargetPlatform.name,
       });
       if (!mounted) return;
@@ -120,9 +227,11 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
           _q('Did anything break or feel buggy?'),
           _single(_bugOpts, _bug, (v) => _bug = v),
           _q('Things to improve *', hint: 'Describe what should be better, what confused you, or what went wrong.'),
-          TextField(controller: _improve, maxLines: 6, maxLength: 4000, decoration: InputDecoration(hintText: tr('e.g. The trip planner should let me add hotel links...'))),
+          TextField(controller: _improve, inputFormatters: multiline, maxLines: 6, maxLength: 4000, decoration: InputDecoration(hintText: tr('e.g. The trip planner should let me add hotel links...'))),
+          _q('Screenshots or photos', hint: 'Optional, up to 5. Only you and the ExploreHub team can see them.'),
+          _photos(),
           _q('Anything you wish the app had?', hint: 'Optional'),
-          TextField(controller: _wish, maxLines: 3, maxLength: 1000, decoration: InputDecoration(hintText: tr('Your dream travel feature'))),
+          TextField(controller: _wish, inputFormatters: multiline, maxLines: 3, maxLength: 1000, decoration: InputDecoration(hintText: tr('Your dream travel feature'))),
         ]),
       );
 }
