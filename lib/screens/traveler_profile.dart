@@ -16,6 +16,7 @@ import '../widgets/safety_menu.dart';
 import 'guides.dart';
 import '../widgets/pull_refresh.dart';
 import '../widgets/social_widgets.dart';
+import '../widgets/video_grid.dart';
 import 'community.dart';
 import 'edit_profile.dart';
 import 'messages.dart';
@@ -57,7 +58,8 @@ class TravelerProfileScreen extends StatefulWidget {
 }
 
 class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
-  int _tab = 0;
+  /// The tab the person picked. Until then: Videos when there are any, otherwise Journeys.
+  int? _tab;
 
   /// Live mode: this traveler's own posts, fetched from the database.
   List<Post>? _theirPosts;
@@ -66,9 +68,13 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
   void initState() {
     super.initState();
     final t = widget.traveler;
-    if (Backend.on && t.id != meId) {
+    final s = context.read<AppState>();
+    if (t.id == meId) {
+      s.loadVideoViews(s.myPosts);
+    } else if (Backend.on) {
       Backend.postsBy(t.id).then((p) {
         if (mounted) setState(() => _theirPosts = p);
+        s.loadVideoViews(p);
       }).catchError((_) {
         if (mounted) setState(() => _theirPosts = []);
       });
@@ -82,6 +88,8 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     final t = widget.traveler;
     final isMe = t.id == meId;
     final posts = Backend.on ? (isMe ? s.myPosts : (_theirPosts ?? const <Post>[])) : s.posts.where((p) => isMe ? p.userName == s.name : p.userName == t.name).toList();
+    final videos = posts.where((p) => p.isVideo && p.imageSeed.isNotEmpty).toList();
+    final tab = _tab ?? (videos.isEmpty ? 0 : 1);
     final trips = isMe ? social.trips : social.trips.where((x) => x.buddies.contains(t.id)).toList();
     final wide = Bp.isWide(context);
     final w = MediaQuery.sizeOf(context).width;
@@ -242,20 +250,13 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
           ]),
         ),
         const SizedBox(height: 16),
-        SizedBox(
-          width: double.infinity,
-          child: SegmentedButton<int>(
-            showSelectedIcon: false,
-            segments: [
-              ButtonSegment(value: 0, label: Text(tr('Journeys')), icon: Icon(Icons.dynamic_feed_rounded, size: 17)),
-              ButtonSegment(value: 1, label: Text(tr('Photos')), icon: Icon(Icons.grid_on_rounded, size: 17)),
-              ButtonSegment(value: 2, label: Text(tr('Trips')), icon: Icon(Icons.map_rounded, size: 17)),
-            ],
-            selected: {_tab},
-            onSelectionChanged: (v) => setState(() => _tab = v.first),
-          ),
-        ),
-        const SizedBox(height: 16),
+        Row(children: [
+          _tabButton(0, Icons.dynamic_feed_rounded, 'Journeys', tab),
+          _tabButton(1, Icons.smart_display_outlined, 'Videos', tab),
+          _tabButton(2, Icons.grid_on_rounded, 'Photos', tab),
+          _tabButton(3, Icons.map_outlined, 'Trips', tab),
+        ]),
+        const SizedBox(height: 8),
       ]),
     );
 
@@ -268,9 +269,11 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     final cols = w >= 900 ? 4 : 3;
 
     Widget content;
-    if (_tab == 0) {
+    if (tab == 0) {
       content = posts.isEmpty ? const EmptyState(Icons.photo_camera_outlined, 'No posts yet', 'Trips shared will show up here.') : Column(children: [for (final p in posts) PostCard(p)]);
-    } else if (_tab == 1) {
+    } else if (tab == 1) {
+      content = videos.isEmpty ? const EmptyState(Icons.videocam_outlined, 'No videos yet', 'Videos from shared journeys show up here.') : VideoGrid(videos, columns: cols);
+    } else if (tab == 2) {
       content = Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
         child: GridView.count(
@@ -298,6 +301,29 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
       body: Constrained(
         maxWidth: 940,
         child: PullRefresh(child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: EdgeInsets.zero, children: [header, content, const SizedBox(height: 40)])),
+      ),
+    );
+  }
+
+  Widget _tabButton(int i, IconData icon, String label, int current) {
+    final on = i == current;
+    return Expanded(
+      child: Semantics(
+        selected: on,
+        button: true,
+        child: InkWell(
+          onTap: () => setState(() => _tab = i),
+          child: Container(
+            padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 2),
+            decoration: BoxDecoration(border: Border(bottom: BorderSide(color: on ? C.primary : C.line, width: 2))),
+            child: Column(children: [
+              Icon(icon, size: 22, color: on ? C.primary : C.muted),
+              const SizedBox(height: 3),
+              Text(tr(label),
+                  maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: on ? FontWeight.w700 : FontWeight.w500, color: on ? C.ink : C.muted)),
+            ]),
+          ),
+        ),
       ),
     );
   }

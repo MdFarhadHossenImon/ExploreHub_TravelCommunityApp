@@ -365,7 +365,7 @@ class PostCard extends StatelessWidget {
             AspectRatio(
               aspectRatio: 16 / 10,
               child: Stack(fit: StackFit.expand, children: [
-                mediaView(o.imageSeed, isVideo: o.isVideo, autoplay: false),
+                mediaView(o.imageSeed, isVideo: o.isVideo, autoplay: false, onView: () => context.read<AppState>().recordView(o)),
               ]),
             ),
           Padding(
@@ -558,7 +558,7 @@ class PostCard extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(26),
                 child: Stack(fit: StackFit.expand, children: [
-                  mediaView(post.imageSeed, isVideo: post.isVideo),
+                  mediaView(post.imageSeed, isVideo: post.isVideo, onView: () => s.recordView(post)),
                   const IgnorePointer(
                     child: DecoratedBox(
                       decoration: BoxDecoration(

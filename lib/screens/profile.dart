@@ -22,6 +22,8 @@ import '../core/env.dart';
 import '../data/backend.dart';
 import '../data/mock_data.dart';
 import '../widgets/theme_switch.dart';
+import '../widgets/video_grid.dart';
+import 'watch.dart';
 
 /// Settings & privacy (opened from Menu and from "Edit profile").
 class ProfileScreen extends StatelessWidget {
@@ -85,14 +87,17 @@ class ProfileScreen extends StatelessWidget {
             _h('My posts'),
             const SizedBox(height: 8),
             SizedBox(
-              height: 90,
+              height: 142,
               child: ListView.separated(
                 scrollDirection: Axis.horizontal,
                 itemCount: mine.length,
                 separatorBuilder: (_, __) => const SizedBox(width: 8),
-                itemBuilder: (c, i) => GestureDetector(
+                itemBuilder: (c, i) => mine[i].isVideo
+                    // Videos keep their tall reel shape.
+                    ? SizedBox(width: 80, child: VideoTile(mine[i], radius: 12, onTap: () => go(context, WatchScreen(reels: [mine[i]]))))
+                    : GestureDetector(
                   onTap: () => go(context, Scaffold(appBar: AppBar(title: Text(tr('My post'))), body: SingleChildScrollView(child: PostCard(mine[i])))),
-                  child: AppImage(mine[i].imageSeed, width: 90, height: 90, radius: 12),
+                  child: AppImage(mine[i].imageSeed, width: 107, height: 142, radius: 12),
                 ),
               ),
             ),

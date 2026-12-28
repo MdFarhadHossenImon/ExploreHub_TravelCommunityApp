@@ -61,7 +61,10 @@ class FeedVideo extends StatefulWidget {
 
   /// Called once when the video reaches its end; the video then stops looping (Watch auto scroll).
   final VoidCallback? onEnded;
-  const FeedVideo(this.url, {super.key, this.fit = BoxFit.cover, this.autoplay = true, this.muteTop = false, this.smartFit = false, this.onEnded});
+
+  /// Called once when the person has watched two seconds: that counts as a view.
+  final VoidCallback? onView;
+  const FeedVideo(this.url, {super.key, this.fit = BoxFit.cover, this.autoplay = true, this.muteTop = false, this.smartFit = false, this.onEnded, this.onView});
 
   @override
   State<FeedVideo> createState() => _FeedVideoState();
@@ -74,6 +77,7 @@ class _FeedVideoState extends State<FeedVideo> {
   bool _userPaused = false;
   bool _ended = false;
   bool _retried = false;
+  bool _viewed = false;
   int _seekFlash = 0; // -1 back, 1 forward
   Timer? _flashTimer;
 
@@ -137,6 +141,10 @@ class _FeedVideoState extends State<FeedVideo> {
       return;
     }
     final v = c.value;
+    if (!_viewed && v.isPlaying && (v.position >= const Duration(seconds: 2) || (v.duration > Duration.zero && v.duration < const Duration(seconds: 2)))) {
+      _viewed = true;
+      widget.onView?.call();
+    }
     if (widget.onEnded != null && v.isInitialized && v.duration > Duration.zero && !v.isPlaying && v.position >= v.duration - const Duration(milliseconds: 300)) {
       if (!_ended) {
         _ended = true;
@@ -379,9 +387,9 @@ class _FeedVideoState extends State<FeedVideo> {
 }
 
 /// Picks a video player for http video links, or a photo otherwise.
-Widget mediaView(String seed, {required bool isVideo, double radius = 0, bool autoplay = true}) {
+Widget mediaView(String seed, {required bool isVideo, double radius = 0, bool autoplay = true, VoidCallback? onView}) {
   if (isVideo && seed.startsWith('http')) {
-    return ClipRRect(borderRadius: BorderRadius.circular(radius), child: FeedVideo(seed, autoplay: autoplay));
+    return ClipRRect(borderRadius: BorderRadius.circular(radius), child: FeedVideo(seed, autoplay: autoplay, onView: onView));
   }
   return AppImage(seed, radius: radius);
 }

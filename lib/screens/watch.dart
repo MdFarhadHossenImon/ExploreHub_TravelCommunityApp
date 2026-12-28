@@ -17,13 +17,16 @@ import 'place_detail.dart';
 /// Vertical short-video discovery. Videos play with sound (unless you muted), tap to pause,
 /// double tap left / right to jump 10 seconds, and Auto scroll moves to the next video when one ends.
 class WatchScreen extends StatefulWidget {
-  const WatchScreen({super.key});
+  /// Only these videos, starting at [initial] (opened from a profile). Null: every video in the feed.
+  final List<Post>? reels;
+  final int initial;
+  const WatchScreen({super.key, this.reels, this.initial = 0});
   @override
   State<WatchScreen> createState() => _WatchScreenState();
 }
 
 class _WatchScreenState extends State<WatchScreen> {
-  final _pages = PageController();
+  late final _pages = PageController(initialPage: widget.initial);
 
   @override
   void dispose() {
@@ -38,7 +41,7 @@ class _WatchScreenState extends State<WatchScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final reels = context.watch<AppState>().posts.where((p) => p.isVideo).toList();
+    final reels = widget.reels ?? context.watch<AppState>().posts.where((p) => p.isVideo).toList();
     return Scaffold(
       backgroundColor: Colors.black,
       body: LayoutBuilder(builder: (context, box) {
@@ -60,7 +63,7 @@ class _WatchScreenState extends State<WatchScreen> {
                         physics: const AlwaysScrollableScrollPhysics(),
                         scrollDirection: Axis.vertical,
                         itemCount: reels.length,
-                        itemBuilder: (c, i) => _Reel(reels[i], onEnded: auto ? () => _next(i, reels.length) : null),
+                        itemBuilder: (c, i) => _Reel(reels[i], standalone: widget.reels != null, onEnded: auto ? () => _next(i, reels.length) : null),
                       ),
                     )),
                     Positioned(top: 0, right: 8, child: SafeArea(child: Padding(padding: const EdgeInsets.only(top: 6), child: _AutoScrollToggle()))),
@@ -114,7 +117,10 @@ class _AutoScrollToggle extends StatelessWidget {
 class _Reel extends StatefulWidget {
   final Post post;
   final VoidCallback? onEnded;
-  const _Reel(this.post, {this.onEnded});
+
+  /// Opened on top of a profile: shows a back button instead of the tab title.
+  final bool standalone;
+  const _Reel(this.post, {this.onEnded, this.standalone = false});
   @override
   State<_Reel> createState() => _ReelState();
 }
@@ -141,7 +147,7 @@ class _ReelState extends State<_Reel> {
     return GestureDetector(
       onTap: real ? null : () => setState(() => _playing = !_playing),
       child: Stack(fit: StackFit.expand, children: [
-        real ? FeedVideo(p.imageSeed, muteTop: true, smartFit: true, onEnded: widget.onEnded) : AppImage(p.imageSeed, radius: 0),
+        real ? FeedVideo(p.imageSeed, muteTop: true, smartFit: true, onEnded: widget.onEnded, onView: () => s.recordView(p)) : AppImage(p.imageSeed, radius: 0),
         const IgnorePointer(
             child: DecoratedBox(
           decoration: BoxDecoration(
@@ -151,7 +157,7 @@ class _ReelState extends State<_Reel> {
         Positioned(
           top: 0,
           left: 16,
-          child: SafeArea(child: Padding(padding: EdgeInsets.only(top: 12), child: Text(tr('Watch & explore'), style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)))),
+          child: SafeArea(child: Padding(padding: EdgeInsets.only(top: 12), child: widget.standalone ? const BackCircle() : Text(tr('Watch & explore'), style: TextStyle(color: Colors.white, fontSize: 18, fontWeight: FontWeight.w600)))),
         ),
         if (p.isVideo && !real)
           Positioned(

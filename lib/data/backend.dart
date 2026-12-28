@@ -182,6 +182,15 @@ class Backend {
     return rows.map<Post>((r) => Post.fromRow(r)).toList();
   }
 
+  /// View totals by post id. Videos nobody has watched yet are left out.
+  static Future<Map<String, int>> videoViews(List<String> ids) async {
+    final rows = await _c.from('post_view_counts').select('post_id,views').inFilter('post_id', ids);
+    return {for (final r in rows) r['post_id'] as String: (r['views'] as num).toInt()};
+  }
+
+  /// Counts one view. The server skips your own videos and repeats on the same day.
+  static Future<void> recordView(String postId) => _c.rpc('record_video_view', params: {'p_post': postId});
+
   /// Posts whose caption has a hashtag (the caller checks the exact tag).
   static Future<List<Post>> postsWithTag(String tag) async {
     final rows = await _c.from('posts_feed').select().ilike('caption', '%$tag%').order('created_at', ascending: false).limit(100);

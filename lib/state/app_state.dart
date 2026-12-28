@@ -121,6 +121,7 @@ class AppState extends ChangeNotifier {
     if (!Backend.on || Backend.user == null) return;
     try {
       posts..clear()..addAll(await Backend.posts());
+      loadVideoViews(myPosts);
       bookings..clear()..addAll(await Backend.bookings());
       notifications..clear()..addAll(await Backend.notifications());
       likedPosts..clear()..addAll(await Backend.myLikes());
@@ -363,6 +364,34 @@ class AppState extends ChangeNotifier {
     }
   }
 
+  final Map<String, int> _videoViews = {};
+  final Set<String> _viewsSent = {};
+
+  /// How many views a video has; null until the number is known. Demo mode shows sample numbers.
+  int? viewsOf(Post p) => Backend.on ? _videoViews[p.id] : p.likes * 14;
+
+  Future<void> loadVideoViews(Iterable<Post> list) async {
+    final ids = [for (final p in list) if (p.isVideo) p.id];
+    if (!Backend.on || ids.isEmpty) return;
+    try {
+      final got = await Backend.videoViews(ids);
+      for (final id in ids) {
+        _videoViews[id] = got[id] ?? 0;
+      }
+      notifyListeners();
+    } catch (_) {} // offline: tiles simply show no number
+  }
+
+  /// Someone watched [p] for a moment. Sent once per app session; a failed send may be retried.
+  Future<void> recordView(Post p) async {
+    if (!Backend.on || !p.isVideo || p.userId == Backend.uid || !_viewsSent.add(p.id)) return;
+    try {
+      await Backend.recordView(p.id);
+    } catch (_) {
+      _viewsSent.remove(p.id);
+    }
+  }
+
   /// Demo-mode posting (sample gallery).
   void addPost({
     required String imageSeed,
@@ -404,6 +433,7 @@ class AppState extends ChangeNotifier {
       final url = bytes == null ? '' : await Backend.upload(bytes, ext, mime);
       await Backend.createPost(caption: caption, mediaUrl: url, place: place, isVideo: bytes != null && isVideo, audience: audience);
       posts..clear()..addAll(await Backend.posts());
+      loadVideoViews(myPosts);
       await refreshStats();
       notifyListeners();
       return true;
