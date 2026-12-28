@@ -114,7 +114,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
       body: ListView(padding: const EdgeInsets.all(16), children: [
         Panel(
           child: Row(children: [
-            Icon(Icons.auto_awesome_rounded, color: C.primary),
+            Icon(Icons.auto_awesome_rounded, color: C.icon),
             const SizedBox(width: 10),
             Expanded(child: Text(tr('Tell us where, when and your budget. We build a free day-by-day plan with nearby sights, weather and costs. Save it as a trip and edit.'), style: TextStyle(fontSize: 13, color: C.muted))),
           ]),
@@ -157,7 +157,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                   if (d != null) setState(() => _start = d);
                 },
           child: Row(children: [
-            Icon(Icons.event_rounded, color: C.primary),
+            Icon(Icons.event_rounded, color: C.icon),
             const SizedBox(width: 10),
             Expanded(child: Text(tr('Start date'))),
             Text(fmtDate(_start), style: const TextStyle(fontWeight: FontWeight.w700)),
@@ -178,7 +178,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
           Padding(
             padding: const EdgeInsets.only(top: 8),
             child: Panel(child: Row(children: [
-              const Icon(Icons.info_outline_rounded, color: Colors.orange),
+              Icon(Icons.info_outline_rounded, color: C.icon),
               const SizedBox(width: 10),
               Expanded(child: Text(_error!)),
             ])),
@@ -228,7 +228,7 @@ class _AiPlannerScreenState extends State<AiPlannerScreen> {
                 Padding(
                   padding: const EdgeInsets.only(top: 6, left: 38),
                   child: Row(children: [
-                    Icon(Icons.wb_cloudy_outlined, size: 14, color: C.muted),
+                    Icon(Icons.wb_cloudy_outlined, size: 14, color: C.iconSoft),
                     const SizedBox(width: 4),
                     Expanded(child: Text('${d['weather']}', style: TextStyle(fontSize: 12, color: C.muted))),
                   ]),

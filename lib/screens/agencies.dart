@@ -35,7 +35,7 @@ class Pill extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
         decoration: BoxDecoration(color: color.withValues(alpha: .14), borderRadius: BorderRadius.circular(20), border: Border.all(color: color.withValues(alpha: .55))),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          Icon(icon, size: 13, color: color),
+          Icon(icon, size: 13, color: C.icon),
           const SizedBox(width: 4),
           Flexible(child: Text(tr(label), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: color, fontWeight: FontWeight.w700, fontSize: 11.5))),
         ]),
@@ -135,7 +135,7 @@ class _AgenciesScreenState extends State<AgenciesScreen> {
           const SizedBox(height: 10),
           Wrap(spacing: 8, runSpacing: 8, children: [
             FilterChip(
-              avatar: const Icon(Icons.female_rounded, size: 18, color: _pink),
+              avatar: Icon(Icons.female_rounded, size: 18, color: C.icon),
               label: Text(tr('Women-friendly')),
               selected: _women,
               onSelected: (v) => setState(() => _women = v),
@@ -185,7 +185,7 @@ class _AgencyCard extends StatelessWidget {
               Wrap(spacing: 6, runSpacing: 6, children: agencyPills(a)),
             ]),
           ),
-          Icon(Icons.chevron_right_rounded, color: C.muted),
+          Icon(Icons.chevron_right_rounded, color: C.iconSoft),
         ]),
       );
 }
@@ -252,7 +252,7 @@ class _OwnerCard extends StatelessWidget {
       decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.primary.withValues(alpha: .4))),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.storefront_rounded, color: C.primary),
+          Icon(Icons.storefront_rounded, color: C.icon),
           const SizedBox(width: 10),
           Expanded(child: Text(tr(title), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
         ]),
@@ -299,7 +299,7 @@ class _AgencyDetailScreenState extends State<AgencyDetailScreen> {
     Widget contact(IconData i, String label, String url) => OutlinedButton.icon(
           style: OutlinedButton.styleFrom(foregroundColor: C.ink, side: BorderSide(color: C.line)),
           onPressed: () => launchUrl(Uri.parse(url), mode: LaunchMode.externalApplication),
-          icon: Icon(i, size: 18, color: C.primary),
+          icon: Icon(i, size: 18, color: C.icon),
           label: Text(tr(label)),
         );
     final web = a.website.isEmpty ? null : (a.website.startsWith('http') ? a.website : 'https://${a.website}');
@@ -354,7 +354,7 @@ class _AgencyDetailScreenState extends State<AgencyDetailScreen> {
   Widget _row(IconData i, String label, String value) => Padding(
         padding: const EdgeInsets.symmetric(vertical: 5),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(i, size: 18, color: C.primary),
+          Icon(i, size: 18, color: C.icon),
           const SizedBox(width: 10),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -439,7 +439,7 @@ class TourDetailScreen extends StatelessWidget {
                   Wrap(spacing: 6, runSpacing: 6, children: agencyPills(a)),
                 ]),
               ),
-              Icon(Icons.chevron_right_rounded, color: C.muted),
+              Icon(Icons.chevron_right_rounded, color: C.iconSoft),
             ]),
           ),
         ],
@@ -468,8 +468,8 @@ class TourDetailScreen extends StatelessWidget {
                 ]),
               ),
           ]),
-        if (t.includes.isNotEmpty) section('Included', [for (final s in t.includes) bullet(Icons.check_circle_rounded, _green, s)]),
-        if (t.excludes.isNotEmpty) section('Not included', [for (final s in t.excludes) bullet(Icons.remove_circle_outline_rounded, C.danger, s)]),
+        if (t.includes.isNotEmpty) section('Included', [for (final s in t.includes) bullet(Icons.check_circle_rounded, C.icon, s)]),
+        if (t.excludes.isNotEmpty) section('Not included', [for (final s in t.excludes) bullet(Icons.remove_circle_outline_rounded, C.iconSoft, s)]),
         if (t.cancellation.isNotEmpty) section('Cancellation', [Text(t.cancellation, style: const TextStyle(height: 1.45))]),
         section('How booking works', [
           bullet(Icons.looks_one_rounded, C.primary, tr('Send a request with your date and number of people. No payment in the app.')),
@@ -811,7 +811,7 @@ class _MyAgencyScreenState extends State<MyAgencyScreen> {
                             Text('${trf('{0} days', [t.days])} · ${money(t.price)}${t.active ? '' : ' · ${tr('Hidden')}'}', style: TextStyle(color: C.muted, fontSize: 12.5)),
                           ]),
                         ),
-                        Icon(Icons.edit_rounded, color: C.muted, size: 18),
+                        Icon(Icons.edit_rounded, color: C.iconSoft, size: 18),
                       ]),
                     ),
                 ],

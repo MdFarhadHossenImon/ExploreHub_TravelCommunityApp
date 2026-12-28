@@ -33,12 +33,12 @@ class GuideBadge extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final col = g.verified ? const Color(0xFF2EB67D) : C.primary;
-    if (compact) return Tooltip(message: g.verified ? tr('Verified guide') : tr('Guide'), child: Icon(g.verified ? Icons.workspace_premium_rounded : Icons.badge_rounded, size: 15, color: col));
+    if (compact) return Tooltip(message: g.verified ? tr('Verified guide') : tr('Guide'), child: Icon(g.verified ? Icons.workspace_premium_rounded : Icons.badge_rounded, size: 15, color: C.icon));
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 4),
       decoration: BoxDecoration(color: col.withValues(alpha: .15), borderRadius: BorderRadius.circular(20), border: Border.all(color: col.withValues(alpha: .6))),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(g.verified ? Icons.workspace_premium_rounded : Icons.badge_rounded, size: 15, color: col),
+        Icon(g.verified ? Icons.workspace_premium_rounded : Icons.badge_rounded, size: 15, color: C.icon),
         const SizedBox(width: 5),
         Text(g.verified ? tr('Verified guide') : tr('Guide'), style: TextStyle(color: col, fontWeight: FontWeight.w700, fontSize: 12)),
       ]),
@@ -148,7 +148,7 @@ class _BecomeGuideCard extends StatelessWidget {
         border: Border.all(color: C.primary.withValues(alpha: .45)),
       ),
       child: Row(children: [
-        Icon(g == null ? Icons.hiking_rounded : Icons.badge_rounded, color: C.primary, size: 30),
+        Icon(g == null ? Icons.hiking_rounded : Icons.badge_rounded, color: C.icon, size: 30),
         const SizedBox(width: 12),
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -433,7 +433,7 @@ class _GuideVerifyScreenState extends State<GuideVerifyScreen> {
             decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: d == null ? C.line : const Color(0xFF2EB67D))),
             child: Row(children: [
               d == null
-                  ? Icon(Icons.upload_file_rounded, color: C.muted)
+                  ? Icon(Icons.upload_file_rounded, color: C.iconSoft)
                   : ClipRRect(borderRadius: BorderRadius.circular(6), child: Image.memory(d.bytes, width: 40, height: 40, fit: BoxFit.cover)),
               const SizedBox(width: 12),
               Expanded(
@@ -442,7 +442,7 @@ class _GuideVerifyScreenState extends State<GuideVerifyScreen> {
                   Text(d?.name ?? hint ?? tr('Tap to add a clear photo or scan'), style: TextStyle(color: C.muted, fontSize: 11.5), overflow: TextOverflow.ellipsis),
                 ]),
               ),
-              Icon(d == null ? Icons.add_rounded : Icons.check_circle_rounded, color: d == null ? C.muted : const Color(0xFF2EB67D)),
+              Icon(d == null ? Icons.add_rounded : Icons.check_circle_rounded, color: d == null ? C.iconSoft : C.icon),
             ]),
           ),
         ),

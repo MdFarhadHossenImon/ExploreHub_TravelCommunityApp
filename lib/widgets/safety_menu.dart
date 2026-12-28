@@ -17,7 +17,7 @@ class SafetyMenu extends StatelessWidget {
   @override
   Widget build(BuildContext context) => PopupMenuButton<String>(
         tooltip: tr('Report or block'),
-        icon: Icon(Icons.more_vert_rounded, color: color ?? C.ink),
+        icon: Icon(Icons.more_vert_rounded, color: color ?? C.iconSoft),
         onSelected: (v) => v == 'report' ? _report(context) : _block(context),
         itemBuilder: (_) => [
           PopupMenuItem(value: 'report', child: Text(tr('Report user'))),

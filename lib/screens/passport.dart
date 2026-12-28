@@ -373,7 +373,7 @@ class _PassportScreenState extends State<PassportScreen> {
                       Container(
                         padding: const EdgeInsets.all(9),
                         decoration: BoxDecoration(shape: BoxShape.circle, color: b.got ? C.primary : C.tint),
-                        child: Icon(b.got ? b.icon : Icons.lock_rounded, color: b.got ? C.on : C.muted, size: 22),
+                        child: Icon(b.got ? b.icon : Icons.lock_rounded, color: b.got ? C.on : C.iconSoft, size: 22),
                       ),
                       const SizedBox(height: 6),
                       Text(tr(b.title), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 12.5)),
@@ -395,7 +395,7 @@ class _Stamp extends StatelessWidget {
   const _Stamp(this.c, this.i);
   @override
   Widget build(BuildContext context) {
-    final col = [C.primary, const Color(0xFF8FB3AC), const Color(0xFFE5806F), const Color(0xFF9DB4F0)][i % 4];
+    final col = [C.primary, C.muted][i % 2];
     final d = DateTime.tryParse('${c['first']}');
     return Transform.rotate(
       angle: (i % 3 - 1) * 0.08,
@@ -409,7 +409,7 @@ class _Stamp extends StatelessWidget {
           alignment: Alignment.center,
           padding: const EdgeInsets.all(6),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(Icons.flight_land_rounded, size: 15, color: col),
+            Icon(Icons.flight_land_rounded, size: 15, color: i.isEven ? C.icon : C.iconSoft),
             Text((c['country'] as String).toUpperCase(),
                 textAlign: TextAlign.center, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: col, fontWeight: FontWeight.w900, fontSize: 9.5, letterSpacing: .5)),
             if (d != null) Text(fmtDate(d), style: TextStyle(color: col, fontSize: 8.5)),
@@ -445,7 +445,7 @@ class _YearCard extends StatelessWidget {
       ),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.auto_awesome_rounded, color: C.primary),
+          Icon(Icons.auto_awesome_rounded, color: C.icon),
           const SizedBox(width: 8),
           Expanded(child: Text(trf('Your {0} in travel', [year]), style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18))),
           if (years.length > 1)
@@ -515,7 +515,7 @@ class _YearCard extends StatelessWidget {
         padding: const EdgeInsets.symmetric(vertical: 10, horizontal: 8),
         decoration: BoxDecoration(color: isLight ? const Color(0xB3FFFFFF) : const Color(0x22FFFFFF), borderRadius: BorderRadius.circular(14)),
         child: Column(children: [
-          Icon(i, size: 18, color: C.primary),
+          Icon(i, size: 18, color: C.icon),
           const SizedBox(height: 4),
           Text(v, style: const TextStyle(fontWeight: FontWeight.w900, fontSize: 18)),
           Text(tr(l), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 10.5)),
@@ -525,7 +525,7 @@ class _YearCard extends StatelessWidget {
   Widget _line(IconData i, String t) => Padding(
         padding: const EdgeInsets.only(top: 4),
         child: Row(children: [
-          Icon(i, size: 16, color: C.primary),
+          Icon(i, size: 16, color: C.icon),
           const SizedBox(width: 8),
           Expanded(child: Text(t, style: const TextStyle(fontSize: 13))),
         ]),

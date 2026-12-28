@@ -192,10 +192,10 @@ class _HomeScreenState extends State<HomeScreen> {
                         padding: const EdgeInsets.all(16),
                         decoration: BoxDecoration(borderRadius: BorderRadius.circular(18), border: Border.all(color: C.line)),
                         child: Row(children: [
-                          Icon(Icons.event_available_rounded, color: C.primary),
+                          Icon(Icons.event_available_rounded, color: C.icon),
                           SizedBox(width: 12),
                           Expanded(child: Text(tr('No meetups yet. Host the first one and meet travelers in person.'), style: TextStyle(fontSize: 13))),
-                          Icon(Icons.chevron_right_rounded, color: C.muted),
+                          Icon(Icons.chevron_right_rounded, color: C.iconSoft),
                         ]),
                       ),
                     ),
@@ -301,7 +301,7 @@ class _Header extends StatelessWidget {
               padding: const EdgeInsets.fromLTRB(16, 6, 6, 6),
               decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.line)),
               child: Row(children: [
-                Icon(Icons.search_rounded, color: C.muted, size: 18),
+                Icon(Icons.search_rounded, color: C.iconSoft, size: 18),
                 const SizedBox(width: 10),
                 Expanded(child: Text(tr('Search places, hotels, guides'), style: TextStyle(color: C.muted, fontSize: 13))),
                 Container(
@@ -339,7 +339,7 @@ class _Service extends StatelessWidget {
                 Container(
                   padding: const EdgeInsets.all(9),
                   decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(13)),
-                  child: Icon(icon, color: C.primary, size: 22),
+                  child: Icon(icon, color: C.icon, size: 22),
                 ),
                 const SizedBox(height: 6),
                 Text(tr(label), style: const TextStyle(fontSize: 11.5)),
@@ -388,7 +388,7 @@ class _PlaceCard extends StatelessWidget {
               top: 14,
               child: Row(children: [
                 _tag(Row(mainAxisSize: MainAxisSize.min, children: [
-                  Icon(Icons.star_rounded, color: C.star, size: 13),
+                  Icon(Icons.star_rounded, color: C.icon, size: 13),
                   const SizedBox(width: 4),
                   // Same wording as everywhere else for places nobody has rated yet.
                   Text(p.rating > 0 ? '${p.rating}' : tr('New on ExploreHub'), style: const TextStyle(color: Colors.white, fontSize: 11, fontWeight: FontWeight.w600)),

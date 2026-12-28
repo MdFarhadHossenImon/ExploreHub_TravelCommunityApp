@@ -387,7 +387,7 @@ class RatingText extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(Icons.star_rounded, color: C.star, size: 16),
+        Icon(Icons.star_rounded, color: C.icon, size: 16),
         const SizedBox(width: 3),
         Text(rating <= 0 ? tr('New on ExploreHub') : (reviews == null ? '$rating' : '$rating ($reviews ${tr('Reviews')})'),
             style: TextStyle(fontSize: 12, color: color ?? C.muted)),
@@ -404,7 +404,7 @@ class EmptyState extends StatelessWidget {
         child: Padding(
           padding: const EdgeInsets.all(32),
           child: Column(mainAxisSize: MainAxisSize.min, children: [
-            Icon(icon, size: 56, color: C.sky),
+            Icon(icon, size: 56, color: C.iconSoft),
             const SizedBox(height: 12),
             Text(tr(title), style: const TextStyle(fontSize: 16, fontWeight: FontWeight.w600)),
             const SizedBox(height: 6),

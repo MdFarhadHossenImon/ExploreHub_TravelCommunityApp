@@ -40,6 +40,12 @@ class C {
   static Color get ok => _c(0xFFE8B16D, 0xFF9A5B17);
   static Color get danger => _c(0xFFE5806F, 0xFFC0432F);
 
+  /// The only two icon colours in the app: [icon] for actions, features and "on" states, [iconSoft] for
+  /// everything else (white in dark mode). Light mode uses lighter shades than the text colours, kept above 3:1 on white.
+  /// Icons on photos stay white or [glow]; icons on an accent button use [on].
+  static Color get icon => _c(0xFFE8B16D, 0xFFBE7A28);
+  static Color get iconSoft => _c(0xFFFFFFFF, 0xFF748B87);
+
   /// The tan accent on photos, videos and the globe, which stay dark in both modes.
   static const glow = Color(0xFFE8B16D);
   static const onGlow = Color(0xFF1B2B2A);
@@ -88,9 +94,13 @@ ThemeData buildTheme() {
   final text = GoogleFonts.plusJakartaSansTextTheme(base.textTheme).apply(bodyColor: C.ink, displayColor: C.ink, fontFamilyFallback: const ['NotoSansBengali']);
   return base.copyWith(
     textTheme: text,
+    iconTheme: IconThemeData(color: C.iconSoft),
+    listTileTheme: ListTileThemeData(iconColor: C.iconSoft),
     appBarTheme: AppBarTheme(
       backgroundColor: C.bg,
       foregroundColor: C.ink,
+      iconTheme: IconThemeData(color: C.iconSoft),
+      actionsIconTheme: IconThemeData(color: C.iconSoft),
       elevation: 0,
       scrolledUnderElevation: 0,
       centerTitle: true,
@@ -99,6 +109,8 @@ ThemeData buildTheme() {
     inputDecorationTheme: InputDecorationTheme(
       filled: true,
       fillColor: C.card,
+      prefixIconColor: C.iconSoft,
+      suffixIconColor: C.iconSoft,
       contentPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 15),
       hintStyle: GoogleFonts.plusJakartaSans(fontSize: 13, color: C.muted),
       border: _border(C.line),
@@ -138,7 +150,8 @@ ThemeData buildTheme() {
     filledButtonTheme: FilledButtonThemeData(
       style: FilledButton.styleFrom(backgroundColor: C.primary, foregroundColor: C.on),
     ),
-    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: C.primary)),
+    textButtonTheme: TextButtonThemeData(style: TextButton.styleFrom(foregroundColor: C.primary, iconColor: C.icon)),
+    outlinedButtonTheme: OutlinedButtonThemeData(style: OutlinedButton.styleFrom(iconColor: C.icon)),
     navigationBarTheme: NavigationBarThemeData(backgroundColor: C.card, indicatorColor: C.primary),
   );
 }

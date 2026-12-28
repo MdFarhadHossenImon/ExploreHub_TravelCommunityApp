@@ -68,7 +68,7 @@ class _BookingsScreenState extends State<BookingsScreen> {
                                 Text(b.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
                                 const SizedBox(height: 4),
                                 Row(children: [
-                                  Icon(modeIcon(b.type), size: 13, color: C.primary),
+                                  Icon(modeIcon(b.type), size: 13, color: C.icon),
                                   const SizedBox(width: 4),
                                   Expanded(child: Text(b.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12, color: C.muted))),
                                 ]),

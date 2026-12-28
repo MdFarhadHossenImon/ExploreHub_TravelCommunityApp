@@ -55,7 +55,7 @@ class _GlobalSearchScreenState extends State<GlobalSearchScreen> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: tr('Search ExploreHub'),
-            prefixIcon: Icon(Icons.search_rounded, color: C.muted),
+            prefixIcon: Icon(Icons.search_rounded, color: C.iconSoft),
             suffixIcon: q.isEmpty ? null : IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => setState(_q.clear)),
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
           ),

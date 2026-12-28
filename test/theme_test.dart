@@ -34,6 +34,26 @@ void main() {
     }
   });
 
+  test('both icon colours are visible in both modes, and light mode is lighter than its text', () {
+    for (final mode in ['dark', 'light']) {
+      appTheme.value = mode;
+      for (final surface in [C.bg, C.card]) {
+        expect(_contrast(C.icon, surface), greaterThan(3), reason: mode);
+        expect(_contrast(C.iconSoft, surface), greaterThan(3), reason: mode);
+      }
+    }
+    expect(C.icon.computeLuminance(), greaterThan(C.primary.computeLuminance()));
+    expect(C.iconSoft.computeLuminance(), greaterThan(C.muted.computeLuminance()));
+  });
+
+  test('icons without their own colour follow the theme', () {
+    for (final mode in ['dark', 'light']) {
+      appTheme.value = mode;
+      final t = buildTheme();
+      expect([t.iconTheme.color, t.appBarTheme.iconTheme?.color, t.listTileTheme.iconColor], everyElement(C.iconSoft), reason: mode);
+    }
+  });
+
   test('no default Material purple leaks into the theme', () {
     for (final mode in ['dark', 'light']) {
       appTheme.value = mode;

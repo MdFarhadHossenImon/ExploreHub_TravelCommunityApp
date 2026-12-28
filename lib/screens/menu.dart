@@ -47,33 +47,32 @@ class MenuScreen extends StatelessWidget {
         : w >= 600
             ? 3
             : 2;
-    final items = <(IconData, Color, String, String?, VoidCallback)>[
+    final items = <(IconData, String, String?, VoidCallback)>[
       if (s.placeRequests != null)
-        (Icons.add_location_alt_rounded, const Color(0xFF12A594), 'Place requests', s.placeRequests == 0 ? null : '${s.placeRequests} new', () => go(context, const PlaceRequestsScreen())),
-      (Icons.explore_rounded, wayloColor, 'Waylo', 'Ask me anything', () => go(context, const WayloScreen())),
-      (Icons.people_alt_rounded, const Color(0xFF6FB7E9), 'Travel buddies', social.incoming.isEmpty ? null : '${social.incoming.length} new', () => go(context, const FriendsScreen())),
-      (Icons.chat_bubble_rounded, const Color(0xFFB68CF0), 'Messages', social.unreadChats == 0 ? null : '${social.unreadChats} unread', () => go(context, const MessagesScreen())),
-      (Icons.groups_rounded, const Color(0xFF7CC08D), 'Groups', '${social.joined.length} joined', () => go(context, const GroupsScreen())),
+        (Icons.add_location_alt_rounded, 'Place requests', s.placeRequests == 0 ? null : '${s.placeRequests} new', () => go(context, const PlaceRequestsScreen())),
+      (Icons.explore_rounded, 'Waylo', 'Ask me anything', () => go(context, const WayloScreen())),
+      (Icons.people_alt_rounded, 'Travel buddies', social.incoming.isEmpty ? null : '${social.incoming.length} new', () => go(context, const FriendsScreen())),
+      (Icons.chat_bubble_rounded, 'Messages', social.unreadChats == 0 ? null : '${social.unreadChats} unread', () => go(context, const MessagesScreen())),
+      (Icons.groups_rounded, 'Groups', '${social.joined.length} joined', () => go(context, const GroupsScreen())),
       (
         Icons.event_rounded,
-        const Color(0xFFE76F51),
         'Meetups',
         social.meetups.where((m) => !m.isPast).isEmpty ? null : '${social.meetups.where((m) => !m.isPast).length} upcoming',
         () => go(context, const MeetupsScreen())
       ),
-      (Icons.map_rounded, C.primary, 'Trip planner', '${social.trips.length} plans', () => shellTab.value = 3),
-      (Icons.auto_awesome_rounded, const Color(0xFF9B7BE0), 'Smart trip planner', null, () => go(context, const AiPlannerScreen())),
-      (Icons.confirmation_number_rounded, const Color(0xFFE9C46A), 'Bookings', null, () => go(context, const Scaffold(body: BookingsScreen()))),
-      (Icons.smart_display_rounded, C.danger, 'Watch', null, () => shellTab.value = 2),
-      (Icons.bookmark_rounded, const Color(0xFFE88DB0), 'Saved', null, () => go(context, const SavedPlacesScreen())),
-      (Icons.badge_rounded, const Color(0xFF8FB3AC), 'Local guides', null, () => go(context, const GuidesScreen())),
-      (Icons.luggage_rounded, const Color(0xFFE9C46A), 'Trips & agencies', null, () => go(context, const AgenciesScreen())),
-      (Icons.share_location_rounded, const Color(0xFFE5484D), 'Live location & SOS', null, () => go(context, const LiveMapScreen())),
-      (Icons.menu_book_rounded, const Color(0xFF9DB4F0), 'Travel passport', null, () => go(context, PassportScreen(name: s.name, saidCountries: s.countries))),
-      (Icons.record_voice_over_rounded, const Color(0xFF7CC08D), 'Phrasebook', null, () => go(context, const PhrasebookScreen())),
-      (Icons.g_translate_rounded, const Color(0xFF6FC2D0), 'Voice translator', null, () => go(context, const TranslatorScreen())),
-      (Icons.celebration_rounded, const Color(0xFFF4A261), 'Festivals & events', null, () => go(context, const FestivalsScreen())),
-      (Icons.notifications_rounded, const Color(0xFFF4A261), 'Notifications', s.unread == 0 ? null : '${s.unread} new', () => go(context, const NotificationsScreen())),
+      (Icons.map_rounded, 'Trip planner', '${social.trips.length} plans', () => shellTab.value = 3),
+      (Icons.auto_awesome_rounded, 'Smart trip planner', null, () => go(context, const AiPlannerScreen())),
+      (Icons.confirmation_number_rounded, 'Bookings', null, () => go(context, const Scaffold(body: BookingsScreen()))),
+      (Icons.smart_display_rounded, 'Watch', null, () => shellTab.value = 2),
+      (Icons.bookmark_rounded, 'Saved', null, () => go(context, const SavedPlacesScreen())),
+      (Icons.badge_rounded, 'Local guides', null, () => go(context, const GuidesScreen())),
+      (Icons.luggage_rounded, 'Trips & agencies', null, () => go(context, const AgenciesScreen())),
+      (Icons.share_location_rounded, 'Live location & SOS', null, () => go(context, const LiveMapScreen())),
+      (Icons.menu_book_rounded, 'Travel passport', null, () => go(context, PassportScreen(name: s.name, saidCountries: s.countries))),
+      (Icons.record_voice_over_rounded, 'Phrasebook', null, () => go(context, const PhrasebookScreen())),
+      (Icons.g_translate_rounded, 'Voice translator', null, () => go(context, const TranslatorScreen())),
+      (Icons.celebration_rounded, 'Festivals & events', null, () => go(context, const FestivalsScreen())),
+      (Icons.notifications_rounded, 'Notifications', s.unread == 0 ? null : '${s.unread} new', () => go(context, const NotificationsScreen())),
     ];
     return Scaffold(
       appBar: Bp.isWide(context)
@@ -99,7 +98,7 @@ class MenuScreen extends StatelessWidget {
                   Text(tr('See your traveler profile'), style: TextStyle(color: C.muted, fontSize: 12.5)),
                 ]),
               ),
-              Icon(Icons.chevron_right_rounded, color: C.muted),
+              Icon(Icons.chevron_right_rounded, color: C.iconSoft),
             ]),
           ),
           const SizedBox(height: 16),
@@ -112,12 +111,12 @@ class MenuScreen extends StatelessWidget {
               final it = items[i];
               return Panel(
                 padding: const EdgeInsets.all(12),
-                onTap: it.$5,
+                onTap: it.$4,
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                  Icon(it.$1, color: it.$2, size: 26),
+                  Icon(it.$1, color: C.icon, size: 26),
                   const Spacer(),
-                  Text(tr(it.$3), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
-                  if (it.$4 != null) Text(tr(it.$4!), style: TextStyle(color: C.muted, fontSize: 11.5)),
+                  Text(tr(it.$2), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5)),
+                  if (it.$3 != null) Text(tr(it.$3!), style: TextStyle(color: C.muted, fontSize: 11.5)),
                 ]),
               );
             },
@@ -134,7 +133,7 @@ class MenuScreen extends StatelessWidget {
                 border: Border.all(color: C.primary.withValues(alpha: .5)),
               ),
               child: Row(children: [
-                Icon(Icons.rate_review_rounded, color: C.primary, size: 30),
+                Icon(Icons.rate_review_rounded, color: C.icon, size: 30),
                 SizedBox(width: 14),
                 Expanded(
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -143,7 +142,7 @@ class MenuScreen extends StatelessWidget {
                     Text(tr('Tell us what to improve. We read every answer.'), style: TextStyle(color: C.muted, fontSize: 12)),
                   ]),
                 ),
-                Icon(Icons.chevron_right_rounded, color: C.primary),
+                Icon(Icons.chevron_right_rounded, color: C.icon),
               ]),
             ),
           ),
@@ -152,7 +151,7 @@ class MenuScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Icon(Icons.translate_rounded, color: C.primary, size: 20),
+                Icon(Icons.translate_rounded, color: C.icon, size: 20),
                 const SizedBox(width: 8),
                 Text(tr('Language'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
               ]),
@@ -165,7 +164,7 @@ class MenuScreen extends StatelessWidget {
             padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Icon(Icons.contrast_rounded, color: C.primary, size: 20),
+                Icon(Icons.contrast_rounded, color: C.icon, size: 20),
                 const SizedBox(width: 8),
                 Text(tr('Appearance'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
               ]),
@@ -178,17 +177,17 @@ class MenuScreen extends StatelessWidget {
             padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 4),
             child: Column(children: [
               ListTile(
-                leading: Icon(Icons.settings_rounded, color: C.muted),
+                leading: Icon(Icons.settings_rounded, color: C.iconSoft),
                 title: Text(tr('Settings & privacy'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
-                trailing: Icon(Icons.chevron_right_rounded, color: C.muted),
+                trailing: Icon(Icons.chevron_right_rounded, color: C.iconSoft),
                 onTap: () => go(context, const ProfileScreen(standalone: true)),
               ),
               const Divider(height: 1),
               ListTile(
-                leading: Icon(Icons.verified_user_rounded, color: C.muted),
+                leading: Icon(Icons.verified_user_rounded, color: C.iconSoft),
                 title: Text(tr('Safety center'), style: TextStyle(fontSize: 14.5, fontWeight: FontWeight.w600)),
                 subtitle: Text(tr('Travel advisories, emergency numbers, report a user'), style: TextStyle(color: C.muted, fontSize: 12)),
-                trailing: Icon(Icons.chevron_right_rounded, color: C.muted),
+                trailing: Icon(Icons.chevron_right_rounded, color: C.iconSoft),
                 onTap: () => go(context, const SafetyCenterScreen()),
               ),
             ]),

@@ -38,7 +38,7 @@ class GroupsScreen extends StatelessWidget {
         leadingWidth: 56,
         title: Text(tr('Groups')),
         actions: [
-          IconButton(tooltip: tr('Create group'), onPressed: () => _create(context), icon: Icon(Icons.add_circle_outline_rounded, color: C.primary)),
+          IconButton(tooltip: tr('Create group'), onPressed: () => _create(context), icon: Icon(Icons.add_circle_outline_rounded, color: C.icon)),
         ],
       ),
       body: Constrained(
@@ -243,7 +243,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
                 Text(g.name, style: const TextStyle(fontSize: 22, fontWeight: FontWeight.w800)),
                 const SizedBox(height: 4),
                 Row(children: [
-                  Icon(g.private ? Icons.lock_rounded : Icons.public_rounded, size: 15, color: C.muted),
+                  Icon(g.private ? Icons.lock_rounded : Icons.public_rounded, size: 15, color: C.iconSoft),
                   const SizedBox(width: 4),
                   Text('${g.private ? tr('Private') : tr('Public')} group · ${compact(g.members)} members', style: TextStyle(color: C.muted, fontSize: 13)),
                 ]),

@@ -98,7 +98,7 @@ class _SameTimeTravelersState extends State<SameTimeTravelers> {
       return IconButton(
         tooltip: tr('Message'),
         onPressed: () => _open(m, chat: true),
-        icon: Icon(Icons.chat_bubble_outline_rounded, size: 19, color: C.primary),
+        icon: Icon(Icons.chat_bubble_outline_rounded, size: 19, color: C.icon),
       );
     }
     if (social.incoming.contains(id)) {
@@ -132,7 +132,7 @@ class _SameTimeTravelersState extends State<SameTimeTravelers> {
           Container(
             padding: const EdgeInsets.all(7),
             decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(11)),
-            child: Icon(Icons.groups_rounded, color: C.primary, size: 20),
+            child: Icon(Icons.groups_rounded, color: C.icon, size: 20),
           ),
           const SizedBox(width: 10),
           Expanded(
@@ -169,7 +169,7 @@ class _SameTimeTravelersState extends State<SameTimeTravelers> {
               leading: _MatchAvatar(m),
               title: Row(children: [
                 Flexible(child: Text(m.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14))),
-                if (m.verified) Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.verified_rounded, size: 15, color: C.primary)),
+                if (m.verified) Padding(padding: EdgeInsets.only(left: 4), child: Icon(Icons.verified_rounded, size: 15, color: C.icon)),
               ]),
               subtitle: Text(
                 '${_d(m.start)} – ${_d(m.end)}  ·  ${_trip != null ? (m.overlapDays == 1 ? tr('1 day together') : trf('{0} days together', [m.overlapDays])) : (m.home.isEmpty ? '' : trf('From {0}', [m.home]))}',
@@ -181,7 +181,7 @@ class _SameTimeTravelersState extends State<SameTimeTravelers> {
             ),
         const SizedBox(height: 4),
         Row(children: [
-          Icon(Icons.shield_outlined, size: 14, color: C.muted),
+          Icon(Icons.shield_outlined, size: 14, color: C.iconSoft),
           const SizedBox(width: 6),
           Expanded(
             child: Text(tr('Only your name and dates are shown. Meet new buddies in public places first.'),

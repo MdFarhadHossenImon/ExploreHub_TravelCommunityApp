@@ -7,19 +7,18 @@ class TravelerLevel {
   final String name;
   final String short;
   final IconData icon;
-  final Color color;
   final int minPlaces;
   final String rule;
-  const TravelerLevel(this.name, this.short, this.icon, this.color, this.minPlaces, this.rule);
+  const TravelerLevel(this.name, this.short, this.icon, this.minPlaces, this.rule);
 }
 
 const travelerLevels = <TravelerLevel>[
-  TravelerLevel('Newcomer', 'New', Icons.eco_rounded, Color(0xFF8FB3AC), 0, 'Just starting out. Post from a place to begin.'),
-  TravelerLevel('Beginner traveler', 'Beginner', Icons.hiking_rounded, Color(0xFF7CC08D), 10, '10 places visited'),
-  TravelerLevel('Explorer', 'Explorer', Icons.explore_rounded, Color(0xFF6FB7E9), 25, '25 places visited'),
-  TravelerLevel('Adventurer', 'Adventurer', Icons.terrain_rounded, Color(0xFFB68CF0), 50, '50 places visited'),
-  TravelerLevel('Professional traveler', 'Professional', Icons.workspace_premium_rounded, Color(0xFFE9C46A), 100, '100 places visited'),
-  TravelerLevel('Pro world traveler', 'Pro', Icons.public_rounded, Color(0xFFE76F51), 100,
+  TravelerLevel('Newcomer', 'New', Icons.eco_rounded, 0, 'Just starting out. Post from a place to begin.'),
+  TravelerLevel('Beginner traveler', 'Beginner', Icons.hiking_rounded, 10, '10 places visited'),
+  TravelerLevel('Explorer', 'Explorer', Icons.explore_rounded, 25, '25 places visited'),
+  TravelerLevel('Adventurer', 'Adventurer', Icons.terrain_rounded, 50, '50 places visited'),
+  TravelerLevel('Professional traveler', 'Professional', Icons.workspace_premium_rounded, 100, '100 places visited'),
+  TravelerLevel('Pro world traveler', 'Pro', Icons.public_rounded, 100,
       '100 places in at least 25 countries, across all 6 inhabited continents'),
 ];
 

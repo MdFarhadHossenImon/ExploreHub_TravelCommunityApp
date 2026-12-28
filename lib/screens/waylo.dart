@@ -35,7 +35,6 @@ import 'safety.dart';
 import 'shell.dart';
 import '../state/app_state.dart';
 
-const wayloColor = Color(0xFF7BC4C4);
 
 /// Opens a screen named by one of Waylo's action ids.
 void wayloOpen(BuildContext context, String id) {
@@ -472,7 +471,7 @@ class _WayloScreenState extends State<WayloScreen> {
                   ),
                 ),
                 const SizedBox(width: 8),
-                IconButton.filled(onPressed: _busy ? null : () => _send(_input.text), icon: const Icon(Icons.send_rounded)),
+                IconButton.filled(onPressed: _busy ? null : () => _send(_input.text), icon: Icon(Icons.send_rounded, color: C.on)),
               ]),
             ),
           ),
@@ -490,7 +489,7 @@ class WayloAvatar extends StatelessWidget {
   Widget build(BuildContext context) => Container(
         width: radius * 2,
         height: radius * 2,
-        decoration: const BoxDecoration(shape: BoxShape.circle, gradient: LinearGradient(colors: [Color(0xFF7BC4C4), Color(0xFFE9B872)], begin: Alignment.topLeft, end: Alignment.bottomRight)),
-        child: Icon(Icons.explore_rounded, color: Colors.white, size: radius * 1.15),
+        decoration: BoxDecoration(shape: BoxShape.circle, color: C.primary),
+        child: Icon(Icons.explore_rounded, color: C.on, size: radius * 1.15),
       );
 }

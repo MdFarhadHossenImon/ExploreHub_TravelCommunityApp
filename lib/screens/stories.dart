@@ -59,7 +59,7 @@ class StoryRow extends StatelessWidget {
         tile(
           onTap: () => _createStory(context),
           ring: false,
-          image: Container(color: C.card, child: Icon(Icons.add_a_photo_rounded, color: C.primary, size: 26)),
+          image: Container(color: C.card, child: Icon(Icons.add_a_photo_rounded, color: C.icon, size: 26)),
           avatar: Avatar(s.avatarSeed, name: s.name, radius: 13),
           label: tr('Add moment'),
         ),
@@ -519,7 +519,7 @@ class _ViewersPillState extends State<_ViewersPill> {
           Padding(
             padding: const EdgeInsets.fromLTRB(16, 14, 16, 6),
             child: Row(children: [
-              Icon(Icons.visibility_rounded, color: C.primary, size: 20),
+              Icon(Icons.visibility_rounded, color: C.icon, size: 20),
               const SizedBox(width: 8),
               Text('${v.length} ${v.length == 1 ? 'viewer' : 'viewers'}', style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
             ]),
