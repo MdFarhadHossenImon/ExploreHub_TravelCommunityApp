@@ -1339,4 +1339,9 @@ const _bn = <String, String>{
   'post': 'পোস্ট',
   'Short description (optional)': 'ছোট বিবরণ (ঐচ্ছিক)',
   'No description yet.': 'এখনও কোনো বিবরণ নেই।',
+  'Add photo': 'ছবি দিন',
+  'Screenshots or photos': 'স্ক্রিনশট বা ছবি',
+  'Optional, up to 5. Only you and the ExploreHub team can see them.': 'ঐচ্ছিক, সর্বোচ্চ ৫টি। শুধু আপনি আর ExploreHub টিম দেখতে পাবে।',
+  'You can add up to 5 photos': 'সর্বোচ্চ ৫টি ছবি দেওয়া যাবে',
+  "This photo can't be used. Pick a JPG or PNG.": 'এই ছবিটি ব্যবহার করা যাচ্ছে না। JPG বা PNG বাছুন।',
 };

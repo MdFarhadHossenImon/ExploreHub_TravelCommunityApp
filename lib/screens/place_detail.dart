@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import '../widgets/same_time.dart';
 import 'festivals.dart';
@@ -108,7 +109,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
                   icon: Icon(i <= stars ? Icons.star_rounded : Icons.star_border_rounded, color: C.star, size: 30),
                 ),
             ]),
-            TextField(controller: ctl, maxLines: 3, decoration: InputDecoration(hintText: tr('What should other travelers know?'))),
+            TextField(controller: ctl, inputFormatters: multiline, maxLines: 3, decoration: InputDecoration(hintText: tr('What should other travelers know?'))),
             const SizedBox(height: 14),
             PrimaryButton('Post review', onPressed: () async {
               final text = ctl.text.trim();

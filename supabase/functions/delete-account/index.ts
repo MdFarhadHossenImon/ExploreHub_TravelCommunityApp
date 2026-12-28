@@ -40,7 +40,7 @@ Deno.serve(async (req) => {
   }
 
   // Remove the user's files first; a user who still owns storage objects cannot be deleted.
-  for (const bucket of ["avatars", "post-media", "guide-docs"]) {
+  for (const bucket of ["avatars", "post-media", "guide-docs", "feedback-media"]) {
     const err = await clear(bucket, uid);
     if (err) return json({ error: err }, 500);
   }

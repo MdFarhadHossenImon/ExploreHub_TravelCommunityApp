@@ -1,4 +1,5 @@
 import 'dart:convert';
+import '../core/caret.dart';
 import '../core/currency.dart';
 
 import 'package:flutter/material.dart';
@@ -464,6 +465,7 @@ class _WayloScreenState extends State<WayloScreen> {
                     controller: _input,
                     minLines: 1,
                     maxLines: 4,
+                    inputFormatters: multiline,
                     textInputAction: TextInputAction.send,
                     onSubmitted: _send,
                     decoration: InputDecoration(hintText: tr('Ask Waylo anything…')),

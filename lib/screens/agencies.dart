@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:provider/provider.dart';
 import 'package:url_launcher/url_launcher.dart';
 
+import '../core/caret.dart';
 import '../core/currency.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
@@ -562,7 +563,7 @@ class _BookSheetState extends State<_BookSheet> {
           ]),
           TextField(controller: _phone, keyboardType: TextInputType.phone, decoration: InputDecoration(labelText: tr('Phone / WhatsApp *'))),
           const SizedBox(height: 10),
-          TextField(controller: _note, maxLines: 2, decoration: InputDecoration(labelText: tr('Note for the agency'), hintText: tr('e.g. 2 women traveling together, need a ground-floor room'))),
+          TextField(controller: _note, inputFormatters: multiline, maxLines: 2, decoration: InputDecoration(labelText: tr('Note for the agency'), hintText: tr('e.g. 2 women traveling together, need a ground-floor room'))),
           const SizedBox(height: 14),
           Row(children: [
             Expanded(child: Text(tr('Total'), style: TextStyle(color: C.muted))),
@@ -637,7 +638,7 @@ class _AgencyApplyScreenState extends State<AgencyApplyScreen> {
 
   Widget _f(TextEditingController c, String label, {String? hint, TextInputType? kb, int lines = 1}) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: TextField(controller: c, keyboardType: kb, maxLines: lines, decoration: InputDecoration(labelText: tr(label), hintText: hint == null ? null : tr(hint))),
+        child: TextField(controller: c, keyboardType: kb, inputFormatters: multiline, maxLines: lines, decoration: InputDecoration(labelText: tr(label), hintText: hint == null ? null : tr(hint))),
       );
 
   @override
@@ -711,7 +712,7 @@ class _MyAgencyScreenState extends State<MyAgencyScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(confirm ? tr('Confirm this booking?') : tr('Decline this booking?')),
-        content: TextField(controller: note, maxLines: 2, decoration: InputDecoration(hintText: confirm ? tr('e.g. Pay 50% advance by bKash to 01...') : tr('Reason (optional)'))),
+        content: TextField(controller: note, inputFormatters: multiline, maxLines: 2, decoration: InputDecoration(hintText: confirm ? tr('e.g. Pay 50% advance by bKash to 01...') : tr('Reason (optional)'))),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Cancel'))),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(confirm ? tr('Confirm') : tr('Decline'))),
@@ -903,7 +904,7 @@ class _TourEditScreenState extends State<TourEditScreen> {
 
   Widget _f(TextEditingController c, String label, {String? hint, TextInputType? kb, int lines = 1}) => Padding(
         padding: const EdgeInsets.only(bottom: 12),
-        child: TextField(controller: c, keyboardType: kb, maxLines: lines, minLines: 1, decoration: InputDecoration(labelText: tr(label), hintText: hint == null ? null : tr(hint))),
+        child: TextField(controller: c, keyboardType: kb, inputFormatters: multiline, maxLines: lines, minLines: 1, decoration: InputDecoration(labelText: tr(label), hintText: hint == null ? null : tr(hint))),
       );
 
   @override
@@ -990,7 +991,7 @@ class _AgencyReviewScreenState extends State<AgencyReviewScreen> {
       context: context,
       builder: (c) => AlertDialog(
         title: Text(approve ? trf('Approve {0}?', [a.name]) : trf('Reject {0}?', [a.name])),
-        content: TextField(controller: note, maxLines: 2, decoration: InputDecoration(hintText: approve ? tr('Note (optional)') : tr('Reason, sent to the agency'))),
+        content: TextField(controller: note, inputFormatters: multiline, maxLines: 2, decoration: InputDecoration(hintText: approve ? tr('Note (optional)') : tr('Reason, sent to the agency'))),
         actions: [
           TextButton(onPressed: () => Navigator.pop(c, false), child: Text(tr('Cancel'))),
           FilledButton(onPressed: () => Navigator.pop(c, true), child: Text(approve ? tr('Approve') : tr('Reject'))),

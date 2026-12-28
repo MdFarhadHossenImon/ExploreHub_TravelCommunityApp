@@ -80,7 +80,7 @@ class ExploreGlobe extends StatefulWidget {
   State<ExploreGlobe> createState() => _ExploreGlobeState();
 }
 
-class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMixin {
+class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMixin, AutomaticKeepAliveClientMixin {
   _World? _world;
   double _lon = 90, _lat = 20, _zoom = 1; // view centre and zoom
   double _vLon = 0, _vLat = 0; // fling velocity, degrees per second
@@ -135,10 +135,34 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
   bool _onScreen = true;
   final _visKey = UniqueKey();
 
+  /// Keeps the chosen place and the zoom when the globe scrolls off the page.
+  @override
+  bool get wantKeepAlive => true;
+
+  // Drawing the globe is heavy, so it stands still while the page around it scrolls.
+  ScrollableState? _page;
+  double? _pageAt;
+  DateTime _pageMoved = DateTime.fromMillisecondsSinceEpoch(0);
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    _page = Scrollable.maybeOf(context);
+  }
+
+  bool get _pageScrolling {
+    final pos = _page?.position;
+    if (pos == null || !pos.hasPixels) return false;
+    final now = DateTime.now();
+    if (_pageAt != null && _pageAt != pos.pixels) _pageMoved = now;
+    _pageAt = pos.pixels;
+    return now.difference(_pageMoved).inMilliseconds < 400;
+  }
+
   void _tick(Duration now) {
     final dt = ((now - _prev).inMicroseconds / 1e6).clamp(0.0, .05);
     _prev = now;
-    if (!_onScreen || _fly.isAnimating || _lastFocal != null) return;
+    if (_pageScrolling || !_onScreen || _fly.isAnimating || _lastFocal != null) return;
     var changed = false;
     if (_vLon.abs() > .5 || _vLat.abs() > .5) {
       _lon += _vLon * dt;
@@ -269,6 +293,7 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     final pts = places.where((p) => p.lat != null && p.lng != null).toList();
     return SizedBox(
       height: widget.height,

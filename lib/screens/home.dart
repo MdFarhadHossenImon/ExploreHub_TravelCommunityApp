@@ -45,10 +45,12 @@ class _HomeScreenState extends State<HomeScreen> {
 
     return Scaffold(
       body: PullRefresh(
-          child: SingleChildScrollView(
-        physics: const AlwaysScrollableScrollPhysics(),
-        child: Constrained(
-          child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+        child: LayoutBuilder(builder: (context, page) {
+          // Same width as [Constrained]. A list draws only the sections on screen, which keeps scrolling smooth.
+          final side = page.maxWidth > 1100 ? (page.maxWidth - 1100) / 2 : 0.0;
+          final cols = page.maxWidth >= 1000 ? 3 : (page.maxWidth >= 600 ? 2 : 1);
+          final shown = list.take(12).toList();
+          return ListView(physics: const AlwaysScrollableScrollPhysics(), padding: EdgeInsets.symmetric(horizontal: side), children: [
             _Header(unread: s.unread, name: s.name, wide: wide),
 
             // 3D globe explorer
@@ -111,29 +113,26 @@ class _HomeScreenState extends State<HomeScreen> {
             const SizedBox(height: 14),
             if (list.isEmpty)
               const Padding(padding: EdgeInsets.all(24), child: EmptyState(Icons.search_off_rounded, 'No places here yet', 'Try another category.'))
+            else if (cols == 1)
+              for (final p in shown) _PlaceCard(p)
             else
-              LayoutBuilder(builder: (context, box) {
-                final shown = list.take(12).toList();
-                final cols = box.maxWidth >= 1000 ? 3 : (box.maxWidth >= 600 ? 2 : 1);
-                if (cols == 1) return Column(children: [for (final p in shown) _PlaceCard(p)]);
-                return Padding(
+              for (var i = 0; i < shown.length; i += cols)
+                Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 8),
-                  child: Column(children: [
-                    for (var i = 0; i < shown.length; i += cols)
-                      Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                        for (var j = i; j < i + cols; j++)
-                          Expanded(child: j < shown.length ? Padding(padding: const EdgeInsets.symmetric(horizontal: 0), child: _PlaceCard(shown[j], compact: true)) : const SizedBox()),
-                      ]),
+                  child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
+                    for (var j = i; j < i + cols; j++) Expanded(child: j < shown.length ? _PlaceCard(shown[j], compact: true) : const SizedBox()),
                   ]),
-                );
-              }),
+                ),
             if (list.length > 12)
               Padding(
                 padding: const EdgeInsets.fromLTRB(16, 0, 16, 8),
-                child: OutlinedButton.icon(
-                  onPressed: () => go(context, SearchScreen(category: categories.contains(_cat) ? _cat : null)),
-                  icon: const Icon(Icons.travel_explore_rounded),
-                  label: Text(trf('See all {0} places', [list.length])),
+                child: Align(
+                  alignment: Alignment.centerLeft,
+                  child: OutlinedButton.icon(
+                    onPressed: () => go(context, SearchScreen(category: categories.contains(_cat) ? _cat : null)),
+                    icon: const Icon(Icons.travel_explore_rounded),
+                    label: Text(trf('See all {0} places', [list.length])),
+                  ),
                 ),
               ),
 
@@ -235,9 +234,9 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 16),
-          ]),
-        ),
-      )),
+          ]);
+        }),
+      ),
     );
   }
 }

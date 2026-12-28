@@ -668,6 +668,14 @@ class Backend {
     return path;
   }
 
+  /// Uploads a feedback screenshot to the private `feedback-media` bucket (only the sender and admins
+  /// can open it) and returns its storage path.
+  static Future<String> uploadFeedbackPhoto(Uint8List bytes, String ext, String mime) async {
+    final path = '$uid/${DateTime.now().microsecondsSinceEpoch}.$ext';
+    await _c.storage.from('feedback-media').uploadBinary(path, bytes, fileOptions: FileOptions(contentType: mime));
+    return path;
+  }
+
   static final _chatUrls = <String, Future<String>>{};
 
   /// A signed URL for a chat photo, cached for the session (valid for a day).

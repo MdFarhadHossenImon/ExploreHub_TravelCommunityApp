@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
 export '../core/currency.dart';
 
@@ -249,6 +250,7 @@ class LabeledField extends StatelessWidget {
             keyboardType: keyboard,
             validator: validator,
             maxLines: maxLines,
+            inputFormatters: maxLines == 1 ? null : multiline,
             decoration: InputDecoration(hintText: hint),
           ),
         ]),

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import 'package:provider/provider.dart';
 
@@ -197,7 +198,7 @@ class _GroupDetailScreenState extends State<GroupDetailScreen> {
         child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
           Text(trf('Post in {0}', [widget.group.name]), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
           const SizedBox(height: 12),
-          TextField(controller: ctl, maxLines: 4, decoration: InputDecoration(hintText: tr('Ask a question or share an update...'))),
+          TextField(controller: ctl, inputFormatters: multiline, maxLines: 4, decoration: InputDecoration(hintText: tr('Ask a question or share an update...'))),
           const SizedBox(height: 12),
           PrimaryButton('Post', icon: Icons.send_rounded, onPressed: () {
             if (ctl.text.trim().isEmpty) return;

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 
+import '../core/caret.dart';
 import '../core/i18n.dart';
 import '../core/theme.dart';
 import '../data/agencies.dart';
@@ -206,7 +207,7 @@ class _RateSafetySheetState extends State<_RateSafetySheet> {
                 ),
             ]),
             const SizedBox(height: 10),
-            TextField(controller: _note, maxLines: 2, maxLength: 500, decoration: InputDecoration(hintText: tr('Anything others should know? (optional)'))),
+            TextField(controller: _note, inputFormatters: multiline, maxLines: 2, maxLength: 500, decoration: InputDecoration(hintText: tr('Anything others should know? (optional)'))),
             const SizedBox(height: 6),
             PrimaryButton(_busy ? 'Saving...' : 'Save rating', icon: Icons.check_rounded, onPressed: _busy ? null : _save),
           ]),
