@@ -42,6 +42,45 @@ void main() {
     FlutterError.onError = onError;
   });
 
+  testWidgets('on phones Trips opens from Menu, and Back returns to Menu', (t) async {
+    t.view.physicalSize = const Size(320, 700);
+    t.view.devicePixelRatio = 1;
+    addTearDown(t.view.reset);
+    addTearDown(() => shellTab.value = 0);
+    final onError = FlutterError.onError;
+    // The test font is wider than the app's, so menu labels wrap; responsive_test checks overflow with the real fonts.
+    FlutterError.onError =
+        (d) => d.library == 'image resource service' || d.exceptionAsString().contains('overflowed') ? null : onError?.call(d);
+    addTearDown(() => FlutterError.onError = onError);
+    await t.pumpWidget(_app(const Shell()));
+    await t.pump(const Duration(milliseconds: 100));
+
+    // Left to right: Home, Explore, create post, Watch, Menu. No Trips tab.
+    final xs = [Icons.home_rounded, Icons.explore_outlined, Icons.add_rounded, Icons.smart_display_outlined, Icons.menu_rounded]
+        .map((i) => t.getCenter(find.byIcon(i).last).dx)
+        .toList();
+    expect(xs, [...xs]..sort());
+    expect(find.byIcon(Icons.map_outlined), findsNothing);
+
+    await t.tap(find.byIcon(Icons.menu_rounded).last);
+    await t.pump();
+    await t.tap(find.text('Trip planner'));
+    await t.pump();
+    expect(shellTab.value, 3);
+    await t.tap(find.byType(BackButton));
+    await t.pump();
+    expect(shellTab.value, 4);
+
+    await t.tap(find.text('Trip planner'));
+    await t.pump();
+    await t.binding.handlePopRoute(); // Android's Back button
+    await t.pump();
+    expect(shellTab.value, 4);
+    await t.pumpWidget(const SizedBox());
+    await t.pump(const Duration(seconds: 60));
+    FlutterError.onError = onError;
+  });
+
   testWidgets('a video stops when its tab is hidden or covered, and resumes after', (t) async {
     final tab = ValueNotifier(0);
     await t.pumpWidget(_app(Scaffold(

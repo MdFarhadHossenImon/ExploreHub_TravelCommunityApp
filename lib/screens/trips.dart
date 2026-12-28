@@ -16,23 +16,30 @@ import '../widgets/social_widgets.dart';
 import 'bookings.dart';
 import 'messages.dart';
 import 'place_detail.dart';
+import 'shell.dart';
 
 const _wd = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
 const _mo = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
 String _short(DateTime d) => '${d.day} ${_mo[d.month - 1]}';
 
-/// Trips tab: trip plans (itineraries) + bookings.
+/// Trips (a side rail tab on wide screens, opened from Menu on phones): trip plans (itineraries) + bookings.
 class TripsHubScreen extends StatelessWidget {
   const TripsHubScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
     final wide = Bp.isWide(context);
+    final pushed = ModalRoute.of(context)?.canPop ?? false;
     return DefaultTabController(
       length: 2,
       child: Scaffold(
         appBar: AppBar(
           automaticallyImplyLeading: false,
+          leading: pushed
+              ? const BackButton()
+              : wide
+                  ? null
+                  : BackButton(onPressed: () => shellTab.value = 4),
           centerTitle: !wide,
           title: Text(tr('Trips')),
           bottom: PreferredSize(

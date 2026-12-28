@@ -50,6 +50,8 @@ class MenuScreen extends StatelessWidget {
     final items = <(IconData, String, String?, VoidCallback)>[
       if (s.placeRequests != null)
         (Icons.add_location_alt_rounded, 'Place requests', s.placeRequests == 0 ? null : '${s.placeRequests} new', () => go(context, const PlaceRequestsScreen())),
+      (Icons.map_rounded, 'Trip planner', '${social.trips.length} plans', () => shellTab.value = 3),
+      (Icons.auto_awesome_rounded, 'Smart trip planner', null, () => go(context, const AiPlannerScreen())),
       (Icons.explore_rounded, 'Waylo', 'Ask me anything', () => go(context, const WayloScreen())),
       (Icons.people_alt_rounded, 'Travel buddies', social.incoming.isEmpty ? null : '${social.incoming.length} new', () => go(context, const FriendsScreen())),
       (Icons.chat_bubble_rounded, 'Messages', social.unreadChats == 0 ? null : '${social.unreadChats} unread', () => go(context, const MessagesScreen())),
@@ -60,8 +62,6 @@ class MenuScreen extends StatelessWidget {
         social.meetups.where((m) => !m.isPast).isEmpty ? null : '${social.meetups.where((m) => !m.isPast).length} upcoming',
         () => go(context, const MeetupsScreen())
       ),
-      (Icons.map_rounded, 'Trip planner', '${social.trips.length} plans', () => shellTab.value = 3),
-      (Icons.auto_awesome_rounded, 'Smart trip planner', null, () => go(context, const AiPlannerScreen())),
       (Icons.confirmation_number_rounded, 'Bookings', null, () => go(context, const Scaffold(body: BookingsScreen()))),
       (Icons.smart_display_rounded, 'Watch', null, () => shellTab.value = 2),
       (Icons.bookmark_rounded, 'Saved', null, () => go(context, const SavedPlacesScreen())),
