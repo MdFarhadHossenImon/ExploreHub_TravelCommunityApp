@@ -11,6 +11,7 @@ import '../widgets/common.dart';
 import '../widgets/rich_caption.dart' show plainText;
 import '../widgets/pull_refresh.dart';
 import '../widgets/feed_video.dart';
+import '../widgets/share_post.dart';
 import 'community.dart';
 import 'place_detail.dart';
 
@@ -185,6 +186,7 @@ class _ReelState extends State<_Reel> {
             action(liked ? Icons.favorite_rounded : Icons.favorite_border_rounded, '${p.likes}', () => s.toggleLike(p), color: liked ? C.danger : Colors.white),
             action(Icons.mode_comment_outlined, '${p.commentCount}', () => go(context, Scaffold(appBar: AppBar(title: Text(tr('Post'))), body: SingleChildScrollView(child: PostCard(p))))),
             action(s.savedPosts.contains(p.id) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, 'Save', () => s.toggleSavePost(p)),
+            action(Icons.near_me_outlined, 'Share', () => sharePostSheet(context, p)),
           ]),
         ),
         Positioned(
