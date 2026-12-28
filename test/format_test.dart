@@ -1,3 +1,4 @@
+import 'package:explorehub/core/media_compress.dart';
 import 'package:flutter_test/flutter_test.dart';
 import 'package:explorehub/data/models.dart';
 import 'package:explorehub/core/tab_url.dart';
@@ -14,5 +15,11 @@ void main() {
     expect(tabFromPath('/menu/open'), 4);
     expect(tabFromPath('/nope'), null);
     expect(tabFromPath(''), null);
+  });
+
+  test('file sizes read naturally', () {
+    expect(megabytes(48 * 1024), '48 KB');
+    expect(megabytes(5071000), '4.8 MB');
+    expect(megabytes(82 * 1024 * 1024), '82 MB');
   });
 }

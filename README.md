@@ -66,7 +66,8 @@ A built-in helper that answers questions about the app **for free and offline**,
 ### ⚙️ Under the hood
 - 📶 **Offline mode**: saved places, trips, tickets and the last feed open without internet
 - 📐 **Responsive**: bottom bar under 840 px; navigation rail, grids and side panels above
-- 🗜️ **Video compression** before upload (720p first, then smaller)
+- 🗜️ **Video compression**: videos over 50 MB are shrunk to fit before upload, in the phone app and in the browser
+- 👁️ **Preview** of the photo or video before posting
 - 🔐 **Email sign-up with a 6-digit code** and Google / Apple / Facebook sign-in
 - 🗑️ **In-app account deletion**
 - 📝 **Feedback form** stored in Supabase

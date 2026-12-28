@@ -19,6 +19,7 @@ import '../state/social_state.dart';
 import '../widgets/common.dart';
 import '../widgets/pull_refresh.dart';
 import '../widgets/feed_video.dart';
+import '../widgets/video_preview.dart';
 import '../widgets/rich_caption.dart';
 import '../widgets/audience.dart';
 import '../widgets/social_widgets.dart';
@@ -747,43 +748,96 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   String _ext = 'jpg';
   String _mime = 'image/jpeg';
   bool _busy = false;
-  bool _compressing = false;
+  XFile? _videoFile; // the picked video, then its compressed copy
+  double? _progress; // 0 to 1 while a video is being compressed
+  String _sizeNote = '';
+  bool get _compressing => _progress != null;
 
-  Future<void> _pick() async {
-    final picker = ImagePicker();
-    final XFile? f =
-        _video ? await picker.pickVideo(source: ImageSource.gallery, maxDuration: const Duration(minutes: 10)) : await picker.pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
+  @override
+  void dispose() {
+    if (_compressing) cancelCompress();
+    if (_videoFile != null) releaseVideo(_videoFile!);
+    super.dispose();
+  }
+
+  /// Takes the chosen photo or video off the post.
+  void _clearMedia() {
+    if (_compressing) cancelCompress();
+    final old = _videoFile;
+    setState(() {
+      _bytes = null;
+      _videoFile = null;
+      _progress = null;
+      _sizeNote = '';
+    });
+    if (old != null) releaseVideo(old);
+  }
+
+  Future<void> _pick() => _video ? _pickVideo() : _pickPhoto();
+
+  Future<void> _pickPhoto() async {
+    final f = await ImagePicker().pickImage(source: ImageSource.gallery, maxWidth: 1600, imageQuality: 85);
     if (f == null) return;
-    var bytes = await f.readAsBytes();
-    var compressed = false;
-    if (_video && bytes.length > maxPickVideoBytes) {
-      if (mounted) toast(context, tr('Video is too large. Pick one up to 250 MB.'));
-      return;
-    }
-    if (bytes.length > maxUploadBytes) {
-      if (!_video || kIsWeb) {
-        if (mounted) toast(context, _video ? tr('On the web, videos can be up to 50 MB. Use the app for bigger videos (up to 250 MB).') : tr('Photo is too large (max 50 MB).'));
-        return;
-      }
-      setState(() => _compressing = true);
-      final small = await compressVideo(f.path);
-      if (mounted) setState(() => _compressing = false);
-      if (small == null) {
-        if (mounted) toast(context, tr("Couldn't shrink this video under 50 MB. Try a shorter clip."));
-        return;
-      }
-      bytes = small;
-      compressed = true;
-    }
-    final name = f.name.toLowerCase();
-    var ext = compressed ? 'mp4' : (name.contains('.') ? name.split('.').last : (_video ? 'mp4' : 'jpg'));
-    // iPhone .mov files use the same container as MP4; saved as .mp4 / video/mp4 so every browser tries to play them.
-    if (_video && (ext == 'mov' || ext == 'qt' || ext == 'm4v')) ext = 'mp4';
+    final bytes = await f.readAsBytes();
+    if (!mounted) return;
+    if (bytes.length > maxUploadBytes) return toast(context, tr('Photo is too large (max 50 MB).'));
+    final png = f.name.toLowerCase().endsWith('.png');
     setState(() {
       _bytes = bytes;
-      _ext = ext;
-      _mime = _video ? 'video/mp4' : (ext == 'png' ? 'image/png' : 'image/jpeg');
+      _ext = png ? 'png' : 'jpg';
+      _mime = png ? 'image/png' : 'image/jpeg';
+      _sizeNote = megabytes(bytes.length);
     });
+  }
+
+  /// Shows the video straight away. Over 50 MB it is compressed to fit first; smaller ones are uploaded as they are.
+  Future<void> _pickVideo() async {
+    final picked = await pickVideo();
+    if (picked == null) return;
+    final size = await picked.length();
+    if (!mounted) return releaseVideo(picked);
+    if (size > maxPickVideoBytes) {
+      releaseVideo(picked);
+      return toast(context, tr('Video is too large. Pick one up to 1 GB.'));
+    }
+    _clearMedia();
+    final big = size > maxUploadBytes;
+    setState(() {
+      _videoFile = picked;
+      _sizeNote = megabytes(size);
+      if (big) _progress = 0;
+    });
+    var file = picked;
+    if (big) {
+      final small = await compressVideo(picked, onProgress: (p) {
+        if (mounted && _videoFile == picked && _compressing) setState(() => _progress = p);
+      });
+      // Removed, replaced or left the screen in the meantime.
+      if (!mounted || _videoFile != picked) {
+        if (small != null) releaseVideo(small);
+        return;
+      }
+      if (small == null) {
+        _clearMedia();
+        return toast(context, tr("Couldn't compress this video to 50 MB here. Try a shorter clip."));
+      }
+      file = small;
+    }
+    final bytes = await file.readAsBytes();
+    if (!mounted || _videoFile != picked) {
+      if (file != picked) releaseVideo(file);
+      return;
+    }
+    setState(() {
+      _bytes = bytes;
+      _videoFile = file;
+      _progress = null;
+      if (big) _sizeNote = '${megabytes(size)} → ${megabytes(bytes.length)}';
+      // Saved as .mp4: iPhone .mov files use the same container, so every browser tries to play them.
+      _ext = 'mp4';
+      _mime = 'video/mp4';
+    });
+    if (file != picked) releaseVideo(picked);
   }
 
   Future<void> _post() async {
@@ -817,37 +871,81 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     toast(context, tr('Posted to the community'));
   }
 
+  /// The chosen photo or video as it will be posted, with its size and buttons to change or remove it.
+  List<Widget> _preview() => [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: ColoredBox(
+            color: const Color(0xFF101C1B),
+            child: ConstrainedBox(
+              constraints: const BoxConstraints(maxHeight: 420),
+              child: Stack(alignment: Alignment.center, children: [
+                if (_videoFile != null)
+                  Center(heightFactor: 1, child: VideoPreview(_videoFile!.path, key: ValueKey(_videoFile!.path), paused: _compressing || _busy))
+                else
+                  Center(
+                    heightFactor: 1,
+                    child: Image.memory(
+                      _bytes!,
+                      fit: BoxFit.contain,
+                      errorBuilder: (_, __, ___) => Padding(
+                        padding: const EdgeInsets.all(48),
+                        child: Text(tr("This photo format can't be previewed here."), textAlign: TextAlign.center, style: const TextStyle(color: Colors.white70)),
+                      ),
+                    ),
+                  ),
+                if (_compressing)
+                  Positioned.fill(
+                    child: ColoredBox(
+                      color: const Color(0xAA000000),
+                      child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                        CircularProgressIndicator(value: _progress! > 0 ? _progress : null, color: C.primary),
+                        const SizedBox(height: 12),
+                        Text('${tr('Compressing video...')} ${(_progress! * 100).floor()}%', style: const TextStyle(color: Colors.white, fontWeight: FontWeight.w600)),
+                      ]),
+                    ),
+                  ),
+              ]),
+            ),
+          ),
+        ),
+        const SizedBox(height: 4),
+        Row(children: [
+          Expanded(child: Text(_sizeNote, style: TextStyle(color: C.muted, fontSize: 12.5))),
+          TextButton(onPressed: _busy || _compressing ? null : _pick, child: Text(tr('Change'))),
+          TextButton(onPressed: _busy ? null : _clearMedia, child: Text(_compressing ? tr('Cancel') : tr('Remove'))),
+        ]),
+      ];
+
   @override
   Widget build(BuildContext context) => ScreenScaffold(
         title: widget.checkIn ? tr('Check in') : tr('Create post'),
-        bottom: PrimaryButton(_busy ? 'Posting...' : 'Post', icon: Icons.send_rounded, onPressed: _busy || _compressing ? null : _post),
+        bottom: PrimaryButton(_busy ? 'Posting...' : 'Post', icon: Icons.send_rounded, onPressed: _busy || _compressing || (_videoFile != null && _bytes == null) ? null : _post),
         body: ListView(padding: const EdgeInsets.all(16), children: [
-          AspectRatio(
-            aspectRatio: 4 / 3,
-            child: Backend.on
-                ? GestureDetector(
-                    onTap: _compressing ? null : _pick,
-                    child: Container(
-                      decoration: BoxDecoration(color: C.primary.withOpacity(.08), borderRadius: BorderRadius.circular(16)),
-                      clipBehavior: Clip.antiAlias,
-                      child: _compressing
-                          ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                              CircularProgressIndicator(color: C.primary),
-                              SizedBox(height: 12),
-                              Text(tr('Compressing video...'), style: TextStyle(color: C.primary)),
-                            ])
-                          : _bytes == null
-                              ? Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                                  Icon(_video ? Icons.video_library_outlined : Icons.add_photo_alternate_outlined, size: 42, color: C.primary),
-                                  const SizedBox(height: 8),
-                                  Text('Tap to add a ${_video ? 'video' : 'photo'} (optional)', style: TextStyle(color: C.primary)),
-                                  if (_video) Padding(padding: EdgeInsets.only(top: 4), child: Text(tr('Up to 250 MB in the app, 50 MB on the web'), style: TextStyle(color: C.muted, fontSize: 12))),
-                                ])
-                              : (_video ? Center(child: Icon(Icons.check_circle_rounded, size: 52, color: C.primary)) : Image.memory(_bytes!, fit: BoxFit.cover)),
-                    ),
-                  )
-                : AppImage(_picked),
-          ),
+          if (!Backend.on)
+            AspectRatio(aspectRatio: 4 / 3, child: AppImage(_picked))
+          else if (_bytes == null && _videoFile == null)
+            AspectRatio(
+              aspectRatio: 4 / 3,
+              child: GestureDetector(
+                onTap: _pick,
+                child: Container(
+                  decoration: BoxDecoration(color: C.primary.withOpacity(.08), borderRadius: BorderRadius.circular(16)),
+                  child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
+                    Icon(_video ? Icons.video_library_outlined : Icons.add_photo_alternate_outlined, size: 42, color: C.primary),
+                    const SizedBox(height: 8),
+                    Text(_video ? tr('Tap to add a video (optional)') : tr('Tap to add a photo (optional)'), style: TextStyle(color: C.primary)),
+                    if (_video)
+                      Padding(
+                        padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
+                        child: Text(tr('Videos over 50 MB are compressed automatically'), textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 12)),
+                      ),
+                  ]),
+                ),
+              ),
+            )
+          else
+            ..._preview(),
           const SizedBox(height: 12),
           if (!Backend.on) ...[
             Text('Choose media (demo gallery. Add Supabase keys to upload real photos)', style: TextStyle(color: C.muted, fontSize: 12)),
@@ -875,10 +973,12 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
               ButtonSegment(value: true, label: Text(tr('Video')), icon: Icon(Icons.videocam_outlined)),
             ],
             selected: {_video},
-            onSelectionChanged: (v) => setState(() {
-              _video = v.first;
-              _bytes = null;
-            }),
+            onSelectionChanged: _busy
+                ? null
+                : (v) {
+                    _clearMedia();
+                    setState(() => _video = v.first);
+                  },
           ),
           const SizedBox(height: 16),
           Row(children: [
