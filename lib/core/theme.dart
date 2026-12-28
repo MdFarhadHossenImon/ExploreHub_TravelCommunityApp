@@ -41,10 +41,10 @@ class C {
   static Color get danger => _c(0xFFE5806F, 0xFFC0432F);
 
   /// The only two icon colours in the app: [icon] for actions, features and "on" states, [iconSoft] for
-  /// everything quieter. Light mode uses lighter shades than the text colours, kept above 3:1 on white.
+  /// everything else (white in dark mode). Light mode uses lighter shades than the text colours, kept above 3:1 on white.
   /// Icons on photos stay white or [glow]; icons on an accent button use [on].
   static Color get icon => _c(0xFFE8B16D, 0xFFBE7A28);
-  static Color get iconSoft => _c(0xFF8EA6A2, 0xFF748B87);
+  static Color get iconSoft => _c(0xFFFFFFFF, 0xFF748B87);
 
   /// The tan accent on photos, videos and the globe, which stay dark in both modes.
   static const glow = Color(0xFFE8B16D);
