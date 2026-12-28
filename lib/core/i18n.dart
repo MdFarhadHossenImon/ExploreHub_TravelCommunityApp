@@ -970,6 +970,8 @@ const _bn = <String, String>{
   'Only you and invited buddies': 'শুধু আপনি ও আমন্ত্রিত সঙ্গীরা',
   'Make private': 'প্রাইভেট করুন',
   'Make visible to buddies': 'সঙ্গীদের জন্য দৃশ্যমান করুন',
+  'views': 'বার দেখা হয়েছে',
+  'Videos from shared journeys show up here.': 'শেয়ার করা ভ্রমণের ভিডিও এখানে দেখা যাবে।',
   'No videos yet': 'এখনো কোনো ভিডিও নেই',
   'Share a trip video from Community.': 'কমিউনিটি থেকে ট্রিপের ভিডিও শেয়ার করুন।',
   'Reservation': 'রিজার্ভেশন',
