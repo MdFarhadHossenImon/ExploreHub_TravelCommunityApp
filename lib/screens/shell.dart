@@ -3,9 +3,11 @@ import 'waylo.dart';
 import '../core/i18n.dart';
 import 'package:provider/provider.dart';
 
+import '../core/env.dart' show say;
 import '../core/responsive.dart';
 import '../core/theme.dart';
 import '../data/backend.dart';
+import '../data/models.dart';
 import '../data/social.dart';
 import '../state/app_state.dart';
 import '../state/social_state.dart';
@@ -68,6 +70,12 @@ String? _passportId = () {
   return id != null && RegExp(r'^[0-9a-fA-F-]{36}$').hasMatch(id) ? id : null;
 }();
 
+/// Post id from a shared post or reel link (…/?post=ID). Opened once, after signing in.
+String? _postId = () {
+  final id = Uri.base.queryParameters['post'];
+  return id != null && RegExp(r'^[0-9a-fA-F-]{36}$').hasMatch(id) ? id : null;
+}();
+
 class Shell extends StatefulWidget {
   const Shell({super.key});
   @override
@@ -79,6 +87,7 @@ class _ShellState extends State<Shell> {
   void initState() {
     super.initState();
     if (_passportId != null) WidgetsBinding.instance.addPostFrameCallback((_) => _openPassport());
+    if (_postId != null) WidgetsBinding.instance.addPostFrameCallback((_) => _openPost());
   }
 
   void _openPassport() {
@@ -87,6 +96,27 @@ class _ShellState extends State<Shell> {
     _passportId = null;
     final s = context.read<AppState>();
     go(context, id == Backend.uid ? PassportScreen(name: s.name, saidCountries: s.countries) : PassportScreen(userId: id));
+  }
+
+  Future<void> _openPost() async {
+    final id = _postId;
+    if (id == null || !Backend.on) return;
+    _postId = null;
+    Post? p;
+    try {
+      p = await Backend.postById(id);
+    } catch (_) {
+      return say(tr('Could not open this post. Check your internet and try the link again.'));
+    }
+    if (!mounted) return;
+    if (p == null) return say(tr('This post is no longer available'));
+    final post = p;
+    go(
+      context,
+      post.isVideo
+          ? WatchScreen(reels: [post])
+          : Scaffold(appBar: AppBar(title: Text(tr('Post'))), body: SingleChildScrollView(child: PostCard(post))),
+    );
   }
 
   @override
@@ -225,7 +255,7 @@ Traveler me(AppState s) => Traveler(
       visitedCountries: s.visitedCountries,
     );
 
-/// Floating pill navigation for phones, with a raised "share" button in the middle.
+/// Floating pill navigation for phones, with all five tabs and a raised "share" button.
 class _PillBar extends StatelessWidget {
   final int index;
   const _PillBar({required this.index});
@@ -277,6 +307,7 @@ class _PillBar extends StatelessWidget {
               child: Row(children: [
                 tab(0),
                 tab(1),
+                tab(2),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Material(

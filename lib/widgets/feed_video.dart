@@ -74,6 +74,13 @@ class _FeedVideoState extends State<FeedVideo> {
   VideoPlayerController? _c;
   bool _failed = false;
   bool _visible = false;
+
+  /// False while another tab or a full screen covers this one. Those keep this widget alive,
+  /// and the visibility detector doesn't always report it, so the video would play on unseen.
+  bool _shown = true;
+
+  /// Where the video was when its tab was hidden, so it goes on from there.
+  Duration? _resumeAt;
   bool _userPaused = false;
   bool _ended = false;
   bool _retried = false;
@@ -88,6 +95,24 @@ class _FeedVideoState extends State<FeedVideo> {
   void initState() {
     super.initState();
     videoSound.addListener(_applySound);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    // Hidden tabs and covered screens have their tickers turned off.
+    final shown = TickerMode.of(context);
+    if (shown == _shown) return;
+    _shown = shown;
+    if (!shown) {
+      _resumeAt = _c?.value.position;
+      if (_tapped == this) _tapped = null;
+      _c?.pause();
+    }
+    // After this frame: choosing the active video rebuilds other videos too.
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (mounted) _arbitrate();
+    });
   }
 
   @override
@@ -117,6 +142,10 @@ class _FeedVideoState extends State<FeedVideo> {
       }
       await c.setLooping(widget.onEnded == null);
       await c.setVolume(_muted ? 0 : 1);
+      final at = _resumeAt;
+      _resumeAt = null;
+      if (at != null && at > Duration.zero) await c.seekTo(at);
+      if (_c != c) return;
       c.addListener(_tick);
       if (!mounted) return;
       setState(() {});
@@ -164,12 +193,12 @@ class _FeedVideoState extends State<FeedVideo> {
     _FeedVideoState? best;
     var bestF = 0.6;
     final t = _tapped;
-    if (t != null && (_onScreen[t] ?? 0) > 0.3) {
+    if (t != null && t._shown && (_onScreen[t] ?? 0) > 0.3) {
       best = t;
     } else {
       _tapped = null;
       for (final e in _onScreen.entries) {
-        if (!e.key.widget.autoplay) continue;
+        if (!e.key.widget.autoplay || !e.key._shown) continue;
         if (e.value > bestF || (e.value == bestF && best == null)) {
           best = e.key;
           bestF = e.value;
@@ -224,7 +253,7 @@ class _FeedVideoState extends State<FeedVideo> {
     markUserGesture();
     await _ensure();
     final c = _c;
-    if (c == null || !c.value.isInitialized) return;
+    if (c == null || !c.value.isInitialized || !_shown) return;
     if (c.value.isPlaying) {
       _userPaused = true;
       await c.pause();
