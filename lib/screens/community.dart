@@ -19,6 +19,7 @@ import '../state/app_state.dart';
 import '../state/social_state.dart';
 import '../widgets/common.dart';
 import '../widgets/pull_refresh.dart';
+import '../widgets/featured.dart';
 import '../widgets/feed_video.dart';
 import '../widgets/video_preview.dart';
 import '../widgets/rich_caption.dart';
@@ -247,6 +248,10 @@ class PostCard extends StatelessWidget {
         ),
       );
       if (ok == true) await s.deletePost(post);
+    } else if (v == 'pin') {
+      await pinPost(context, post);
+    } else if (v == 'feature') {
+      await addToFeatured(context, post);
     } else if (v == 'save') {
       s.toggleSavePost(post);
     } else if (v == 'edit') {
@@ -529,6 +534,8 @@ class PostCard extends StatelessWidget {
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'save', child: Text(saved ? tr('Remove from saved') : tr('Save post'))),
                     if (mine) ...[
+                      if (post.groupId == null) PopupMenuItem(value: 'pin', child: Text(tr(s.isPinned(post) ? 'Unpin from profile' : 'Pin to profile'))),
+                      if (post.groupId == null && post.imageSeed.isNotEmpty) PopupMenuItem(value: 'feature', child: Text(tr('Add to Featured'))),
                       PopupMenuItem(value: 'edit', child: Text(tr('Edit post'))),
                       PopupMenuItem(value: 'delete', child: Text(tr('Delete post'))),
                     ] else ...[
@@ -624,6 +631,8 @@ class PostCard extends StatelessWidget {
                         itemBuilder: (_) => [
                           PopupMenuItem(value: 'save', child: Text(saved ? tr('Remove from saved') : tr('Save post'))),
                           if (mine) ...[
+                            if (post.groupId == null) PopupMenuItem(value: 'pin', child: Text(tr(s.isPinned(post) ? 'Unpin from profile' : 'Pin to profile'))),
+                            if (post.groupId == null && post.imageSeed.isNotEmpty) PopupMenuItem(value: 'feature', child: Text(tr('Add to Featured'))),
                             PopupMenuItem(value: 'edit', child: Text(tr('Edit post'))),
                             PopupMenuItem(value: 'delete', child: Text(tr('Delete post'))),
                           ] else ...[

@@ -35,6 +35,7 @@
 - 🏘️ **Groups**: discover, create, join (public or private), discussion and members
 - 🤝 **Meetups**: treks, city walks and hangouts hosted by travelers
 - 🔔 **Notifications** that open the post, profile or group they're about
+- 📌 **Pinned posts and Featured**: pin up to 3 posts or videos to the top of your profile, and group your best photos and videos into Instagram-style highlights
 - 🔎 **Global search** across travelers, places, groups and posts
 
 ### 🎬 Discover
@@ -113,7 +114,7 @@ flutter run              # or: flutter run -d chrome
 
 ### Run in live mode
 
-1. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/social.sql` (and optionally `seed.sql` and `photos_and_grants.sql`), then the other files in `supabase/`, ending with `place_requests.sql` and `feedback_photos.sql`.
+1. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/social.sql` (and optionally `seed.sql` and `photos_and_grants.sql`), then the other files in `supabase/`, ending with `place_requests.sql`, `feedback_photos.sql` and `profile_pins_featured.sql`.
 2. Deploy the Edge Functions in `supabase/functions/` (`waylo`, `free-planner`, `ai-planner`).
 3. Start the app with your project keys:
 

@@ -8,10 +8,12 @@ import '../core/theme.dart';
 import '../data/backend.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
+import '../data/profile_extras.dart';
 import '../data/social.dart';
 import '../state/app_state.dart';
 import '../state/social_state.dart';
 import '../widgets/common.dart';
+import '../widgets/featured.dart';
 import '../widgets/safety_menu.dart';
 import 'guides.dart';
 import '../widgets/pull_refresh.dart';
@@ -69,6 +71,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     super.initState();
     final t = widget.traveler;
     final s = context.read<AppState>();
+    s.loadExtras(t.id, demo: () => demoExtras(t.name, t.seed, s.posts.where((p) => p.userName == t.name).toList())).then((_) => s.loadVideoViews(s.extrasOf(t.id).pinned));
     if (t.id == meId) {
       s.loadVideoViews(s.myPosts);
     } else if (Backend.on) {
@@ -87,7 +90,8 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     final social = context.watch<SocialState>();
     final t = widget.traveler;
     final isMe = t.id == meId;
-    final posts = Backend.on ? (isMe ? s.myPosts : (_theirPosts ?? const <Post>[])) : s.posts.where((p) => isMe ? p.userName == s.name : p.userName == t.name).toList();
+    final extras = s.extrasOf(t.id);
+    final posts = extras.pinnedFirst(Backend.on ? (isMe ? s.myPosts : (_theirPosts ?? const <Post>[])) : s.posts.where((p) => isMe ? p.userName == s.name : p.userName == t.name).toList());
     final videos = posts.where((p) => p.isVideo && p.imageSeed.isNotEmpty).toList();
     final tab = _tab ?? (videos.isEmpty ? 0 : 1);
     final trips = isMe ? social.trips : social.trips.where((x) => x.buddies.contains(t.id)).toList();
@@ -212,6 +216,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
             ),
           ]),
         const SizedBox(height: 18),
+        FeaturedRow(t.id),
         Container(
           width: double.infinity,
           padding: const EdgeInsets.all(14),
@@ -261,18 +266,44 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     );
 
     // Photo grid: media from this traveler's posts (demo mode adds a few sample shots).
-    final photos = <String>[
-      ...posts.where((p) => p.imageSeed.isNotEmpty && !p.isVideo).map((p) => p.imageSeed),
+    final photos = <Widget>[
+      for (final p in posts)
+        if (p.imageSeed.isNotEmpty && !p.isVideo)
+          PinnedTile(
+            Semantics(
+              button: true,
+              label: tr('Photo'),
+              child: GestureDetector(
+                onTap: () => go(context, ScreenScaffold(title: tr('Post'), body: SingleChildScrollView(child: PostCard(p)))),
+                child: AppImage(p.imageSeed, radius: 8),
+              ),
+            ),
+            pinned: extras.isPinned(p),
+            onMore: isMe ? () => showOwnPostSheet(context, p) : null,
+          ),
       if (!Backend.on)
-        for (var i = 1; i <= 9; i++) '${t.seed}-trip-$i',
+        for (var i = 1; i <= 9; i++) AppImage('${t.seed}-trip-$i', radius: 8),
     ];
     final cols = w >= 900 ? 4 : 3;
 
     Widget content;
     if (tab == 0) {
-      content = posts.isEmpty ? const EmptyState(Icons.photo_camera_outlined, 'No posts yet', 'Trips shared will show up here.') : Column(children: [for (final p in posts) PostCard(p)]);
+      content = posts.isEmpty ? const EmptyState(Icons.photo_camera_outlined, 'No posts yet', 'Trips shared will show up here.') : Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
+              for (final p in posts) ...[
+                if (extras.isPinned(p))
+                  Padding(
+                    padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
+                    child: Row(mainAxisSize: MainAxisSize.min, children: [
+                      Icon(Icons.push_pin_rounded, size: 15, color: C.primary),
+                      const SizedBox(width: 5),
+                      Text(tr('Pinned'), style: TextStyle(color: C.muted, fontSize: 12.5, fontWeight: FontWeight.w600)),
+                    ]),
+                  ),
+                PostCard(p, key: ValueKey(p.id)),
+              ],
+            ]);
     } else if (tab == 1) {
-      content = videos.isEmpty ? const EmptyState(Icons.videocam_outlined, 'No videos yet', 'Videos from shared journeys show up here.') : VideoGrid(videos, columns: cols);
+      content = videos.isEmpty ? const EmptyState(Icons.videocam_outlined, 'No videos yet', 'Videos from shared journeys show up here.') : VideoGrid(videos, columns: cols, pinned: extras.isPinned, onMore: isMe ? (p) => showOwnPostSheet(context, p) : null);
     } else if (tab == 2) {
       content = Padding(
         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -282,7 +313,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
           mainAxisSpacing: 4,
           crossAxisSpacing: 4,
           physics: const NeverScrollableScrollPhysics(),
-          children: [for (final p in photos) AppImage(p, radius: 8)],
+          children: photos,
         ),
       );
       if (photos.isEmpty) content = const EmptyState(Icons.photo_library_outlined, 'No photos yet', 'Photos from shared journeys show up here.');
@@ -300,7 +331,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
     return Scaffold(
       body: Constrained(
         maxWidth: 940,
-        child: PullRefresh(child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: EdgeInsets.zero, children: [header, content, const SizedBox(height: 40)])),
+        child: PullRefresh(extra: isMe ? null : () => s.loadExtras(t.id), child: ListView(physics: const AlwaysScrollableScrollPhysics(), padding: EdgeInsets.zero, children: [header, content, const SizedBox(height: 40)])),
       ),
     );
   }

@@ -42,6 +42,8 @@ import 'package:explorehub/data/social.dart';
 import 'package:explorehub/data/agencies.dart';
 import 'package:explorehub/data/models.dart';
 import 'package:explorehub/data/place_requests.dart';
+import 'package:explorehub/data/profile_extras.dart';
+import 'package:explorehub/widgets/featured.dart';
 import 'package:explorehub/screens/place_picker.dart';
 import 'package:explorehub/screens/place_requests.dart';
 import 'package:explorehub/screens/agencies.dart';
@@ -90,6 +92,9 @@ void main() {
     'place': () => PlaceDetailScreen(place: places.first),
     'place-2': () => PlaceDetailScreen(place: places[3]),
     'traveler': () => TravelerProfileScreen(traveler: travelers.first),
+    'my-profile': () => const TravelerProfileScreen(traveler: Traveler(id: meId, name: 'Emmie Watson', seed: 'me', handle: 'emmie', home: 'Dhaka', bio: '', countries: ['Bangladesh'])),
+    'featured-editor': () => HighlightEditor(edit: demoExtras('Emmie Watson', 'me', seedPosts()).highlights.last),
+    'featured-viewer': () => HighlightViewer(demoExtras('Emmie Watson', 'me', seedPosts()).highlights.first, isMe: true),
     'chat': () => ChatScreen(conversation: seedConversations().first),
     'group': () => GroupDetailScreen(group: seedGroups().first),
     'trip': () => TripDetailScreen(trip: seedTrips().first),
