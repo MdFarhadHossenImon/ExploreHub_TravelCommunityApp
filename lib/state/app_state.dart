@@ -10,11 +10,12 @@ import '../data/offline.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
 import '../data/place_requests.dart';
+import 'profile_extras.dart';
 
 /// Single source of truth for the UI.
 /// - With Supabase keys: every action is saved to the backend (optimistic UI, rolled back on error).
 /// - Without keys: runs fully offline on the bundled demo data.
-class AppState extends ChangeNotifier {
+class AppState extends ChangeNotifier with ProfileExtrasState {
   bool loggedIn = false;
   String name = Backend.on ? '' : 'Emmie Watson';
   String email = Backend.on ? '' : 'emmie1709@gmail.com';
@@ -122,6 +123,7 @@ class AppState extends ChangeNotifier {
     try {
       posts..clear()..addAll(await Backend.posts());
       loadVideoViews(myPosts);
+      loadExtras(myKey);
       bookings..clear()..addAll(await Backend.bookings());
       notifications..clear()..addAll(await Backend.notifications());
       likedPosts..clear()..addAll(await Backend.myLikes());
@@ -154,6 +156,7 @@ class AppState extends ChangeNotifier {
     savedPosts.clear();
     savedPlaces.clear();
     following.clear();
+    clearExtras();
     notifyListeners();
   }
 
@@ -505,7 +508,8 @@ class AppState extends ChangeNotifier {
   Future<void> deletePost(Post p) async {
     try {
       if (Backend.on) await Backend.deletePost(p.id);
-      posts.remove(p);
+      posts.removeWhere((x) => x.id == p.id);
+      forgetPost(p.id);
       notifyListeners();
     } catch (e) {
       say(errText(e));
