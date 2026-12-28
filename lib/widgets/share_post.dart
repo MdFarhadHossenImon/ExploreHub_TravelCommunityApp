@@ -102,7 +102,7 @@ class _SharePostSheetState extends State<_SharePostSheet> {
                   width: 48,
                   height: 48,
                   decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: C.line)),
-                  child: Icon(icon, color: C.primary),
+                  child: Icon(icon, color: C.icon),
                 ),
                 const SizedBox(height: 6),
                 Text(tr(label), textAlign: TextAlign.center, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
