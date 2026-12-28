@@ -7,12 +7,12 @@ import 'package:provider/provider.dart';
 
 import '../core/responsive.dart';
 import '../core/env.dart';
-import '../core/levels.dart';
 import '../core/media_compress.dart';
 import '../core/theme.dart';
 import '../data/backend.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
+import '../data/place_requests.dart';
 import '../data/social.dart';
 import '../state/app_state.dart';
 import '../state/social_state.dart';
@@ -25,6 +25,7 @@ import '../widgets/audience.dart';
 import '../widgets/social_widgets.dart';
 import 'feed_sidebars.dart';
 import 'place_detail.dart';
+import 'place_picker.dart';
 import 'shell.dart';
 import 'stories.dart';
 import 'traveler_profile.dart';
@@ -740,10 +741,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   final _gallery = const ['gallery-1', 'gallery-2', 'gallery-3', 'gallery-4', 'gallery-5', 'gallery-6'];
   late String _picked = _gallery.first;
   bool _video = false;
-  late String? _placeId = widget.checkIn ? places.first.id : null;
-  static const _otherPlace = '__other__';
-  final _otherName = TextEditingController();
-  String _otherCountry = '';
+  TagPlace? _place;
   Uint8List? _bytes;
   String _ext = 'jpg';
   String _mime = 'image/jpeg';
@@ -844,24 +842,18 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     final s = context.read<AppState>();
     final caption = encodeMentions(_caption.text.trim(), _mentions);
     if (caption.isEmpty) return toast(context, tr('Write a short caption'));
+    if (widget.checkIn && _place == null) return toast(context, tr('Choose a place'));
     if (!Backend.on) {
-      s.addPost(imageSeed: _picked, caption: caption, placeId: _placeId == _otherPlace ? null : _placeId, isVideo: _video, audience: _audience);
+      s.addPost(imageSeed: _picked, caption: caption, placeId: _place?.placeId, isVideo: _video, audience: _audience);
     } else {
       setState(() => _busy = true);
-      final other = _placeId == _otherPlace;
-      if (other && (_otherName.text.trim().length < 2 || _otherCountry.length < 2)) {
-        setState(() => _busy = false);
-        return toast(context, tr('Type the place name and country'));
-      }
       final ok = await s.publishPost(
           bytes: _bytes,
           ext: _ext,
           mime: _mime,
           caption: caption,
-          placeId: other ? null : _placeId,
+          place: _place,
           isVideo: _video,
-          locationName: other ? tidyPlace(_otherName.text) : null,
-          locationCountry: other ? _otherCountry : null,
           audience: _audience);
       if (!mounted) return;
       setState(() => _busy = false);
@@ -989,33 +981,30 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
           const SizedBox(height: 12),
           LabeledField('Caption', 'Tell travelers what to know', controller: _caption, maxLines: 3),
           MentionBar(controller: _caption, picked: _mentions),
-          Text(tr('Tag a place'), style: TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
+          Text(tr('Tag a place'), style: const TextStyle(fontSize: 14, fontWeight: FontWeight.w500)),
           const SizedBox(height: 8),
-          DropdownButtonFormField<String?>(
-            value: _placeId,
-            isExpanded: true,
-            hint: Text(tr('Optional')),
-            items: [
-              for (final p in places) DropdownMenuItem(value: p.id, child: Text('${p.name}, ${p.country}', overflow: TextOverflow.ellipsis)),
-              DropdownMenuItem(value: _otherPlace, child: Text(tr('Another place (type it in)'))),
-            ],
-            onChanged: (v) => setState(() => _placeId = v),
-          ),
-          if (_placeId == _otherPlace) ...[
-            const SizedBox(height: 10),
-            TextField(controller: _otherName, decoration: InputDecoration(labelText: tr('Place name'), hintText: tr('e.g. Bichanakandi, Sylhet'))),
-            const SizedBox(height: 10),
-            Autocomplete<String>(
-              optionsBuilder: (v) => v.text.isEmpty ? const Iterable<String>.empty() : knownCountries.where((c) => c.toLowerCase().startsWith(v.text.toLowerCase())),
-              onSelected: (c) => _otherCountry = c,
-              fieldViewBuilder: (context, ctl, focus, submit) => TextField(
-                controller: ctl,
-                focusNode: focus,
-                onChanged: (v) => _otherCountry = v.trim(),
-                decoration: InputDecoration(labelText: tr('Country'), hintText: tr('Start typing, e.g. Bangladesh')),
-              ),
+          Material(
+            color: C.card,
+            shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: C.line)),
+            clipBehavior: Clip.antiAlias,
+            child: ListTile(
+              leading: Icon(_place == null ? Icons.search_rounded : Icons.location_on_rounded, color: C.primary),
+              title: Text(_place?.name ?? tr('Search a place, city or country'), maxLines: 1, overflow: TextOverflow.ellipsis, style: _place == null ? TextStyle(color: C.muted) : null),
+              subtitle: _place == null ? null : Text(_place!.country, style: TextStyle(color: C.muted, fontSize: 12.5)),
+              trailing: _place == null ? null : IconButton(tooltip: tr('Remove'), icon: const Icon(Icons.close_rounded), onPressed: _busy ? null : () => setState(() => _place = null)),
+              onTap: _busy
+                  ? null
+                  : () async {
+                      final p = await go<TagPlace>(context, const PlacePickerScreen());
+                      if (p != null && mounted) setState(() => _place = p);
+                    },
             ),
-          ],
+          ),
+          if (_place?.isNew == true && _audience != 'private')
+            Padding(
+              padding: const EdgeInsets.only(top: 6),
+              child: Text(tr('New place: your post shows it right away, and we review it for Explore.'), style: TextStyle(color: C.primary, fontSize: 12.5)),
+            ),
           const SizedBox(height: 8),
           Text(tr('Posts tagged with a place count toward your traveler level.'), style: TextStyle(color: C.muted, fontSize: 12)),
         ]),

@@ -40,6 +40,7 @@
 ### 🎬 Discover
 - 🌐 **Interactive 3D globe**: drag to spin, pinch to zoom, tap a place to fly there
 - 🏞️ **Explore**: filter chips and big photo cards, with a swipeable gallery of traveler photos for each place
+- 📍 **Tag any place** in a post: search ExploreHub's places or the whole map; new places go to an admin for review before they join Explore
 - 📱 **Watch**: vertical 9:16 reels with tap to pause, double tap to skip 10 s and auto scroll
 - 🎉 **Festivals and events** around the world, month by month
 
@@ -112,7 +113,7 @@ flutter run              # or: flutter run -d chrome
 
 ### Run in live mode
 
-1. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/social.sql` (and optionally `seed.sql` and `photos_and_grants.sql`).
+1. In the Supabase SQL editor, run `supabase/schema.sql`, then `supabase/social.sql` (and optionally `seed.sql` and `photos_and_grants.sql`), then the other files in `supabase/`, ending with `place_requests.sql`.
 2. Deploy the Edge Functions in `supabase/functions/` (`waylo`, `free-planner`, `ai-planner`).
 3. Start the app with your project keys:
 

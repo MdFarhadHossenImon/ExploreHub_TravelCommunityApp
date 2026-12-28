@@ -9,6 +9,7 @@ import '../data/backend.dart';
 import '../data/offline.dart';
 import '../data/mock_data.dart';
 import '../data/models.dart';
+import '../data/place_requests.dart';
 
 /// Single source of truth for the UI.
 /// - With Supabase keys: every action is saved to the backend (optimistic UI, rolled back on error).
@@ -41,6 +42,8 @@ class AppState extends ChangeNotifier {
   final List<AppNotification> notifications = Backend.on ? <AppNotification>[] : seedNotifications();
 
   String get avatarSeed => Backend.on ? (avatarUrl ?? '') : 'me';
+  /// New places waiting for review; null unless this person is an admin.
+  int? placeRequests;
   int get unread => notifications.where((n) => !n.read).length;
   List<Post> get myPosts =>
       posts.where((p) => Backend.on ? p.userId == Backend.uid : p.userName == name).toList();
@@ -124,6 +127,7 @@ class AppState extends ChangeNotifier {
       savedPosts..clear()..addAll(await Backend.mySavedPosts());
       savedPlaces..clear()..addAll(await Backend.mySavedPlaces());
       following..clear()..addAll(await Backend.myFollowing());
+      placeRequests = await Backend.isAdmin() ? await PlaceRequestApi.pendingCount() : null;
     } catch (e) {
       if (Offline.online.value) say(errText(e));
     }
@@ -392,16 +396,13 @@ class AppState extends ChangeNotifier {
     String ext = 'jpg',
     String mime = 'image/jpeg',
     required String caption,
-    String? placeId,
+    TagPlace? place,
     bool isVideo = false,
-    String? locationName,
-    String? locationCountry,
     String audience = 'public',
   }) async {
     try {
       final url = bytes == null ? '' : await Backend.upload(bytes, ext, mime);
-      await Backend.createPost(caption: caption, mediaUrl: url, placeId: placeId, isVideo: bytes != null && isVideo,
-          locationName: locationName, locationCountry: locationCountry, audience: audience);
+      await Backend.createPost(caption: caption, mediaUrl: url, place: place, isVideo: bytes != null && isVideo, audience: audience);
       posts..clear()..addAll(await Backend.posts());
       await refreshStats();
       notifyListeners();

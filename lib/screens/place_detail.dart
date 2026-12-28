@@ -64,7 +64,7 @@ class _PlaceDetailScreenState extends State<PlaceDetailScreen> {
     if (Backend.on) _loadHistory();
     if (Backend.on && _aboutText.isEmpty) {
       Backend.placeAbout(widget.place.id).then((t) {
-        if (mounted && t != null) setState(() => _aboutText = t);
+        if (mounted) setState(() => _aboutText = t == null || t.isEmpty ? tr('No description yet.') : t);
       }).catchError((_) {});
     }
   }
