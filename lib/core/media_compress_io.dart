@@ -34,6 +34,15 @@ Future<XFile?> compressVideo(XFile video, {void Function(double)? onProgress}) a
   return null;
 }
 
+/// A still from near the start of a video, or null if it can't be read.
+Future<VideoPoster?> videoPoster(XFile video) async {
+  try {
+    return await VideoPoster.read(await VideoCompress.getByteThumbnail(video.path, quality: 70, position: 0));
+  } catch (_) {
+    return null;
+  }
+}
+
 Future<void> cancelCompress() async {
   _job++;
   if (VideoCompress.isCompressing) await VideoCompress.cancelCompression();

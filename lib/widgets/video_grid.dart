@@ -5,6 +5,7 @@ import 'package:video_player/video_player.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../core/i18n.dart';
+import '../core/video_link.dart';
 import '../data/models.dart';
 import '../screens/watch.dart';
 import '../state/app_state.dart';
@@ -123,7 +124,8 @@ class PinnedTile extends StatelessWidget {
       ]);
 }
 
-/// The first frame of a video, silent and still. Loads when it scrolls into view and is freed when it leaves.
+/// A video as a still: its picture, or for older videos without one the first frame of the video itself,
+/// which loads when it scrolls into view and is freed when it leaves.
 class VideoThumb extends StatefulWidget {
   final String url;
   const VideoThumb(this.url, {super.key});
@@ -188,6 +190,8 @@ class _VideoThumbState extends State<VideoThumb> {
 
   @override
   Widget build(BuildContext context) {
+    final link = VideoLink.of(widget.url);
+    if (link != null) return AppImage(link.poster, radius: 0);
     final c = _c;
     return VisibilityDetector(
       key: ValueKey('thumb-${identityHashCode(this)}'),

@@ -9,6 +9,7 @@ import 'media_compress.dart';
 
 extension type _Compressor(JSObject _) implements JSObject {
   external JSPromise<web.Blob?> compress(web.Blob file, int maxBytes, JSFunction onProgress);
+  external JSPromise<web.Blob?> poster(web.Blob file);
   external void cancel();
 }
 
@@ -46,6 +47,23 @@ Future<XFile?> pickVideo() {
 
 VideoPlayerController localVideoController(String path) => VideoPlayerController.networkUrl(Uri.parse(path));
 
+Future<_Compressor> _load() =>
+    _module ??= importModule(Uri.parse(web.document.baseURI).resolve('video_compress.js').toString().toJS).toDart.then((m) => _Compressor(m));
+
+/// A still from near the start of a video, or null if this browser can't read it.
+Future<VideoPoster?> videoPoster(XFile video) async {
+  final file = _files[video.path];
+  if (file == null) return null;
+  try {
+    final jpeg = await (await _load()).poster(file).toDart;
+    if (jpeg == null) return null;
+    return VideoPoster.read((await jpeg.arrayBuffer().toDart).toDart.asUint8List());
+  } catch (_) {
+    _module = null;
+    return null;
+  }
+}
+
 /// Shrinks a picked video in the browser so it fits under [maxUploadBytes].
 /// Returns null if it was cancelled, can't fit, or this browser has no video encoder. [onProgress] gets 0 to 1.
 Future<XFile?> compressVideo(XFile video, {void Function(double)? onProgress}) async {
@@ -53,10 +71,11 @@ Future<XFile?> compressVideo(XFile video, {void Function(double)? onProgress}) a
   final file = _files[video.path];
   if (file == null) return null;
   try {
-    final m = await (_module ??= importModule(Uri.parse(web.document.baseURI).resolve('video_compress.js').toString().toJS).toDart.then((m) => _Compressor(m)));
+    final m = await _load();
     if (job != _job) return null;
     final small = await m.compress(file, maxUploadBytes, ((JSNumber p) => onProgress?.call(p.toDartDouble)).toJS).toDart;
     if (small == null || job != _job) return null;
+    if (small == file) return video; // already small
     return _keep(small, 'video.mp4');
   } catch (_) {
     _module = null; // e.g. the connection dropped while loading it: try again next time

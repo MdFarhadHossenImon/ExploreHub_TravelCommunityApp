@@ -7,12 +7,17 @@ import 'package:video_player/video_player.dart';
 import 'package:visibility_detector/visibility_detector.dart';
 
 import '../core/theme.dart';
+import '../core/video_link.dart';
+import '../core/video_store.dart';
 import 'common.dart';
 
 /// Inline video for feeds: starts muted when most of it is on screen and pauses when it scrolls away.
 /// Tap to pause or play; the speaker button turns sound on.
 /// Width / height of each video once it has loaded, so feeds can size posts like the real video (16:9, 9:16, ...).
 final videoAspects = ValueNotifier<Map<String, double>>({});
+
+/// Width / height of a video: from its file name, or once it has loaded. Null while unknown.
+double? videoAspect(String url) => VideoLink.of(url)?.aspect ?? videoAspects.value[url];
 
 /// Sound for every video, like Facebook: on by default; once you mute, videos stay muted until you turn it back on.
 final videoSound = ValueNotifier<bool>(true);
@@ -72,6 +77,12 @@ class FeedVideo extends StatefulWidget {
 
 class _FeedVideoState extends State<FeedVideo> {
   VideoPlayerController? _c;
+  late VideoLink? _link = VideoLink.of(widget.url);
+
+  /// The copy saved on this device that [_c] is playing, if any.
+  StoredVideo? _stored;
+  bool _loading = false;
+  bool _useStore = true;
   bool _failed = false;
   bool _visible = false;
 
@@ -118,6 +129,7 @@ class _FeedVideoState extends State<FeedVideo> {
   @override
   void didUpdateWidget(FeedVideo old) {
     super.didUpdateWidget(old);
+    if (old.url != widget.url) _link = VideoLink.of(widget.url);
     if ((old.onEnded == null) != (widget.onEnded == null)) _c?.setLooping(widget.onEnded == null);
   }
 
@@ -128,9 +140,21 @@ class _FeedVideoState extends State<FeedVideo> {
   }
 
   Future<void> _ensure() async {
-    if (_c != null || _failed) return;
-    final c = VideoPlayerController.networkUrl(Uri.parse(widget.url), videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
+    if (_c != null || _failed || _loading) return;
+    StoredVideo? stored;
+    if (_useStore && (_link?.keep ?? false)) {
+      _loading = true;
+      if (mounted) setState(() {});
+      stored = await _openStored();
+      _loading = false;
+      if (!mounted || !_onScreen.containsKey(this)) {
+        stored?.close(); // scrolled away in the meantime: it is saved for next time
+        return;
+      }
+    }
+    final c = stored?.controller() ?? VideoPlayerController.networkUrl(Uri.parse(widget.url), videoPlayerOptions: VideoPlayerOptions(mixWithOthers: true));
     _c = c;
+    _stored = stored;
     try {
       // A video that never loads (unsupported codec, broken link) shows a message instead of a black box.
       await c.initialize().timeout(const Duration(seconds: 20));
@@ -152,8 +176,31 @@ class _FeedVideoState extends State<FeedVideo> {
       if (_visible && widget.autoplay && !_userPaused) await c.play();
     } catch (_) {
       if (_c != c) return; // released while loading, not a broken video
+      if (stored != null) {
+        // The saved copy is damaged: forget it and stream the video instead.
+        _useStore = false;
+        _release();
+        await dropStoredVideo(widget.url);
+        if (mounted && _onScreen.containsKey(this)) await _ensure();
+        return;
+      }
       if (mounted) setState(() => _failed = true);
     }
+  }
+
+  /// The saved copy, or null to stream instead: on a slow connection streaming starts sooner,
+  /// and the download goes on in the background for next time.
+  Future<StoredVideo?> _openStored() async {
+    var late = false;
+    final open = openStoredVideo(widget.url).then((v) {
+      if (!late) return v;
+      v?.close();
+      return null;
+    });
+    return open.timeout(const Duration(seconds: 5), onTimeout: () {
+      late = true;
+      return null;
+    });
   }
 
   void _tick() {
@@ -163,9 +210,7 @@ class _FeedVideoState extends State<FeedVideo> {
     if (c.value.hasError && !_retried) {
       _retried = true;
       _gestured = false;
-      c.removeListener(_tick);
-      _c = null;
-      c.dispose();
+      _release();
       _ensure();
       return;
     }
@@ -229,7 +274,12 @@ class _FeedVideoState extends State<FeedVideo> {
   void _onVisibility(VisibilityInfo info) {
     if (!mounted) return;
     final f = info.visibleFraction;
-    if (f > 0 && widget.autoplay) _ensure(); // load early so the post gets its real shape
+    // Load early when the video is short, or when only the video itself can tell the post's shape.
+    // Long ones show their still picture and load when it is their turn to play.
+    if (f > 0 && widget.autoplay && (_link?.keep ?? true)) {
+      _onScreen[this] = f;
+      _ensure();
+    }
     if (f <= 0) {
       _onScreen.remove(this);
       _setActive(false);
@@ -244,9 +294,11 @@ class _FeedVideoState extends State<FeedVideo> {
   void _release() {
     final c = _c;
     if (c == null) return;
+    final stored = _stored;
     c.removeListener(_tick);
     _c = null;
-    c.dispose();
+    _stored = null;
+    c.dispose().whenComplete(() => stored?.close());
   }
 
   Future<void> _togglePlay() async {
@@ -297,8 +349,7 @@ class _FeedVideoState extends State<FeedVideo> {
     if (_tapped == this) _tapped = null;
     _flashTimer?.cancel();
     videoSound.removeListener(_applySound);
-    _c?.removeListener(_tick);
-    _c?.dispose();
+    _release();
     super.dispose();
   }
 
@@ -322,6 +373,8 @@ class _FeedVideoState extends State<FeedVideo> {
               gradient: LinearGradient(colors: [Color(0xFF2A4A48), Color(0xFF101C1B)], begin: Alignment.topLeft, end: Alignment.bottomRight),
             ),
           ),
+          if (_link != null && !_failed)
+            AppImage(_link!.poster, radius: 0, fit: widget.smartFit ? (_link!.aspect > 1 ? BoxFit.contain : BoxFit.cover) : widget.fit),
           if (ready)
             FittedBox(
               fit: widget.smartFit ? (c.value.aspectRatio > 1 ? BoxFit.contain : BoxFit.cover) : widget.fit,
@@ -349,7 +402,7 @@ class _FeedVideoState extends State<FeedVideo> {
             IgnorePointer(
               child: Center(
                 child: _visible || !widget.autoplay
-                    ? (c == null
+                    ? (c == null && !_loading
                         ? const Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 64)
                         : const SizedBox(width: 34, height: 34, child: CircularProgressIndicator(strokeWidth: 3, color: Colors.white)))
                     : const Icon(Icons.play_circle_fill_rounded, color: Colors.white, size: 64),

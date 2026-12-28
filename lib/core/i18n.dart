@@ -445,7 +445,7 @@ const _bn = <String, String>{
   'Type the place name and country': 'জায়গার নাম আর দেশ লিখুন',
   'Posted to the community': 'কমিউনিটিতে পোস্ট হয়েছে',
   'Compressing video...': 'ভিডিও ছোট করা হচ্ছে...',
-  'Videos over 50 MB are compressed automatically': '৫০ MB এর বড় ভিডিও নিজে থেকেই ছোট হয়ে যাবে',
+  'Videos are made smaller automatically, so they load fast': 'দ্রুত লোড হওয়ার জন্য ভিডিও নিজে থেকেই ছোট হয়ে যাবে',
   'Tap to add a photo (optional)': 'ছবি যোগ করতে ট্যাপ করুন (ঐচ্ছিক)',
   'Tap to add a video (optional)': 'ভিডিও যোগ করতে ট্যাপ করুন (ঐচ্ছিক)',
   'This video format can\'t be previewed here.': 'এই ভিডিও ফরম্যাট এখানে প্রিভিউ করা যাচ্ছে না।',

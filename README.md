@@ -68,7 +68,8 @@ A built-in helper that answers questions about the app **for free and offline**,
 ### ⚙️ Under the hood
 - 📶 **Offline mode**: saved places, trips, tickets and the last feed open without internet
 - 📐 **Responsive**: bottom bar under 840 px; navigation rail, grids and side panels above
-- 🗜️ **Video compression**: videos over 50 MB are shrunk to fit before upload, in the phone app and in the browser
+- 🗜️ **Video compression**: videos are made smaller (720p) before upload, in the phone app and in the browser, and get a still picture
+- 💾 **Saved videos**: short videos are kept on the device, so watching one again downloads nothing
 - 👁️ **Preview** of the photo or video before posting
 - 🔐 **Email sign-up with a 6-digit code** and Google / Apple / Facebook sign-in
 - 🗑️ **In-app account deletion**

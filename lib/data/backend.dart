@@ -10,6 +10,8 @@ import 'package:http/http.dart' as http;
 import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/env.dart';
+import '../core/media_compress.dart' show VideoPoster;
+import '../core/video_link.dart';
 import 'models.dart';
 import 'place_requests.dart';
 import 'social.dart';
@@ -307,9 +309,19 @@ class Backend {
 
   /// Uploads to Storage under "<user id>/<timestamp>.<ext>" (the folder rule in schema.sql)
   /// and returns the public URL.
-  static Future<String> upload(Uint8List bytes, String ext, String mime, {String bucket = 'post-media'}) async {
-    final path = '$uid/${DateTime.now().millisecondsSinceEpoch}.$ext';
-    await _c.storage.from(bucket).uploadBinary(path, bytes, fileOptions: FileOptions(contentType: mime));
+  static Future<String> upload(Uint8List bytes, String ext, String mime, {String bucket = 'post-media'}) =>
+      _uploadPublic('$uid/${DateTime.now().millisecondsSinceEpoch}.$ext', bytes, mime, bucket);
+
+  /// Uploads a video with its still picture beside it (see [VideoLink]) and returns the video's public URL.
+  static Future<String> uploadVideo(Uint8List bytes, VideoPoster poster) async {
+    final base = '$uid/${DateTime.now().millisecondsSinceEpoch}${VideoLink.suffix(poster.width, poster.height, bytes.length)}';
+    await _uploadPublic('$base.jpg', poster.jpeg, 'image/jpeg', 'post-media');
+    return _uploadPublic('$base.mp4', bytes, 'video/mp4', 'post-media');
+  }
+
+  /// Every upload gets a new name and never changes, so devices may keep it for a year instead of asking again.
+  static Future<String> _uploadPublic(String path, Uint8List bytes, String mime, String bucket) async {
+    await _c.storage.from(bucket).uploadBinary(path, bytes, fileOptions: FileOptions(contentType: mime, cacheControl: '31536000'));
     return _c.storage.from(bucket).getPublicUrl(path);
   }
 

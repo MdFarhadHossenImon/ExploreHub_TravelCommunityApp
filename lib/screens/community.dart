@@ -487,7 +487,7 @@ class PostCard extends StatelessWidget {
               valueListenable: videoAspects,
               builder: (context, aspects, child) {
                 // Videos keep their real shape like Facebook: 16:9 stays wide, reels (9:16) stay tall.
-                var ar = post.isVideo ? (aspects[post.imageSeed] ?? 16 / 9) : 1.0;
+                var ar = post.isVideo ? (videoAspect(post.imageSeed) ?? 16 / 9) : 1.0;
                 ar = ar.clamp(9 / 16, 16 / 9);
                 return LayoutBuilder(builder: (context, box) {
                   final maxH = MediaQuery.sizeOf(context).height * .78;
@@ -688,6 +688,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
   String _ext = 'jpg';
   String _mime = 'image/jpeg';
   bool _busy = false;
+  VideoPoster? _poster;
   XFile? _videoFile; // the picked video, then its compressed copy
   double? _progress; // 0 to 1 while a video is being compressed
   String _sizeNote = '';
@@ -706,6 +707,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     final old = _videoFile;
     setState(() {
       _bytes = null;
+      _poster = null;
       _videoFile = null;
       _progress = null;
       _sizeNote = '';
@@ -730,7 +732,8 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     });
   }
 
-  /// Shows the video straight away. Over 50 MB it is compressed to fit first; smaller ones are uploaded as they are.
+  /// Shows the video straight away, then makes a smaller copy to upload: it starts faster and uses less data for everyone.
+  /// Where that isn't possible, videos up to 50 MB are uploaded as they are.
   Future<void> _pickVideo() async {
     final picked = await pickVideo();
     if (picked == null) return;
@@ -745,24 +748,27 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     setState(() {
       _videoFile = picked;
       _sizeNote = megabytes(size);
-      if (big) _progress = 0;
+      _progress = 0;
     });
     var file = picked;
-    if (big) {
-      final small = await compressVideo(picked, onProgress: (p) {
-        if (mounted && _videoFile == picked && _compressing) setState(() => _progress = p);
-      });
-      // Removed, replaced or left the screen in the meantime.
-      if (!mounted || _videoFile != picked) {
-        if (small != null) releaseVideo(small);
-        return;
-      }
-      if (small == null) {
-        _clearMedia();
-        return toast(context, tr("Couldn't compress this video to 50 MB here. Try a shorter clip."));
-      }
-      file = small;
+    final small = await compressVideo(picked, onProgress: (p) {
+      if (mounted && _videoFile == picked && _compressing) setState(() => _progress = p);
+    });
+    // Removed, replaced or left the screen in the meantime.
+    if (!mounted || _videoFile != picked) {
+      if (small != null && small != picked) releaseVideo(small);
+      return;
     }
+    if (small == null && big) {
+      _clearMedia();
+      return toast(context, tr("Couldn't compress this video to 50 MB here. Try a shorter clip."));
+    }
+    if (small != null && (big || await small.length() < size)) {
+      file = small;
+    } else if (small != null && small != picked) {
+      releaseVideo(small); // it was already small
+    }
+    final poster = await videoPoster(file);
     final bytes = await file.readAsBytes();
     if (!mounted || _videoFile != picked) {
       if (file != picked) releaseVideo(file);
@@ -770,9 +776,10 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
     }
     setState(() {
       _bytes = bytes;
+      _poster = poster;
       _videoFile = file;
       _progress = null;
-      if (big) _sizeNote = '${megabytes(size)} → ${megabytes(bytes.length)}';
+      if (file != picked) _sizeNote = '${megabytes(size)} → ${megabytes(bytes.length)}';
       // Saved as .mp4: iPhone .mov files use the same container, so every browser tries to play them.
       _ext = 'mp4';
       _mime = 'video/mp4';
@@ -796,6 +803,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
           caption: caption,
           place: _place,
           isVideo: _video,
+          poster: _poster,
           audience: _audience);
       if (!mounted) return;
       setState(() => _busy = false);
@@ -872,7 +880,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                     if (_video)
                       Padding(
                         padding: const EdgeInsets.fromLTRB(16, 4, 16, 0),
-                        child: Text(tr('Videos over 50 MB are compressed automatically'), textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 12)),
+                        child: Text(tr('Videos are made smaller automatically, so they load fast'), textAlign: TextAlign.center, style: TextStyle(color: C.muted, fontSize: 12)),
                       ),
                   ]),
                 ),
