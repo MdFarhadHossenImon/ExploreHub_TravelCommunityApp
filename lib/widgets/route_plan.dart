@@ -112,7 +112,7 @@ class _RoutePlanViewState extends State<RoutePlanView> {
         padding: const EdgeInsets.fromLTRB(14, 8, 8, 8),
         decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line)),
         child: Row(children: [
-          const Icon(Icons.trip_origin_rounded, color: Color(0xFF2EB67D), size: 18),
+          Icon(Icons.trip_origin_rounded, color: C.icon, size: 18),
           const SizedBox(width: 10),
           Expanded(
             child: Text.rich(TextSpan(children: [
@@ -165,7 +165,7 @@ class _Summary extends StatelessWidget {
             padding: const EdgeInsets.symmetric(vertical: 12, horizontal: 10),
             decoration: BoxDecoration(color: C.primary.withValues(alpha: .1), borderRadius: BorderRadius.circular(14), border: Border.all(color: C.primary.withValues(alpha: .35))),
             child: Column(children: [
-              Icon(i, color: C.primary, size: 20),
+              Icon(i, color: C.icon, size: 20),
               const SizedBox(height: 4),
               Text(tr(big), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15)),
               Text(tr(small), style: TextStyle(color: C.muted, fontSize: 11)),
@@ -191,10 +191,10 @@ class _StopNode extends StatelessWidget {
     final kind = s['kind'] as String;
     final big = kind != 'town';
     final Widget dot = switch (kind) {
-      'start' => Container(width: 22, height: 22, decoration: BoxDecoration(color: const Color(0xFF2EB67D), shape: BoxShape.circle, border: Border.all(color: C.bg, width: 3))),
-      'end' => const Icon(Icons.location_on_rounded, color: Color(0xFFE5534B), size: 28),
+      'start' => Container(width: 22, height: 22, decoration: BoxDecoration(color: C.icon, shape: BoxShape.circle, border: Border.all(color: C.bg, width: 3))),
+      'end' => Icon(Icons.location_on_rounded, color: C.icon, size: 28),
       'airport' => Container(
-          width: 26, height: 26, decoration: const BoxDecoration(color: Color(0xFF5B8DEF), shape: BoxShape.circle), child: const Icon(Icons.local_airport_rounded, size: 15, color: Colors.white)),
+          width: 26, height: 26, decoration: BoxDecoration(color: C.primary, shape: BoxShape.circle), child: Icon(Icons.local_airport_rounded, size: 15, color: C.on)),
       _ => Container(width: 14, height: 14, decoration: BoxDecoration(color: C.bg, shape: BoxShape.circle, border: Border.all(color: C.primary, width: 3))),
     };
     return IntrinsicHeight(
@@ -245,7 +245,7 @@ class _LegEdge extends StatelessWidget {
             child: Container(
               width: 3,
               decoration: BoxDecoration(
-                color: mode == 'flight' ? const Color(0xFF5B8DEF) : C.primary.withValues(alpha: .5),
+                color: C.primary.withValues(alpha: mode == 'flight' ? 1 : .5),
               ),
             ),
           ),
@@ -258,7 +258,7 @@ class _LegEdge extends StatelessWidget {
             decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line)),
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
               Row(children: [
-                Icon(icon, size: 18, color: mode == 'flight' ? const Color(0xFF5B8DEF) : C.primary),
+                Icon(icon, size: 18, color: C.icon),
                 const SizedBox(width: 8),
                 Text(tr(label), style: const TextStyle(fontWeight: FontWeight.w700)),
                 const Spacer(),
@@ -329,7 +329,7 @@ class _OriginPickerState extends State<_OriginPicker> {
                 child: ListView(children: [
                   for (final o in _res)
                     ListTile(
-                      leading: Icon(Icons.location_city_rounded, color: C.primary),
+                      leading: Icon(Icons.location_city_rounded, color: C.icon),
                       title: Text(o.name),
                       subtitle: Text(o.country),
                       onTap: () => Navigator.pop(context, o),

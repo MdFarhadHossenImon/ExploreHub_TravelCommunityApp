@@ -142,7 +142,7 @@ class _StaysScreenState extends State<StaysScreen> {
                       padding: const EdgeInsets.all(12),
                       decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: C.line)),
                       child: Row(children: [
-                        Icon(Icons.date_range_rounded, color: C.muted, size: 19),
+                        Icon(Icons.date_range_rounded, color: C.iconSoft, size: 19),
                         const SizedBox(width: 8),
                         Expanded(child: Text('${fmtDate(_in)} – ${fmtDate(_out)}  ·  $nights night${nights == 1 ? '' : 's'}', style: const TextStyle(fontSize: 12.5), overflow: TextOverflow.ellipsis)),
                       ]),
@@ -155,7 +155,7 @@ class _StaysScreenState extends State<StaysScreen> {
                   child: Row(children: [
                     IconButton(visualDensity: VisualDensity.compact, onPressed: _guests > 1 ? () => setState(() => _guests--) : null, icon: const Icon(Icons.remove_rounded, size: 18)),
                     Text('$_guests', style: const TextStyle(fontWeight: FontWeight.w700)),
-                    Icon(Icons.person_rounded, size: 16, color: C.muted),
+                    Icon(Icons.person_rounded, size: 16, color: C.iconSoft),
                     IconButton(visualDensity: VisualDensity.compact, onPressed: _guests < 12 ? () => setState(() => _guests++) : null, icon: const Icon(Icons.add_rounded, size: 18)),
                   ]),
                 ),
@@ -247,7 +247,7 @@ class _StayCard extends StatelessWidget {
             width: 44,
             height: 44,
             decoration: BoxDecoration(color: C.primary.withValues(alpha: .15), borderRadius: BorderRadius.circular(12)),
-            child: Icon(_icon, color: C.primary),
+            child: Icon(_icon, color: C.icon),
           ),
           const SizedBox(width: 12),
           Expanded(
@@ -256,7 +256,7 @@ class _StayCard extends StatelessWidget {
               const SizedBox(height: 3),
               Wrap(spacing: 8, crossAxisAlignment: WrapCrossAlignment.center, children: [
                 Text(s.kindLabel, style: TextStyle(color: C.muted, fontSize: 12)),
-                if (s.stars != null) Text('★' * s.stars!.round(), style: const TextStyle(color: Color(0xFFFFC107), fontSize: 12)),
+                if (s.stars != null) Text('★' * s.stars!.round(), style: TextStyle(color: C.icon, fontSize: 12)),
                 if (s.distanceKm != null) Text('${s.distanceKm! < 1 ? '${(s.distanceKm! * 1000).round()} m' : '${s.distanceKm} km'} away', style: TextStyle(color: C.muted, fontSize: 12)),
               ]),
               if (s.address != null) ...[

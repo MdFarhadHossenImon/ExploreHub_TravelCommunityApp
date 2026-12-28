@@ -42,7 +42,7 @@
 - 🌐 **Interactive 3D globe**: drag to spin, pinch to zoom, tap a place to fly there
 - 🏞️ **Explore**: filter chips and big photo cards, with a swipeable gallery of traveler photos for each place
 - 📍 **Tag any place** in a post: search ExploreHub's places or the whole map; new places go to an admin for review before they join Explore
-- 📱 **Watch**: vertical 9:16 reels with tap to pause, double tap to skip 10 s and auto scroll
+- 📱 **Watch**: vertical 9:16 reels with tap to pause, double tap to skip 10 s, auto scroll and sharing to WhatsApp, Facebook and other apps
 - 🎉 **Festivals and events** around the world, month by month
 
 ### 🧳 Plan and book

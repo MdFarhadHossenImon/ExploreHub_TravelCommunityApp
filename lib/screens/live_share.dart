@@ -97,13 +97,13 @@ class _ShareSheetState extends State<_ShareSheet> {
               contentPadding: EdgeInsets.zero,
               value: _buddies,
               onChanged: (v) => setState(() => _buddies = v ?? false),
-              secondary: Icon(Icons.handshake_rounded, color: C.primary),
+              secondary: Icon(Icons.handshake_rounded, color: C.icon),
               title: Text(tr('All my travel buddies'), style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(trf('{0} buddies', [buddyCount]), style: TextStyle(color: C.muted, fontSize: 12)),
             ),
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: Icon(Icons.person_add_alt_1_rounded, color: C.primary),
+              leading: Icon(Icons.person_add_alt_1_rounded, color: C.icon),
               title: Text(tr('Choose people on ExploreHub'), style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(tr('Anyone, not only buddies. They get a notification.'), style: TextStyle(color: C.muted, fontSize: 12)),
               trailing: TextButton(onPressed: _add, child: Text(tr(_people.isEmpty ? 'Add' : 'Edit'))),
@@ -125,7 +125,7 @@ class _ShareSheetState extends State<_ShareSheet> {
               contentPadding: EdgeInsets.zero,
               value: _link,
               onChanged: (v) => setState(() => _link = v ?? false),
-              secondary: Icon(Icons.link_rounded, color: C.primary),
+              secondary: Icon(Icons.link_rounded, color: C.icon),
               title: Text(tr('Family and friends without the app'), style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(tr('Get a private link to send by WhatsApp, SMS or anywhere. It stops working when sharing ends.'),
                   style: TextStyle(color: C.muted, fontSize: 12)),
@@ -344,7 +344,7 @@ class _LiveLinkScreenState extends State<LiveLinkScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(24),
                     child: Column(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.location_off_rounded, size: 48, color: C.muted),
+                      Icon(Icons.location_off_rounded, size: 48, color: C.iconSoft),
                       const SizedBox(height: 10),
                       Text(tr('This live location is no longer shared'), textAlign: TextAlign.center, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 16)),
                       const SizedBox(height: 6),

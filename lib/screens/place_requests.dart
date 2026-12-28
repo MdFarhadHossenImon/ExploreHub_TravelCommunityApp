@@ -52,7 +52,7 @@ class _PlaceRequestsScreenState extends State<PlaceRequestsScreen> {
                       Card(
                         color: C.card,
                         child: ListTile(
-                          leading: r.photos.isEmpty ? Icon(Icons.add_location_alt_outlined, color: C.primary) : AppImage(r.photos.first.$2, width: 48, height: 48, radius: 8),
+                          leading: r.photos.isEmpty ? Icon(Icons.add_location_alt_outlined, color: C.icon) : AppImage(r.photos.first.$2, width: 48, height: 48, radius: 8),
                           title: Text(r.name, style: const TextStyle(fontWeight: FontWeight.w700)),
                           subtitle: Text('${r.country}  ·  ${r.posts} ${tr(r.posts == 1 ? 'post' : 'posts')}'),
                           trailing: const Icon(Icons.chevron_right_rounded),

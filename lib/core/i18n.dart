@@ -1370,4 +1370,9 @@ const _bn = <String, String>{
   'Unpinned from your profile': 'প্রোফাইল থেকে আনপিন হয়েছে',
   'You can pin up to 3 posts. Unpin one first.': 'সর্বোচ্চ ৩টি পোস্ট পিন করা যাবে। আগে একটি আনপিন করুন।',
   'Close': 'বন্ধ করুন',
+  'Share outside ExploreHub': 'ExploreHub-এর বাইরে শেয়ার',
+  'More apps': 'আরও অ্যাপ',
+  'WhatsApp': 'WhatsApp',
+  'Facebook': 'Facebook',
+  'Could not open this post. Check your internet and try the link again.': 'পোস্টটি খোলা যায়নি। ইন্টারনেট দেখে লিংকটি আবার খুলুন।',
 };

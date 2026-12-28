@@ -157,7 +157,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
               title: Text(isBangla ? l.bn : l.name),
               subtitle:
                   Text(l.countries.take(4).join(', '), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12)),
-              trailing: l == _lang ? Icon(Icons.check_rounded, color: C.primary) : null,
+              trailing: l == _lang ? Icon(Icons.check_rounded, color: C.icon) : null,
               onTap: () => Navigator.pop(c, l),
             ),
         ]),
@@ -210,7 +210,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                     Container(
                       padding: const EdgeInsets.all(9),
                       decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(12)),
-                      child: Icon(Icons.translate_rounded, color: C.primary),
+                      child: Icon(Icons.translate_rounded, color: C.icon),
                     ),
                     const SizedBox(width: 12),
                     Expanded(
@@ -238,7 +238,7 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                     Padding(
                       padding: const EdgeInsets.only(right: 8),
                       child: ChoiceChip(
-                        avatar: c == 'saved' ? Icon(Icons.star_rounded, size: 16, color: _cat == c ? null : const Color(0xFFE9B872)) : null,
+                        avatar: c == 'saved' ? Icon(Icons.star_rounded, size: 16, color: _cat == c ? null : C.icon) : null,
                         label: Text(c == 'saved' && _saved.isNotEmpty ? '${tr(catLabel[c]!)} (${_saved.length})' : tr(catLabel[c]!)),
                         selected: _cat == c,
                         onSelected: (_) => setState(() => _cat = c),
@@ -285,21 +285,21 @@ class _PhrasebookScreenState extends State<PhrasebookScreen> {
                         tooltip: tr('Listen'),
                         visualDensity: VisualDensity.compact,
                         onPressed: () => _say(i, l.rows[i].$1),
-                        icon: Icon(_playing == i ? Icons.graphic_eq_rounded : Icons.volume_up_rounded, color: C.primary),
+                        icon: Icon(_playing == i ? Icons.graphic_eq_rounded : Icons.volume_up_rounded, color: C.icon),
                       ),
                       Row(mainAxisSize: MainAxisSize.min, children: [
                         IconButton(
                           tooltip: tr('Show to someone'),
                           visualDensity: VisualDensity.compact,
                           onPressed: () => _show(i),
-                          icon: Icon(Icons.fullscreen_rounded, color: C.muted, size: 20),
+                          icon: Icon(Icons.fullscreen_rounded, color: C.iconSoft, size: 20),
                         ),
                         IconButton(
                           tooltip: tr(_saved.contains(Phrasebook.phrases[i]['en']) ? 'Remove from saved' : 'Save'),
                           visualDensity: VisualDensity.compact,
                           onPressed: () => _toggleSave(Phrasebook.phrases[i]['en'] as String),
                           icon: Icon(_saved.contains(Phrasebook.phrases[i]['en']) ? Icons.star_rounded : Icons.star_border_rounded,
-                              color: _saved.contains(Phrasebook.phrases[i]['en']) ? const Color(0xFFE9B872) : C.muted, size: 20),
+                              color: _saved.contains(Phrasebook.phrases[i]['en']) ? C.icon : C.iconSoft, size: 20),
                         ),
                       ]),
                     ]),

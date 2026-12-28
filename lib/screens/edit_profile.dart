@@ -168,7 +168,7 @@ class _EditProfileScreenState extends State<EditProfileScreen> {
                 ),
               ),
               const SizedBox(width: 8),
-              IconButton.filledTonal(onPressed: _addCountry, icon: const Icon(Icons.add_rounded)),
+              IconButton.filledTonal(onPressed: _addCountry, icon: Icon(Icons.add_rounded, color: C.icon)),
             ]),
             if (!Backend.on) ...[
               const SizedBox(height: 18),

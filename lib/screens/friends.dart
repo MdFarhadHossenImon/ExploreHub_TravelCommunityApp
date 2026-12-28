@@ -110,7 +110,7 @@ class _FriendsScreenState extends State<FriendsScreen> {
                 IconButton(
                   tooltip: tr('Message'),
                   onPressed: () => go(context, ChatScreen(conversation: social.chatWith(t))),
-                  icon: Icon(Icons.chat_bubble_outline_rounded, color: C.primary),
+                  icon: Icon(Icons.chat_bubble_outline_rounded, color: C.icon),
                 ),
               ]),
             ),
@@ -128,10 +128,10 @@ class _FriendsScreenState extends State<FriendsScreen> {
                 IconButton(
                   tooltip: tr('Message'),
                   onPressed: () => go(context, ChatScreen(conversation: social.chatWith(t))),
-                  icon: Icon(Icons.chat_bubble_outline_rounded, color: C.primary),
+                  icon: Icon(Icons.chat_bubble_outline_rounded, color: C.icon),
                 ),
                 PopupMenuButton<String>(
-                  icon: Icon(Icons.more_horiz_rounded, color: C.muted),
+                  icon: Icon(Icons.more_horiz_rounded, color: C.iconSoft),
                   onSelected: (_) => social.removeBuddy(t.id),
                   itemBuilder: (_) => [PopupMenuItem(value: 'remove', child: Text(tr('Remove buddy')))],
                 ),

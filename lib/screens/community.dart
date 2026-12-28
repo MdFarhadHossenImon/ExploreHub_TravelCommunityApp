@@ -7,7 +7,6 @@ import 'package:image_picker/image_picker.dart';
 import 'package:provider/provider.dart';
 
 import '../core/responsive.dart';
-import '../core/env.dart';
 import '../core/media_compress.dart';
 import '../core/theme.dart';
 import '../data/backend.dart';
@@ -23,6 +22,7 @@ import '../widgets/featured.dart';
 import '../widgets/feed_video.dart';
 import '../widgets/video_preview.dart';
 import '../widgets/rich_caption.dart';
+import '../widgets/share_post.dart';
 import '../widgets/audience.dart';
 import '../widgets/social_widgets.dart';
 import 'feed_sidebars.dart';
@@ -259,78 +259,6 @@ class PostCard extends StatelessWidget {
     }
   }
 
-  /// Share sheet: re-post to your feed, send to a buddy in chat, or copy a link.
-  void _share(BuildContext context) {
-    if (post.audience != 'public') return toast(context, tr('Only public posts can be shared'));
-    final s = context.read<AppState>();
-    final social = context.read<SocialState>();
-    final original = post.shared ?? post;
-    final note = TextEditingController();
-    final snippet = original.caption.length > 80 ? '${original.caption.substring(0, 80)}...' : original.caption;
-    final linkText = '${original.userName} on ExploreHub: "$snippet" ${Env.webUrl}';
-    showModalBottomSheet(
-      context: context,
-      isScrollControlled: true,
-      constraints: const BoxConstraints(maxWidth: 560),
-      builder: (c) => Padding(
-        padding: EdgeInsets.fromLTRB(16, 16, 16, MediaQuery.of(c).viewInsets.bottom + 16),
-        child: Column(mainAxisSize: MainAxisSize.min, crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Text(tr('Share'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 17)),
-          const SizedBox(height: 12),
-          Row(children: [
-            Avatar(s.avatarSeed, name: s.name, radius: 18),
-            const SizedBox(width: 10),
-            Expanded(child: TextField(controller: note, inputFormatters: multiline, maxLines: 2, minLines: 1, decoration: InputDecoration(hintText: tr('Say something about this (optional)')))),
-          ]),
-          const SizedBox(height: 10),
-          PrimaryButton('Share to my feed', icon: Icons.repeat_rounded, onPressed: () async {
-            Navigator.pop(c);
-            final ok = await s.sharePost(original, note.text.trim());
-            if (ok && context.mounted) toast(context, tr('Shared to your feed'));
-          }),
-          if (social.buddyList.isNotEmpty) ...[
-            const SizedBox(height: 16),
-            Text(tr('Send to a buddy'), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13)),
-            const SizedBox(height: 8),
-            SizedBox(
-              height: 86,
-              child: ListView(scrollDirection: Axis.horizontal, children: [
-                for (final t in social.buddyList)
-                  InkWell(
-                    borderRadius: BorderRadius.circular(12),
-                    onTap: () {
-                      social.send(social.chatWith(t), linkText);
-                      Navigator.pop(c);
-                      toast(context, 'Sent to ${t.name.split(' ').first}');
-                    },
-                    child: SizedBox(
-                      width: 70,
-                      child: Column(children: [
-                        PersonAvatar(t, radius: 24),
-                        const SizedBox(height: 6),
-                        Text(t.name.split(' ').first, overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12)),
-                      ]),
-                    ),
-                  ),
-              ]),
-            ),
-          ],
-          const SizedBox(height: 8),
-          ListTile(
-            contentPadding: EdgeInsets.zero,
-            leading: const Icon(Icons.link_rounded),
-            title: Text(tr('Copy link')),
-            onTap: () {
-              Clipboard.setData(ClipboardData(text: linkText));
-              Navigator.pop(c);
-              toast(context, tr('Link copied'));
-            },
-          ),
-        ]),
-      ),
-    );
-  }
-
   Future<void> _edit(BuildContext context) async {
     final ctl = TextEditingController(text: plainText(post.caption));
     final picked = mentionsIn(post.caption);
@@ -522,14 +450,14 @@ class PostCard extends StatelessWidget {
                       if (groupName == null)
                         Tooltip(
                           message: audienceLabel(post.audience),
-                          child: Padding(padding: const EdgeInsets.only(left: 5), child: Icon(audienceIcon(post.audience), size: 12.5, color: C.muted)),
+                          child: Padding(padding: const EdgeInsets.only(left: 5), child: Icon(audienceIcon(post.audience), size: 12.5, color: C.iconSoft)),
                         ),
                     ]),
                   ]),
                 ),
                 PopupMenuButton<String>(
                   tooltip: tr('More'),
-                  icon: Icon(Icons.more_horiz_rounded, color: C.muted),
+                  icon: Icon(Icons.more_horiz_rounded, color: C.iconSoft),
                   onSelected: (v) => _menu(context, v),
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'save', child: Text(saved ? tr('Remove from saved') : tr('Save post'))),
@@ -715,9 +643,9 @@ class PostCard extends StatelessWidget {
               onCount: post.likes > 0 ? () => showReactions(context, post) : null,
             ),
             stat(const Icon(Icons.chat_bubble_outline_rounded, size: 21), '${post.commentCount}', () => _comments(context), tip: 'Comments'),
-            stat(const Icon(Icons.near_me_outlined, size: 21), post.shareCount > 0 ? '${post.shareCount}' : null, () => _share(context), tip: 'Share'),
+            stat(const Icon(Icons.near_me_outlined, size: 21), post.shareCount > 0 ? '${post.shareCount}' : null, () => sharePostSheet(context, post), tip: 'Share'),
             const Spacer(),
-            stat(Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, size: 22, color: saved ? C.primary : C.ink), null, () => s.toggleSavePost(post), tip: 'Save'),
+            stat(Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, size: 22, color: saved ? C.icon : C.iconSoft), null, () => s.toggleSavePost(post), tip: 'Save'),
           ]),
         ),
         if (post.imageSeed.isNotEmpty)
@@ -938,7 +866,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 child: Container(
                   decoration: BoxDecoration(color: C.primary.withOpacity(.08), borderRadius: BorderRadius.circular(16)),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(_video ? Icons.video_library_outlined : Icons.add_photo_alternate_outlined, size: 42, color: C.primary),
+                    Icon(_video ? Icons.video_library_outlined : Icons.add_photo_alternate_outlined, size: 42, color: C.icon),
                     const SizedBox(height: 8),
                     Text(_video ? tr('Tap to add a video (optional)') : tr('Tap to add a photo (optional)'), style: TextStyle(color: C.primary)),
                     if (_video)
@@ -1002,7 +930,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: C.line)),
             clipBehavior: Clip.antiAlias,
             child: ListTile(
-              leading: Icon(_place == null ? Icons.search_rounded : Icons.location_on_rounded, color: C.primary),
+              leading: Icon(_place == null ? Icons.search_rounded : Icons.location_on_rounded, color: C.icon),
               title: Text(_place?.name ?? tr('Search a place, city or country'), maxLines: 1, overflow: TextOverflow.ellipsis, style: _place == null ? TextStyle(color: C.muted) : null),
               subtitle: _place == null ? null : Text(_place!.country, style: TextStyle(color: C.muted, fontSize: 12.5)),
               trailing: _place == null ? null : IconButton(tooltip: tr('Remove'), icon: const Icon(Icons.close_rounded), onPressed: _busy ? null : () => setState(() => _place = null)),
@@ -1218,7 +1146,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
               color: C.bg,
               padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
               child: Row(children: [
-                Icon(Icons.reply_rounded, size: 16, color: C.muted),
+                Icon(Icons.reply_rounded, size: 16, color: C.iconSoft),
                 const SizedBox(width: 6),
                 Expanded(child: Text(tr('Replying to {name}').replaceAll('{name}', _replyTo!.user), style: TextStyle(fontSize: 12.5, color: C.muted))),
                 IconButton(
@@ -1247,7 +1175,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
                     decoration: InputDecoration(hintText: tr(_replyTo == null ? 'Write a comment...' : 'Write a reply...'), isDense: true),
                   ),
                 ),
-                IconButton(icon: Icon(Icons.send_rounded, color: C.primary), onPressed: () => _send(s)),
+                IconButton(icon: Icon(Icons.send_rounded, color: C.icon), onPressed: () => _send(s)),
               ]),
             ),
           ),

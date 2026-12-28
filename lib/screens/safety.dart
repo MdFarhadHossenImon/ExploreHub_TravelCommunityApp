@@ -7,7 +7,6 @@ import '../core/theme.dart';
 import '../data/backend.dart';
 import '../widgets/common.dart';
 import '../widgets/place_extras.dart';
-import '../widgets/place_safety.dart';
 import '../data/agencies.dart';
 import '../data/mock_data.dart';
 import 'agencies.dart';
@@ -84,10 +83,10 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
           const SizedBox(height: 8),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: CircleAvatar(backgroundColor: C.card, child: Icon(Icons.female_rounded, color: Color(0xFFE88DB0))),
+            leading: CircleAvatar(backgroundColor: C.card, child: Icon(Icons.female_rounded, color: C.icon)),
             title: Text(tr('Women-friendly agencies and trips'), style: const TextStyle(fontWeight: FontWeight.w600)),
             subtitle: Text(tr('Verified agencies that are women-led, run women-only trips or have female guides'), style: TextStyle(fontSize: 12.5, color: C.muted)),
-            trailing: Icon(Icons.chevron_right_rounded, color: C.muted),
+            trailing: Icon(Icons.chevron_right_rounded, color: C.iconSoft),
             onTap: () => go(context, const AgenciesScreen(womenFirst: true)),
           ),
           if (_safest.isNotEmpty) ...[
@@ -101,7 +100,7 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
                   leading: AppImage(placeById(id).photo, width: 40, height: 40, radius: 10),
                   title: Text(placeById(id).name, style: const TextStyle(fontWeight: FontWeight.w600)),
                   subtitle: Text(trf('{0}/5 for women · {1} ratings', [s.women?.toStringAsFixed(1) ?? '-', s.womenRatings]), style: const TextStyle(fontSize: 12)),
-                  trailing: Icon(Icons.shield_rounded, color: safetyColor(s.women ?? 0)),
+                  trailing: Icon(Icons.shield_rounded, color: C.icon),
                   onTap: () => go(context, PlaceDetailScreen(place: placeById(id))),
                 ),
           ] else
@@ -131,7 +130,7 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
           for (final t in _tips)
             ListTile(
               contentPadding: EdgeInsets.zero,
-              leading: CircleAvatar(backgroundColor: C.card, child: Icon(t.$1, color: C.primary)),
+              leading: CircleAvatar(backgroundColor: C.card, child: Icon(t.$1, color: C.icon)),
               title: Text(tr(t.$2), style: const TextStyle(fontWeight: FontWeight.w600)),
               subtitle: Text(tr(t.$3), style: TextStyle(fontSize: 12.5, color: C.muted)),
             ),
@@ -140,7 +139,7 @@ class _SafetyCenterScreenState extends State<SafetyCenterScreen> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line)),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(Icons.flag_rounded, color: C.danger),
+              Icon(Icons.flag_rounded, color: C.icon),
               SizedBox(width: 12),
               Expanded(
                 child: Text(tr('Report someone: tap the ••• menu on their post and choose Report or Block. We review every report.'),

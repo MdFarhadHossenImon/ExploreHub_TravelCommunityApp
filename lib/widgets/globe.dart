@@ -233,7 +233,7 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
                   for (final o in opts)
                     ListTile(
                       dense: true,
-                      leading: Icon(o is Place ? Icons.place_rounded : Icons.flag_rounded, color: C.primary),
+                      leading: Icon(o is Place ? Icons.place_rounded : Icons.flag_rounded, color: C.icon),
                       title: Text(o is Place ? o.name : (o as _Country).name, style: const TextStyle(fontWeight: FontWeight.w600)),
                       subtitle: Text(o is Place ? o.where : tr('Country'), style: const TextStyle(fontSize: 11.5)),
                       onTap: () => select(o),
@@ -423,7 +423,7 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
   Widget _roundBtn(IconData i, VoidCallback on) => Material(
         color: C.card.withValues(alpha: .85),
         shape: CircleBorder(side: BorderSide(color: C.line)),
-        child: InkWell(customBorder: const CircleBorder(), onTap: on, child: Padding(padding: const EdgeInsets.all(8), child: Icon(i, size: 20, color: C.ink))),
+        child: InkWell(customBorder: const CircleBorder(), onTap: on, child: Padding(padding: const EdgeInsets.all(8), child: Icon(i, size: 20, color: C.iconSoft))),
       );
 }
 
@@ -450,7 +450,7 @@ class _PlacePanel extends StatelessWidget {
                   Text(p.name, maxLines: 2, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15.5)),
                   const SizedBox(height: 3),
                   Row(children: [
-                    Icon(Icons.location_on_rounded, size: 14, color: C.primary),
+                    Icon(Icons.location_on_rounded, size: 14, color: C.icon),
                     const SizedBox(width: 3),
                     Expanded(child: Text(p.where, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12))),
                   ]),
@@ -465,8 +465,8 @@ class _PlacePanel extends StatelessWidget {
                 ]),
               ),
               Column(children: [
-                IconButton(visualDensity: VisualDensity.compact, onPressed: onClose, icon: Icon(Icons.close_rounded, size: 20, color: C.muted)),
-                Icon(Icons.chevron_right_rounded, color: C.primary),
+                IconButton(visualDensity: VisualDensity.compact, onPressed: onClose, icon: Icon(Icons.close_rounded, size: 20, color: C.iconSoft)),
+                Icon(Icons.chevron_right_rounded, color: C.icon),
               ]),
             ]),
           ),

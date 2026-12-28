@@ -181,7 +181,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
       await showDialog(
         context: context,
         builder: (c) => AlertDialog(
-          icon: Icon(Icons.favorite_rounded, color: C.primary, size: 40),
+          icon: Icon(Icons.favorite_rounded, color: C.icon, size: 40),
           title: Text(tr('Thank you!')),
           content: Text(tr('Your feedback helps make ExploreHub better for every traveler.')),
           actions: [FilledButton(onPressed: () => Navigator.pop(c), child: Text(tr('Done')))],
@@ -206,7 +206,7 @@ class _FeedbackScreenState extends State<FeedbackScreen> {
               IconButton(
                 iconSize: 36,
                 onPressed: () => setState(() => _rating = i),
-                icon: Icon(i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded, color: C.primary),
+                icon: Icon(i <= _rating ? Icons.star_rounded : Icons.star_outline_rounded, color: C.icon),
               ),
           ]),
           _q('How easy is the app to use?'),

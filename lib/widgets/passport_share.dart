@@ -167,7 +167,7 @@ class _PassportShareSheetState extends State<_PassportShareSheet> {
     final origin = box != null && box.hasSize ? box.localToGlobal(Offset.zero) & box.size : null; // iPad needs an anchor
     Widget tile(IconData icon, String title, String sub, VoidCallback? onTap) => ListTile(
           enabled: onTap != null,
-          leading: Icon(icon, color: onTap == null ? C.muted : C.primary),
+          leading: Icon(icon, color: onTap == null ? C.iconSoft : C.icon),
           title: Text(tr(title), style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 14.5)),
           subtitle: Text(tr(sub), style: TextStyle(color: C.muted, fontSize: 12)),
           onTap: onTap,

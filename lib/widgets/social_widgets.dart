@@ -69,7 +69,7 @@ class CircleAction extends StatelessWidget {
             child: InkWell(
               customBorder: const CircleBorder(),
               onTap: onTap,
-              child: SizedBox(width: 40, height: 40, child: Icon(icon, size: 21, color: active ? C.on : C.ink)),
+              child: SizedBox(width: 40, height: 40, child: Icon(icon, size: 21, color: active ? C.on : C.iconSoft)),
             ),
           ),
           if (badge > 0)
@@ -134,7 +134,7 @@ class VerifiedName extends StatelessWidget {
   @override
   Widget build(BuildContext context) => Row(mainAxisSize: MainAxisSize.min, children: [
         Flexible(child: Text(t.name, overflow: TextOverflow.ellipsis, style: TextStyle(fontWeight: FontWeight.w700, fontSize: size))),
-        if (t.verified) ...[const SizedBox(width: 4), Icon(Icons.verified_rounded, size: size + 1, color: C.primary)],
+        if (t.verified) ...[const SizedBox(width: 4), Icon(Icons.verified_rounded, size: size + 1, color: C.icon)],
         if (guideFor(t.id) != null) ...[const SizedBox(width: 4), GuideBadge(guideFor(t.id)!, compact: true)],
       ]);
 }
@@ -184,14 +184,14 @@ class ComposerCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     final s = context.watch<AppState>();
-    Widget action(IconData i, String l, Color c, VoidCallback? on) => Expanded(
+    Widget action(IconData i, String l, VoidCallback? on) => Expanded(
           child: InkWell(
             borderRadius: BorderRadius.circular(10),
             onTap: on ?? onCompose,
             child: Padding(
               padding: const EdgeInsets.symmetric(vertical: 8),
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Icon(i, color: c, size: 20),
+                Icon(i, color: C.icon, size: 20),
                 const SizedBox(width: 6),
                 Flexible(child: Text(tr(l), overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 12.5, color: C.muted, fontWeight: FontWeight.w600))),
               ]),
@@ -218,9 +218,9 @@ class ComposerCard extends StatelessWidget {
         ]),
         const Divider(height: 18),
         Row(children: [
-          action(Icons.photo_library_rounded, 'Photo', const Color(0xFF7CC08D), onPhoto),
-          action(Icons.location_on_rounded, 'Check in', C.danger, onCheckIn),
-          action(Icons.map_rounded, 'Trip plan', C.primary, onTrip),
+          action(Icons.photo_library_rounded, 'Photo', onPhoto),
+          action(Icons.location_on_rounded, 'Check in', onCheckIn),
+          action(Icons.map_rounded, 'Trip plan', onTrip),
         ]),
       ]),
     );
@@ -266,15 +266,14 @@ class ShortcutTile extends StatelessWidget {
 
 class IconBubble extends StatelessWidget {
   final IconData icon;
-  final Color color;
   final double size;
-  const IconBubble(this.icon, this.color, {super.key, this.size = 36});
+  const IconBubble(this.icon, {super.key, this.size = 36});
   @override
   Widget build(BuildContext context) => Container(
         width: size,
         height: size,
-        decoration: BoxDecoration(color: color.withOpacity(.16), borderRadius: BorderRadius.circular(size * .32)),
-        child: Icon(icon, color: color, size: size * .55),
+        decoration: BoxDecoration(color: C.icon.withOpacity(.16), borderRadius: BorderRadius.circular(size * .32)),
+        child: Icon(icon, color: C.icon, size: size * .55),
       );
 }
 
@@ -291,7 +290,7 @@ class Pill extends StatelessWidget {
         padding: const EdgeInsets.symmetric(horizontal: 10, vertical: 5),
         decoration: BoxDecoration(color: color.withOpacity(.14), borderRadius: BorderRadius.circular(20)),
         child: Row(mainAxisSize: MainAxisSize.min, children: [
-          if (icon != null) ...[Icon(icon, size: 13, color: color), const SizedBox(width: 4)],
+          if (icon != null) ...[Icon(icon, size: 13, color: C.icon), const SizedBox(width: 4)],
           Text(tr(text), style: TextStyle(color: color, fontSize: 11.5, fontWeight: FontWeight.w600)),
         ]),
       );
@@ -329,11 +328,11 @@ class LevelBadge extends StatelessWidget {
     final l = levelFor(t.placesVisited, t.visitedCountries).level;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 8, vertical: 3),
-      decoration: BoxDecoration(color: l.color.withValues(alpha: .16), borderRadius: BorderRadius.circular(20)),
+      decoration: BoxDecoration(color: C.primary.withValues(alpha: .16), borderRadius: BorderRadius.circular(20)),
       child: Row(mainAxisSize: MainAxisSize.min, children: [
-        Icon(l.icon, size: 13, color: l.color),
+        Icon(l.icon, size: 13, color: C.icon),
         const SizedBox(width: 4),
-        Text(l.short, style: TextStyle(color: l.color, fontSize: 11, fontWeight: FontWeight.w800)),
+        Text(l.short, style: TextStyle(color: C.primary, fontSize: 11, fontWeight: FontWeight.w800)),
       ]),
     );
   }
@@ -356,31 +355,31 @@ class LevelCard extends StatelessWidget {
         padding: const EdgeInsets.fromLTRB(14, 12, 14, 14),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(20),
-          gradient: LinearGradient(colors: [l.color.withValues(alpha: .22), l.color.withValues(alpha: .06)], begin: Alignment.topLeft, end: Alignment.bottomRight),
-          border: Border.all(color: l.color.withValues(alpha: .35)),
+          gradient: LinearGradient(colors: [C.primary.withValues(alpha: .22), C.primary.withValues(alpha: .06)], begin: Alignment.topLeft, end: Alignment.bottomRight),
+          border: Border.all(color: C.primary.withValues(alpha: .35)),
         ),
         child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
           Row(children: [
             Container(
               padding: const EdgeInsets.all(8),
-              decoration: BoxDecoration(color: l.color.withValues(alpha: .2), shape: BoxShape.circle),
-              child: Icon(l.icon, color: l.color, size: 22),
+              decoration: BoxDecoration(color: C.primary.withValues(alpha: .2), shape: BoxShape.circle),
+              child: Icon(l.icon, color: C.icon, size: 22),
             ),
             const SizedBox(width: 10),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
-                Text(l.name, style: TextStyle(color: l.color, fontWeight: FontWeight.w800, fontSize: 16)),
+                Text(l.name, style: TextStyle(color: C.primary, fontWeight: FontWeight.w800, fontSize: 16)),
                 Text('${lp.places} ${lp.places == 1 ? 'place' : tr('places')} · ${lp.countries} ${lp.countries == 1 ? 'country' : 'countries'} · ${lp.continents} ${lp.continents == 1 ? 'continent' : 'continents'}',
                     style: TextStyle(color: C.muted, fontSize: 12)),
               ]),
             ),
-            Icon(Icons.info_outline_rounded, size: 18, color: C.muted),
+            Icon(Icons.info_outline_rounded, size: 18, color: C.iconSoft),
           ]),
           if (lp.next != null) ...[
             const SizedBox(height: 10),
             ClipRRect(
               borderRadius: BorderRadius.circular(6),
-              child: LinearProgressIndicator(value: lp.progress, minHeight: 7, color: l.color, backgroundColor: C.line),
+              child: LinearProgressIndicator(value: lp.progress, minHeight: 7, color: C.primary, backgroundColor: C.line),
             ),
             const SizedBox(height: 6),
             Text(isMe ? lp.nextHint : '${t.first} needs ${lp.nextHint}', style: const TextStyle(fontSize: 12)),
@@ -407,10 +406,10 @@ void showLevelGuide(BuildContext context, LevelProgress lp) {
         for (final l in travelerLevels)
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: CircleAvatar(backgroundColor: l.color.withValues(alpha: .18), child: Icon(l.icon, color: l.color)),
+            leading: CircleAvatar(backgroundColor: C.primary.withValues(alpha: .18), child: Icon(l.icon, color: C.icon)),
             title: Text(l.name, style: TextStyle(fontWeight: l == lp.level ? FontWeight.w800 : FontWeight.w600)),
             subtitle: Text(l.rule),
-            trailing: l == lp.level ? Pill('Current', color: l.color) : null,
+            trailing: l == lp.level ? const Pill('Current') : null,
           ),
       ]),
     ),

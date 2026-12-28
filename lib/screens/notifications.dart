@@ -22,37 +22,37 @@ import 'place_requests.dart';
 import 'traveler_profile.dart';
 import 'trips.dart';
 
-/// Facebook-style badge: icon and colour for each kind of notification.
-(IconData, Color) _badge(String k) {
+/// Facebook-style badge: icon for each kind of notification.
+IconData _badge(String k) {
   switch (k) {
     case 'like':
-      return (Icons.favorite_rounded, const Color(0xFFE5484D));
+      return Icons.favorite_rounded;
     case 'comment':
-      return (Icons.mode_comment_rounded, const Color(0xFF30A46C));
+      return Icons.mode_comment_rounded;
     case 'follow':
-      return (Icons.person_add_alt_1_rounded, const Color(0xFF3E63DD));
+      return Icons.person_add_alt_1_rounded;
     case 'buddy':
-      return (Icons.handshake_rounded, const Color(0xFF3E63DD));
+      return Icons.handshake_rounded;
     case 'group':
-      return (Icons.groups_rounded, const Color(0xFF8E4EC6));
+      return Icons.groups_rounded;
     case 'meetup':
-      return (Icons.event_available_rounded, const Color(0xFFF76B15));
+      return Icons.event_available_rounded;
     case 'trip':
-      return (Icons.map_rounded, const Color(0xFF12A594));
+      return Icons.map_rounded;
     case 'hotel':
-      return (Icons.apartment_rounded, const Color(0xFF0090FF));
+      return Icons.apartment_rounded;
     case 'flight':
-      return (Icons.flight_rounded, const Color(0xFF0090FF));
+      return Icons.flight_rounded;
     case 'community':
-      return (Icons.favorite_rounded, const Color(0xFFE5484D));
+      return Icons.favorite_rounded;
     case 'sos':
-      return (Icons.sos_rounded, const Color(0xFFE5484D));
+      return Icons.sos_rounded;
     case 'live':
-      return (Icons.share_location_rounded, const Color(0xFF12A594));
+      return Icons.share_location_rounded;
     case 'place':
-      return (Icons.add_location_alt_rounded, const Color(0xFF12A594));
+      return Icons.add_location_alt_rounded;
     default:
-      return (Icons.notifications_rounded, C.primary);
+      return Icons.notifications_rounded;
   }
 }
 
@@ -182,7 +182,7 @@ class _NotificationTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final (icon, color) = _badge(n.kind);
+    final icon = _badge(n.kind);
     final hasActor = n.actorName != null;
     return Material(
       color: n.read ? Colors.transparent : C.primary.withValues(alpha: .08),
@@ -197,15 +197,15 @@ class _NotificationTile extends StatelessWidget {
               child: Stack(clipBehavior: Clip.none, children: [
                 hasActor
                     ? Avatar(n.actorAvatar ?? '', name: n.actorName!, radius: 28)
-                    : CircleAvatar(radius: 28, backgroundColor: color.withValues(alpha: .15), child: Icon(icon, color: color, size: 28)),
+                    : CircleAvatar(radius: 28, backgroundColor: C.icon.withValues(alpha: .15), child: Icon(icon, color: C.icon, size: 28)),
                 if (hasActor)
                   Positioned(
                     right: -2,
                     bottom: -2,
                     child: Container(
                       padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(color: color, shape: BoxShape.circle, border: Border.all(color: C.bg, width: 2)),
-                      child: Icon(icon, color: Colors.white, size: 13),
+                      decoration: BoxDecoration(color: C.primary, shape: BoxShape.circle, border: Border.all(color: C.bg, width: 2)),
+                      child: Icon(icon, color: C.on, size: 13),
                     ),
                   ),
               ]),

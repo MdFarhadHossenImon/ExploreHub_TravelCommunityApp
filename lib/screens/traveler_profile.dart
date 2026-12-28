@@ -223,7 +223,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
           decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(22), border: Border.all(color: C.line)),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(Icons.menu_book_rounded, size: 18, color: C.primary),
+              Icon(Icons.menu_book_rounded, size: 18, color: C.icon),
               SizedBox(width: 6),
               Expanded(child: Text(tr('Passport stamps'), style: TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
               TextButton.icon(
@@ -294,7 +294,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
                   Padding(
                     padding: const EdgeInsets.fromLTRB(20, 4, 20, 8),
                     child: Row(mainAxisSize: MainAxisSize.min, children: [
-                      Icon(Icons.push_pin_rounded, size: 15, color: C.primary),
+                      Icon(Icons.push_pin_rounded, size: 15, color: C.icon),
                       const SizedBox(width: 5),
                       Text(tr('Pinned'), style: TextStyle(color: C.muted, fontSize: 12.5, fontWeight: FontWeight.w600)),
                     ]),
@@ -348,7 +348,7 @@ class _TravelerProfileScreenState extends State<TravelerProfileScreen> {
             padding: const EdgeInsets.symmetric(vertical: 9, horizontal: 2),
             decoration: BoxDecoration(border: Border(bottom: BorderSide(color: on ? C.primary : C.line, width: 2))),
             child: Column(children: [
-              Icon(icon, size: 22, color: on ? C.primary : C.muted),
+              Icon(icon, size: 22, color: on ? C.icon : C.iconSoft),
               const SizedBox(height: 3),
               Text(tr(label),
                   maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, fontWeight: on ? FontWeight.w700 : FontWeight.w500, color: on ? C.ink : C.muted)),

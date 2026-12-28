@@ -87,7 +87,7 @@ Widget _dateField(BuildContext context, DateTime d, ValueChanged<DateTime> on) =
         padding: const EdgeInsets.all(14),
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(12), border: Border.all(color: C.line)),
         child: Row(children: [
-          Icon(Icons.calendar_month_rounded, color: C.muted, size: 20),
+          Icon(Icons.calendar_month_rounded, color: C.iconSoft, size: 20),
           const SizedBox(width: 10),
           Text(fmtDate(d)),
         ]),
@@ -203,7 +203,7 @@ class _FlightSearchState extends State<_FlightSearch> {
                 _from = _to;
                 _to = x;
               }),
-              icon: Icon(Icons.swap_vert_rounded, color: C.primary),
+              icon: Icon(Icons.swap_vert_rounded, color: C.icon),
             ),
           ),
           _airportField('To', _to, (a) => _to = a),
@@ -216,7 +216,7 @@ class _FlightSearchState extends State<_FlightSearch> {
               child: Row(children: [
                 IconButton(visualDensity: VisualDensity.compact, onPressed: _pax > 1 ? () => setState(() => _pax--) : null, icon: const Icon(Icons.remove_rounded, size: 18)),
                 Text('$_pax', style: const TextStyle(fontWeight: FontWeight.w700)),
-                Icon(Icons.person_rounded, size: 16, color: C.muted),
+                Icon(Icons.person_rounded, size: 16, color: C.iconSoft),
                 IconButton(visualDensity: VisualDensity.compact, onPressed: _pax < 9 ? () => setState(() => _pax++) : null, icon: const Icon(Icons.add_rounded, size: 18)),
               ]),
             ),
@@ -237,7 +237,7 @@ class _FlightSearchState extends State<_FlightSearch> {
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
               Expanded(child: Text(_from!.iata, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800))),
-              Icon(Icons.flight_rounded, color: C.primary),
+              Icon(Icons.flight_rounded, color: C.icon),
               Expanded(child: Text(_to!.iata, textAlign: TextAlign.right, style: const TextStyle(fontSize: 28, fontWeight: FontWeight.w800))),
             ]),
             Row(children: [
@@ -269,7 +269,7 @@ class _FlightSearchState extends State<_FlightSearch> {
 }
 
 Widget _fact(IconData i, String t) => Row(mainAxisSize: MainAxisSize.min, children: [
-      Icon(i, size: 16, color: C.muted),
+      Icon(i, size: 16, color: C.iconSoft),
       const SizedBox(width: 5),
       Text(tr(t), style: const TextStyle(fontSize: 12.5)),
     ]);
@@ -376,7 +376,7 @@ class _GroundSearchState extends State<_GroundSearch> {
                 _from = _to;
                 _to = x;
               }),
-              icon: Icon(Icons.swap_horiz_rounded, color: C.primary),
+              icon: Icon(Icons.swap_horiz_rounded, color: C.icon),
             ),
             _drop('To', _to, (v) => _to = v),
           ]),
@@ -468,7 +468,7 @@ class _TrainCard extends StatelessWidget {
       margin: const EdgeInsets.only(bottom: 12),
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.train_rounded, color: C.primary, size: 20),
+          Icon(Icons.train_rounded, color: C.icon, size: 20),
           const SizedBox(width: 8),
           Expanded(child: Text(t.name, style: const TextStyle(fontWeight: FontWeight.w700, fontSize: 15))),
           Container(
@@ -500,7 +500,7 @@ class _BusCard extends StatelessWidget {
   Widget build(BuildContext context) => _card(
         margin: const EdgeInsets.only(bottom: 12),
         child: Row(children: [
-          Icon(Icons.directions_bus_rounded, color: C.primary),
+          Icon(Icons.directions_bus_rounded, color: C.icon),
           const SizedBox(width: 12),
           Expanded(
             child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -509,7 +509,7 @@ class _BusCard extends StatelessWidget {
               Text('${b.ac ? 'AC coaches  ·  ' : ''}Also runs to ${b.routes.take(6).join(', ')}', style: TextStyle(color: C.muted, fontSize: 11.5), maxLines: 2, overflow: TextOverflow.ellipsis),
             ]),
           ),
-          if (b.website != null) IconButton(tooltip: tr('Website'), onPressed: () => openLink(context, b.website!), icon: Icon(Icons.language_rounded, color: C.primary)),
+          if (b.website != null) IconButton(tooltip: tr('Website'), onPressed: () => openLink(context, b.website!), icon: Icon(Icons.language_rounded, color: C.icon)),
         ]),
       );
 }

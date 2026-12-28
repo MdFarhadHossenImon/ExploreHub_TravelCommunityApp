@@ -210,7 +210,7 @@ class FestivalCard extends StatelessWidget {
         Expanded(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(_icon, size: 16, color: C.primary),
+              Icon(_icon, size: 16, color: C.icon),
               const SizedBox(width: 6),
               Expanded(child: Text(f.title, style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 14.5))),
             ]),
@@ -314,7 +314,7 @@ class _FestivalStripState extends State<FestivalStrip> {
               decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(18), border: Border.all(color: C.line)),
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Icon(Icons.celebration_rounded, size: 16, color: C.primary),
+                  Icon(Icons.celebration_rounded, size: 16, color: C.icon),
                   const SizedBox(width: 6),
                   Expanded(child: Text(f.approx ? '${tr('about')} ${festivalDates(f)}' : festivalDates(f), maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.primary, fontSize: 11.5, fontWeight: FontWeight.w700))),
                 ]),

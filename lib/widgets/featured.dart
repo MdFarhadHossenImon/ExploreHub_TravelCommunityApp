@@ -33,11 +33,11 @@ Future<void> showOwnPostSheet(BuildContext context, Post p) async {
       child: Column(mainAxisSize: MainAxisSize.min, children: [
         const SizedBox(height: 8),
         ListTile(
-          leading: Icon(Icons.push_pin_outlined, color: C.primary),
+          leading: Icon(Icons.push_pin_outlined, color: C.icon),
           title: Text(tr(pinned ? 'Unpin from profile' : 'Pin to profile')),
           onTap: () => Navigator.pop(c, 'pin'),
         ),
-        ListTile(leading: Icon(Icons.auto_awesome_outlined, color: C.primary), title: Text(tr('Add to Featured')), onTap: () => Navigator.pop(c, 'feature')),
+        ListTile(leading: Icon(Icons.auto_awesome_outlined, color: C.icon), title: Text(tr('Add to Featured')), onTap: () => Navigator.pop(c, 'feature')),
         const SizedBox(height: 8),
       ]),
     ),
@@ -60,7 +60,7 @@ Future<void> addToFeatured(BuildContext context, Post p) async {
       child: ListView(shrinkWrap: true, padding: const EdgeInsets.symmetric(vertical: 12), children: [
         Padding(padding: const EdgeInsets.fromLTRB(16, 4, 16, 8), child: Text(tr('Add to Featured'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 17))),
         ListTile(
-          leading: CircleAvatar(radius: 22, backgroundColor: C.tint, child: Icon(Icons.add_rounded, color: C.primary)),
+          leading: CircleAvatar(radius: 22, backgroundColor: C.tint, child: Icon(Icons.add_rounded, color: C.icon)),
           title: Text(tr('New collection')),
           onTap: () => Navigator.pop(c, 'new'),
         ),
@@ -68,7 +68,7 @@ Future<void> addToFeatured(BuildContext context, Post p) async {
           ListTile(
             leading: ClipOval(child: SizedBox(width: 44, height: 44, child: postThumb(h.posts.first))),
             title: Text(h.title, maxLines: 1, overflow: TextOverflow.ellipsis),
-            trailing: h.posts.any((x) => x.id == p.id) ? Icon(Icons.check_rounded, color: C.primary) : null,
+            trailing: h.posts.any((x) => x.id == p.id) ? Icon(Icons.check_rounded, color: C.icon) : null,
             onTap: () => Navigator.pop(c, h),
           ),
       ]),
@@ -129,7 +129,7 @@ class FeaturedRow extends StatelessWidget {
               circle(
                 label: tr('New'),
                 onTap: () => go(context, const HighlightEditor()),
-                child: ColoredBox(color: C.card, child: Center(child: Icon(Icons.add_rounded, size: 30, color: C.primary))),
+                child: ColoredBox(color: C.card, child: Center(child: Icon(Icons.add_rounded, size: 30, color: C.icon))),
               ),
             for (final h in list)
               circle(
@@ -457,7 +457,7 @@ class _HighlightEditorState extends State<HighlightEditor> {
             padding: const EdgeInsets.fromLTRB(16, 10, 16, 12),
             child: Row(children: [
               if (widget.edit != null) ...[
-                IconButton(tooltip: tr('Delete'), onPressed: _busy ? null : _delete, icon: Icon(Icons.delete_outline_rounded, color: C.danger)),
+                IconButton(tooltip: tr('Delete'), onPressed: _busy ? null : _delete, icon: const Icon(Icons.delete_outline_rounded)),
                 const SizedBox(width: 8),
               ],
               Expanded(

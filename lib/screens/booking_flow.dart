@@ -138,7 +138,7 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
               Text(d.title, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
               const SizedBox(height: 3),
               Row(children: [
-                Icon(modeIcon(d.type), size: 13, color: C.primary),
+                Icon(modeIcon(d.type), size: 13, color: C.icon),
                 const SizedBox(width: 4),
                 Expanded(child: Text(d.location, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11.5, color: C.muted))),
               ]),
@@ -208,7 +208,7 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                       Padding(
                         padding: const EdgeInsets.only(bottom: 4),
                         child: Row(children: [
-                          Icon(Icons.check_rounded, size: 14, color: C.ok),
+                          Icon(Icons.check_rounded, size: 14, color: C.icon),
                           const SizedBox(width: 6),
                           Text(line, style: TextStyle(fontSize: 12, color: C.muted)),
                         ]),
@@ -219,7 +219,7 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
                   Text(money(o.price), style: const TextStyle(fontSize: 20, fontWeight: FontWeight.w600)),
                   Text(tr('per person'), style: TextStyle(fontSize: 10.5, color: C.muted)),
                   const SizedBox(height: 8),
-                  Icon(_option == o ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded, color: C.primary),
+                  Icon(_option == o ? Icons.radio_button_checked_rounded : Icons.radio_button_off_rounded, color: C.icon),
                 ]),
               ]),
             ),
@@ -263,7 +263,7 @@ class _BookingFlowScreenState extends State<BookingFlowScreen> {
         body: ListView(padding: const EdgeInsets.all(16), children: [
           const StepBar(2),
           const SizedBox(height: 20),
-          Icon(Icons.check_circle_rounded, color: C.ok, size: 64),
+          Icon(Icons.check_circle_rounded, color: C.icon, size: 64),
           const SizedBox(height: 8),
           Center(child: Text(tr('Saved to your trips'), style: TextStyle(fontSize: 20, fontWeight: FontWeight.w600))),
           const SizedBox(height: 4),
@@ -287,7 +287,7 @@ class TicketCard extends StatelessWidget {
         decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(16), border: Border.all(color: C.line)),
         child: Column(children: [
           Row(children: [
-            Icon(modeIcon(booking.type), color: C.primary),
+            Icon(modeIcon(booking.type), color: C.icon),
             const SizedBox(width: 10),
             Expanded(child: Text(booking.title, style: const TextStyle(fontWeight: FontWeight.w600))),
             Text(money(booking.amount), style: TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
@@ -319,7 +319,7 @@ class PlanNotice extends StatelessWidget {
         padding: const EdgeInsets.all(12),
         decoration: BoxDecoration(color: C.tint, borderRadius: BorderRadius.circular(12)),
         child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-          Icon(Icons.info_outline_rounded, size: 18, color: C.primary),
+          Icon(Icons.info_outline_rounded, size: 18, color: C.icon),
           const SizedBox(width: 8),
           Expanded(
             child: Text(tr('This is a plan, not a ticket. ExploreHub takes no payment and reserves nothing. Prices and options are estimates, so confirm them with the hotel, operator or guide.'),
