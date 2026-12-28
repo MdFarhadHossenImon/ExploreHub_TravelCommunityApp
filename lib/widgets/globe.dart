@@ -383,7 +383,7 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
               right: 12,
               bottom: _sel != null && _panel ? 150 : 12,
               child: IgnorePointer(
-                child: Text('Map data: Natural Earth · geoBoundaries.org', style: const TextStyle(color: Colors.white60, fontSize: 9)),
+                child: Text('Map data: Natural Earth · geoBoundaries.org', style: TextStyle(color: C.globeHint, fontSize: 9)),
               ),
             ),
           if (_sel == null && !(GeoDetail.cache != null && _zoom > 3))
@@ -392,9 +392,9 @@ class _ExploreGlobeState extends State<ExploreGlobe> with TickerProviderStateMix
               bottom: 12,
               child: IgnorePointer(
                 child: Row(children: [
-                  const Icon(Icons.touch_app_rounded, size: 15, color: Colors.white60),
+                  Icon(Icons.touch_app_rounded, size: 15, color: C.globeHint),
                   SizedBox(width: 5),
-                  Text(tr('Spin the globe and tap a place'), style: const TextStyle(color: Colors.white60, fontSize: 12)),
+                  Text(tr('Spin the globe and tap a place'), style: TextStyle(color: C.globeHint, fontSize: 12)),
                 ]),
               ),
             ),
@@ -504,12 +504,12 @@ class _GlobePainter extends CustomPainter {
 
     // atmosphere glow + ocean
     canvas.drawCircle(c, r * 1.08,
-        Paint()..shader = RadialGradient(colors: [C.glow.withValues(alpha: .22), C.glow.withValues(alpha: 0)], stops: const [.86, 1]).createShader(Rect.fromCircle(center: c, radius: r * 1.08)));
+        Paint()..shader = RadialGradient(colors: [C.globeAir, C.globeAir.withValues(alpha: 0)], stops: const [.86, 1]).createShader(Rect.fromCircle(center: c, radius: r * 1.08)));
     canvas.drawCircle(
       c,
       r,
       Paint()
-        ..shader = RadialGradient(center: const Alignment(-.35, -.4), radius: 1.1, colors: const [Color(0xFF2F6E73), Color(0xFF16393C), Color(0xFF0C2224)], stops: const [0, .6, 1])
+        ..shader = RadialGradient(center: const Alignment(-.35, -.4), radius: 1.1, colors: C.globeSea, stops: const [0, .6, 1])
             .createShader(Rect.fromCircle(center: c, radius: r)),
     );
 
@@ -520,7 +520,7 @@ class _GlobePainter extends CustomPainter {
     final grid = Paint()
       ..style = PaintingStyle.stroke
       ..strokeWidth = .6
-      ..color = Colors.white.withValues(alpha: .06);
+      ..color = C.globeGrid;
     for (var g = -150; g <= 180; g += 30) {
       _line(canvas, c, r, sl, cl, sp, cp, [for (var la = -90; la <= 90; la += 5) (g * _deg, la * _deg)], grid);
     }
@@ -537,20 +537,20 @@ class _GlobePainter extends CustomPainter {
     final w = world;
     if (hiLand) {
       // sharper coastlines and borders when zoomed in
-      canvas.drawPath(view.path(g.land, closed: true), Paint()..color = const Color(0xFF3F7A64));
+      canvas.drawPath(view.path(g.land, closed: true), Paint()..color = C.globeLand);
       canvas.drawPath(
           view.path(g.land),
           Paint()
             ..style = PaintingStyle.stroke
             ..strokeWidth = 1.1
             ..strokeJoin = StrokeJoin.round
-            ..color = const Color(0xFFA9D6BC).withValues(alpha: .7));
+            ..color = C.globeCoast);
     } else if (w != null) {
-      final fill = Paint()..color = const Color(0xFF3F7A64);
+      final fill = Paint()..color = C.globeLand;
       final border = Paint()
         ..style = PaintingStyle.stroke
         ..strokeWidth = .7
-        ..color = const Color(0xFF8CC3A5).withValues(alpha: .55);
+        ..color = C.globeBorder;
       final land = Path(), edges = Path();
       for (var k = 0; k < w.lonSin.length; k++) {
         final a = w.lonSin[k], b = w.lonCos[k], s = w.latSin[k], d = w.latCos[k];
@@ -599,16 +599,16 @@ class _GlobePainter extends CustomPainter {
         ..strokeJoin = StrokeJoin.round
         ..color = color.withValues(alpha: a);
       final aA = ((ppd - 8) / 6).clamp(0.0, 1.0);
-      if (aA > 0) canvas.drawPath(view.path(g.admin1), stroke(.8, const Color(0xFFD4EADD), .30 * aA));
+      if (aA > 0) canvas.drawPath(view.path(g.admin1), stroke(.8, C.globeRegion, .30 * aA));
       final uA = ((ppd - 70) / 30).clamp(0.0, 1.0);
-      if (uA > 0) canvas.drawPath(view.path(g.bdUpa), stroke(.6, const Color(0xFFD4EADD), .22 * uA));
+      if (uA > 0) canvas.drawPath(view.path(g.bdUpa), stroke(.6, C.globeRegion, .22 * uA));
       final tA = ((ppd - 14) / 8).clamp(0.0, 1.0);
-      if (tA > 0) canvas.drawPath(view.path(g.bdDist), stroke(.9, const Color(0xFFD4EADD), .42 * tA));
+      if (tA > 0) canvas.drawPath(view.path(g.bdDist), stroke(.9, C.globeRegion, .42 * tA));
       final vA = ((ppd - 6) / 4).clamp(0.0, 1.0);
-      if (vA > 0) canvas.drawPath(view.path(g.bdDiv), stroke(1.4, const Color(0xFFE9D9B8), .55 * vA));
+      if (vA > 0) canvas.drawPath(view.path(g.bdDiv), stroke(1.4, C.globeDivision, .55 * vA));
     }
 
-    // shading: light from the top-left, dark limb
+    // shading: light from the top-left, darker limb
     canvas.drawCircle(
       c,
       r,
@@ -616,14 +616,14 @@ class _GlobePainter extends CustomPainter {
         ..shader = RadialGradient(
             center: const Alignment(-.3, -.35),
             radius: 1.05,
-            colors: [Colors.white.withValues(alpha: .10), Colors.transparent, Colors.black.withValues(alpha: .45)],
+            colors: [C.globeLight, Colors.transparent, C.globeShade],
             stops: const [0, .55, 1]).createShader(Rect.fromCircle(center: c, radius: r)),
     );
 
     // places
     hits.clear();
-    final dot = Paint()..color = C.glow;
-    final halo = Paint()..color = C.glow.withValues(alpha: .25);
+    final dot = Paint()..color = C.globeDot;
+    final halo = Paint()..color = C.globeDotRing;
     final visible = <(Place, Offset, double)>[];
     for (final p in places) {
       final la = p.lat! * _deg, lo = p.lng! * _deg;
@@ -637,7 +637,7 @@ class _GlobePainter extends CustomPainter {
     }
     final dr = (1.6 + zoom * .35).clamp(1.8, 4.0);
     for (final (_, o, cosc) in visible) {
-      canvas.drawCircle(o, dr * 2.2 * cosc, halo);
+      canvas.drawCircle(o, dr * (isLight ? 1.75 : 2.2) * cosc, halo);
       canvas.drawCircle(o, dr * cosc + .4, dot);
     }
     canvas.restore();
@@ -675,7 +675,7 @@ class _GlobePainter extends CustomPainter {
         if (cosc < .28) continue;
         final o = Offset(c.dx + r * cla * sdl, c.dy - r * (cp * sla - sp * cla * cdl));
         final fs = ((ct.rank <= 2 ? 11.0 : ct.rank == 3 ? 10.0 : 9.0) * grow * 2).round() / 2;
-        final t = MapText.of(ct.name.toUpperCase(), font(fs, FontWeight.w600, const Color(0xFFF7EFE2), spacing: ct.rank <= 3 ? 2.0 : 1.4), kind: 'country3d', halo: const Color(0xA60B1F21), haloWidth: 2.6);
+        final t = MapText.of(ct.name.toUpperCase(), font(fs, FontWeight.w600, C.globeCountry, spacing: ct.rank <= 3 ? 2.0 : 1.4), kind: 'country3d', halo: C.globeHaloSoft, haloWidth: 2.6);
         // the surface's east and south directions on screen at this point
         final ex = cdl, ey = -sp * sdl;
         final sx = sla * sdl, sy = cp * cla + sp * sla * cdl;
@@ -702,7 +702,7 @@ class _GlobePainter extends CustomPainter {
       for (final (p, o, cosc) in visible) {
         if (shown >= budget || cosc < .35) continue;
         if (selected?.id == p.id) continue;
-        final t = MapText.of(p.name.length > 22 ? '${p.name.substring(0, 21)}…' : p.name, font(10.5, FontWeight.w700, const Color(0xFFFFC98B)), kind: 'place');
+        final t = MapText.of(p.name.length > 22 ? '${p.name.substring(0, 21)}…' : p.name, font(10.5, FontWeight.w700, C.globePlace), kind: 'place');
         var rect = Rect.fromLTWH(o.dx + 6, o.dy - t.$2.height / 2, t.$2.width, t.$2.height).inflate(2);
         if (!room(rect)) {
           rect = Rect.fromLTWH(o.dx - 6 - t.$2.width, o.dy - t.$2.height / 2, t.$2.width, t.$2.height).inflate(2);
@@ -728,7 +728,7 @@ class _GlobePainter extends CustomPainter {
         final o = view.label(ct, minCos: .2);
         if (o == null) continue;
         final big = ct.rank <= 2 || ct.national;
-        final st = font(big ? 12.5 : (ct.rank <= 5 ? 11.5 : 10.5), ct.national ? FontWeight.w800 : (big ? FontWeight.w700 : FontWeight.w600), Colors.white);
+        final st = font(big ? 12.5 : (ct.rank <= 5 ? 11.5 : 10.5), ct.national ? FontWeight.w800 : (big ? FontWeight.w700 : FontWeight.w600), C.globeCity);
         final t = MapText.of(ct.name, st, kind: 'city');
         final w2 = t.$2.width, h2 = t.$2.height;
         var rect = Rect.fromLTWH(o.dx + 6, o.dy - h2 / 2, w2, h2).inflate(1.5);
@@ -757,13 +757,13 @@ class _GlobePainter extends CustomPainter {
       if (ppd >= 7 && ppd < 30) {
         for (final l in g.bdDivLabels) {
           final o = view.label(l);
-          if (o != null) area('${l.name.toUpperCase()} DIVISION', o.translate(0, 14), font(9.5, FontWeight.w700, const Color(0xFFEAD9B6), spacing: 1.8), 'div');
+          if (o != null) area('${l.name.toUpperCase()} DIVISION', o.translate(0, 14), font(9.5, FontWeight.w700, C.globeDivName, spacing: 1.8), 'div');
         }
       }
       if (ppd >= 16) {
         for (final l in g.bdDistLabels) {
           final o = view.label(l);
-          if (o != null) area(l.name, o, font(ppd >= 40 ? 11.5 : 10.5, FontWeight.w600, const Color(0xFFE8F1EC), spacing: .3), 'dist');
+          if (o != null) area(l.name, o, font(ppd >= 40 ? 11.5 : 10.5, FontWeight.w600, C.globeDistName, spacing: .3), 'dist');
         }
       }
       // states and provinces elsewhere
@@ -772,13 +772,13 @@ class _GlobePainter extends CustomPainter {
         for (final l in g.admin1Labels) {
           if (l.rank > maxK) continue;
           final o = view.label(l);
-          if (o != null) area(l.name.toUpperCase(), o, font(9.5, FontWeight.w600, const Color(0xFFBCD6C8), spacing: 1.5), 'adm1');
+          if (o != null) area(l.name.toUpperCase(), o, font(9.5, FontWeight.w600, C.globeStateName, spacing: 1.5), 'adm1');
         }
       }
       if (ppd >= 70) {
         for (final l in g.bdUpaLabels) {
           final o = view.label(l);
-          if (o != null) area(l.name, o, font(9.5, FontWeight.w500, const Color(0xFFC9DDD2)), 'upa', halo: 2.5);
+          if (o != null) area(l.name, o, font(9.5, FontWeight.w500, C.globeUpaName), 'upa', halo: 2.5);
         }
       }
     }
@@ -798,14 +798,14 @@ class _GlobePainter extends CustomPainter {
             Paint()
               ..style = PaintingStyle.stroke
               ..strokeWidth = 2.5
-              ..color = C.glow.withValues(alpha: 1 - rip),
+              ..color = C.globeDot.withValues(alpha: 1 - rip),
           );
         }
         canvas.drawOval(Rect.fromCenter(center: o, width: 16 * drop, height: 6 * drop), Paint()..color = Colors.black.withValues(alpha: .45 * drop));
         final tip = Offset(o.dx, o.dy - (1 - drop) * 120);
         _pinShape(canvas, tip, 34);
         final label = TextPainter(
-          text: TextSpan(text: s.name, style: const TextStyle(color: Colors.white, fontSize: 13, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 4, color: Colors.black)])),
+          text: TextSpan(text: s.name, style: TextStyle(color: C.globeCity, fontSize: 13, fontWeight: FontWeight.w800, shadows: [Shadow(blurRadius: 4, color: isLight ? Colors.white : Colors.black)])),
           textDirection: TextDirection.ltr,
         )..layout(maxWidth: 220);
         if (drop > .95) label.paint(canvas, Offset(tip.dx - label.width / 2, tip.dy - 34 * 1.45 - label.height - 2));

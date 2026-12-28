@@ -46,6 +46,20 @@ void main() {
     expect(C.iconSoft.computeLuminance(), greaterThan(C.muted.computeLuminance()));
   });
 
+  test('globe names and the hint are readable in both modes', () {
+    for (final mode in ['dark', 'light']) {
+      appTheme.value = mode;
+      for (final surface in [C.globeLand, C.globeSea[1]]) {
+        expect(_contrast(C.globeCountry, surface), greaterThan(4.2), reason: mode);
+        expect(_contrast(C.globeCity, surface), greaterThan(4.2), reason: mode);
+        expect(_contrast(C.globePlace, surface), greaterThan(3), reason: mode);
+      }
+      for (final box in C.globeBox) {
+        expect(_contrast(Color.alphaBlend(C.globeHint, box), box), greaterThan(4.2), reason: mode);
+      }
+    }
+  });
+
   test('icons without their own colour follow the theme', () {
     for (final mode in ['dark', 'light']) {
       appTheme.value = mode;
