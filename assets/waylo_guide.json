@@ -48,8 +48,8 @@
   {
    "id": "book",
    "kw": "book hotel stay room flight train bus ticket booking cancel হোটেল বুক টিকিট বুকিং রুম বাতিল",
-   "en": "On the Explore tab, under 'Book everything for your trip', pick Hotel, Flight, Train, Bus or Guide. Your bookings are in Trips > Bookings, where you can see details or cancel.",
-   "bn": "Explore ট্যাবে 'Book everything for your trip' অংশে Hotel, Flight, Train, Bus বা Guide বেছে নিন। আপনার বুকিংগুলো Trips > Bookings-এ থাকে, সেখান থেকে বিস্তারিত দেখা বা বাতিল করা যায়।",
+   "en": "On the Explore tab, under 'Book everything for your trip', pick Hotel, Flight, Train, Bus or Guide. Your bookings are in Menu > Bookings, where you can see details or cancel.",
+   "bn": "Explore ট্যাবে 'Book everything for your trip' অংশে Hotel, Flight, Train, Bus বা Guide বেছে নিন। আপনার বুকিংগুলো Menu > Bookings-এ থাকে, সেখান থেকে বিস্তারিত দেখা বা বাতিল করা যায়।",
    "action": "bookings",
    "title": "Bookings",
    "title_bn": "বুকিং"
@@ -57,8 +57,8 @@
   {
    "id": "trips",
    "kw": "trip plan itinerary day stops create new trip budget expense packing list invite buddy ট্রিপ প্ল্যান ভ্রমণ পরিকল্পনা খরচ প্যাকিং",
-   "en": "Go to Trips (map icon) > Plan a new trip. Pick the place, dates and budget. Inside a trip you can add stops for each day, invite buddies, split expenses and keep a packing list. Trip buddies get a group chat.",
-   "bn": "Trips (ম্যাপ আইকন) > Plan a new trip-এ যান। জায়গা, তারিখ আর বাজেট দিন। ট্রিপের ভেতরে প্রতিদিনের স্টপ যোগ করা, বাডিদের ইনভাইট করা, খরচ ভাগ করা আর প্যাকিং লিস্ট রাখা যায়। ট্রিপের বাডিদের জন্য গ্রুপ চ্যাটও থাকে।",
+   "en": "Go to Menu > Trip planner > Plan a new trip. Pick the place, dates and budget. Inside a trip you can add stops for each day, invite buddies, split expenses and keep a packing list. Trip buddies get a group chat.",
+   "bn": "Menu > Trip planner > Plan a new trip-এ যান। জায়গা, তারিখ আর বাজেট দিন। ট্রিপের ভেতরে প্রতিদিনের স্টপ যোগ করা, বাডিদের ইনভাইট করা, খরচ ভাগ করা আর প্যাকিং লিস্ট রাখা যায়। ট্রিপের বাডিদের জন্য গ্রুপ চ্যাটও থাকে।",
    "action": "trips",
    "title": "Plan a trip",
    "title_bn": "ট্রিপ প্ল্যান"

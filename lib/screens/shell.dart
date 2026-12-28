@@ -27,6 +27,8 @@ import 'watch.dart';
 /// Lets any screen switch the main tab (0 Feed, 1 Explore, 2 Watch, 3 Trips, 4 Menu).
 final ValueNotifier<int> shellTab = ValueNotifier<int>(0);
 
+const _trips = 3, _menu = 4;
+
 /// Pops back to the shell and selects [tab].
 void openTab(BuildContext context, int tab) {
   Navigator.of(context).popUntil((r) => r.isFirst);
@@ -132,7 +134,14 @@ class _ShellState extends State<Shell> {
         if (Bp.isWide(context)) {
           return Scaffold(body: Row(children: [_SideRail(index: i), Expanded(child: body)]));
         }
-        return Scaffold(extendBody: false, body: body, bottomNavigationBar: _PillBar(index: i));
+        // On phones Trips is opened from Menu, so the system Back button returns there.
+        return PopScope(
+          canPop: i != _trips,
+          onPopInvokedWithResult: (didPop, _) {
+            if (!didPop) shellTab.value = _menu;
+          },
+          child: Scaffold(extendBody: false, body: body, bottomNavigationBar: _PillBar(index: i)),
+        );
       },
     );
   }
@@ -255,7 +264,8 @@ Traveler me(AppState s) => Traveler(
       visitedCountries: s.visitedCountries,
     );
 
-/// Floating pill navigation for phones, with all five tabs and a raised "share" button.
+/// Floating pill navigation for phones: Home, Explore, create post, Watch, Menu.
+/// Trips lives inside Menu here, so Menu stays highlighted while it is open.
 class _PillBar extends StatelessWidget {
   final int index;
   const _PillBar({required this.index});
@@ -263,7 +273,7 @@ class _PillBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     Widget tab(int n) {
-      final on = n == index;
+      final on = n == (index == _trips ? _menu : index);
       return Expanded(
         child: Semantics(
           button: true,
@@ -307,7 +317,6 @@ class _PillBar extends StatelessWidget {
               child: Row(children: [
                 tab(0),
                 tab(1),
-                tab(2),
                 Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 4),
                   child: Material(
@@ -320,8 +329,8 @@ class _PillBar extends StatelessWidget {
                     ),
                   ),
                 ),
-                tab(3),
-                tab(4),
+                tab(2),
+                tab(_menu),
               ]),
             ),
           ),

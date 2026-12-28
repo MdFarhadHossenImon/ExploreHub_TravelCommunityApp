@@ -28,12 +28,12 @@ sec('howtogo', 'how to go reach route bus train flight direction travel time cos
  "জায়গাটা খুলে How to go ট্যাবে চাপুন। সেখানে কাছের শহর থেকে রুট, শেষ অংশ (নৌকা, জিপ ইত্যাদি), সময় আর আপনার শহর থেকে ধাপে ধাপে রুট দেখাবে। টিকিটের জন্য Explore ট্যাবের Flight, Train বা Bus ব্যবহার করুন।",
  'search', 'How to reach a place', 'কীভাবে যাবেন')
 sec('book', 'book hotel stay room flight train bus ticket booking cancel হোটেল বুক টিকিট বুকিং রুম বাতিল',
- "On the Explore tab, under 'Book everything for your trip', pick Hotel, Flight, Train, Bus or Guide. Your bookings are in Trips > Bookings, where you can see details or cancel.",
- "Explore ট্যাবে 'Book everything for your trip' অংশে Hotel, Flight, Train, Bus বা Guide বেছে নিন। আপনার বুকিংগুলো Trips > Bookings-এ থাকে, সেখান থেকে বিস্তারিত দেখা বা বাতিল করা যায়।",
+ "On the Explore tab, under 'Book everything for your trip', pick Hotel, Flight, Train, Bus or Guide. Your bookings are in Menu > Bookings, where you can see details or cancel.",
+ "Explore ট্যাবে 'Book everything for your trip' অংশে Hotel, Flight, Train, Bus বা Guide বেছে নিন। আপনার বুকিংগুলো Menu > Bookings-এ থাকে, সেখান থেকে বিস্তারিত দেখা বা বাতিল করা যায়।",
  'bookings', 'Bookings', 'বুকিং')
 sec('trips', 'trip plan itinerary day stops create new trip budget expense packing list invite buddy ট্রিপ প্ল্যান ভ্রমণ পরিকল্পনা খরচ প্যাকিং',
- "Go to Trips (map icon) > Plan a new trip. Pick the place, dates and budget. Inside a trip you can add stops for each day, invite buddies, split expenses and keep a packing list. Trip buddies get a group chat.",
- "Trips (ম্যাপ আইকন) > Plan a new trip-এ যান। জায়গা, তারিখ আর বাজেট দিন। ট্রিপের ভেতরে প্রতিদিনের স্টপ যোগ করা, বাডিদের ইনভাইট করা, খরচ ভাগ করা আর প্যাকিং লিস্ট রাখা যায়। ট্রিপের বাডিদের জন্য গ্রুপ চ্যাটও থাকে।",
+ "Go to Menu > Trip planner > Plan a new trip. Pick the place, dates and budget. Inside a trip you can add stops for each day, invite buddies, split expenses and keep a packing list. Trip buddies get a group chat.",
+ "Menu > Trip planner > Plan a new trip-এ যান। জায়গা, তারিখ আর বাজেট দিন। ট্রিপের ভেতরে প্রতিদিনের স্টপ যোগ করা, বাডিদের ইনভাইট করা, খরচ ভাগ করা আর প্যাকিং লিস্ট রাখা যায়। ট্রিপের বাডিদের জন্য গ্রুপ চ্যাটও থাকে।",
  'trips', 'Plan a trip', 'ট্রিপ প্ল্যান')
 sec('planner', 'smart planner auto plan generate itinerary free days budget স্মার্ট প্ল্যানার অটো প্ল্যান বানাও বাজেট দিন',
  "Smart trip planner (in Trips and Menu) builds a free day-by-day plan: pick a place, start date, days, budget and what you like. It adds nearby sights, weather and daily costs. Tap 'Save as my trip' to keep and edit it.",
