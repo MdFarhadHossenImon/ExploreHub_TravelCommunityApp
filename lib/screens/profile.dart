@@ -32,7 +32,7 @@ class ProfileScreen extends StatelessWidget {
 
   Widget _tile(IconData icon, String title, VoidCallback? onTap, {String? trailing, Color? color}) => ListTile(
         contentPadding: EdgeInsets.zero,
-        leading: Icon(icon, color: color ?? C.muted),
+        leading: Icon(icon, color: C.iconSoft),
         title: Text(tr(title), style: TextStyle(fontSize: 14, color: color)),
         trailing: trailing == null ? null : Text(tr(trailing), style: TextStyle(color: C.muted, fontSize: 12.5)),
         onTap: onTap,
@@ -112,7 +112,7 @@ class ProfileScreen extends StatelessWidget {
                   for (final l in const [('en', 'English'), ('bn', 'বাংলা')])
                     ListTile(
                       title: Text(l.$2),
-                      trailing: l.$1 == appLang.value ? Icon(Icons.check_rounded, color: C.primary) : null,
+                      trailing: l.$1 == appLang.value ? Icon(Icons.check_rounded, color: C.icon) : null,
                       onTap: () {
                         Navigator.pop(c);
                         switchLang(context, l.$1);
@@ -125,7 +125,7 @@ class ProfileScreen extends StatelessWidget {
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 6),
             child: Row(children: [
-              Icon(Icons.contrast_rounded, color: C.muted),
+              Icon(Icons.contrast_rounded, color: C.iconSoft),
               const SizedBox(width: 16),
               Expanded(child: Text(tr('Appearance'), style: const TextStyle(fontSize: 14))),
               const SizedBox(width: 210, child: ThemeSwitch()),
@@ -140,7 +140,7 @@ class ProfileScreen extends StatelessWidget {
           _h('Notifications'),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            secondary: Icon(Icons.notifications_none_rounded, color: C.muted),
+            secondary: Icon(Icons.notifications_none_rounded, color: C.iconSoft),
             title: Text(tr('Push Notifications'), style: TextStyle(fontSize: 14)),
             value: s.push,
             activeColor: C.ok,
@@ -148,7 +148,7 @@ class ProfileScreen extends StatelessWidget {
           ),
           SwitchListTile(
             contentPadding: EdgeInsets.zero,
-            secondary: Icon(Icons.local_offer_outlined, color: C.muted),
+            secondary: Icon(Icons.local_offer_outlined, color: C.iconSoft),
             title: Text(tr('Promotional Notifications'), style: TextStyle(fontSize: 14)),
             value: s.promo,
             activeColor: C.ok,

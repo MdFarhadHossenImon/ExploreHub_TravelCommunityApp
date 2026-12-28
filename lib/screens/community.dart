@@ -517,14 +517,14 @@ class PostCard extends StatelessWidget {
                       if (groupName == null)
                         Tooltip(
                           message: audienceLabel(post.audience),
-                          child: Padding(padding: const EdgeInsets.only(left: 5), child: Icon(audienceIcon(post.audience), size: 12.5, color: C.muted)),
+                          child: Padding(padding: const EdgeInsets.only(left: 5), child: Icon(audienceIcon(post.audience), size: 12.5, color: C.iconSoft)),
                         ),
                     ]),
                   ]),
                 ),
                 PopupMenuButton<String>(
                   tooltip: tr('More'),
-                  icon: Icon(Icons.more_horiz_rounded, color: C.muted),
+                  icon: Icon(Icons.more_horiz_rounded, color: C.iconSoft),
                   onSelected: (v) => _menu(context, v),
                   itemBuilder: (_) => [
                     PopupMenuItem(value: 'save', child: Text(saved ? tr('Remove from saved') : tr('Save post'))),
@@ -708,7 +708,7 @@ class PostCard extends StatelessWidget {
             stat(const Icon(Icons.chat_bubble_outline_rounded, size: 21), '${post.commentCount}', () => _comments(context), tip: 'Comments'),
             stat(const Icon(Icons.near_me_outlined, size: 21), post.shareCount > 0 ? '${post.shareCount}' : null, () => _share(context), tip: 'Share'),
             const Spacer(),
-            stat(Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, size: 22, color: saved ? C.primary : C.ink), null, () => s.toggleSavePost(post), tip: 'Save'),
+            stat(Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, size: 22, color: saved ? C.icon : C.iconSoft), null, () => s.toggleSavePost(post), tip: 'Save'),
           ]),
         ),
         if (post.imageSeed.isNotEmpty)
@@ -929,7 +929,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
                 child: Container(
                   decoration: BoxDecoration(color: C.primary.withOpacity(.08), borderRadius: BorderRadius.circular(16)),
                   child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                    Icon(_video ? Icons.video_library_outlined : Icons.add_photo_alternate_outlined, size: 42, color: C.primary),
+                    Icon(_video ? Icons.video_library_outlined : Icons.add_photo_alternate_outlined, size: 42, color: C.icon),
                     const SizedBox(height: 8),
                     Text(_video ? tr('Tap to add a video (optional)') : tr('Tap to add a photo (optional)'), style: TextStyle(color: C.primary)),
                     if (_video)
@@ -993,7 +993,7 @@ class _CreatePostScreenState extends State<CreatePostScreen> {
             shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12), side: BorderSide(color: C.line)),
             clipBehavior: Clip.antiAlias,
             child: ListTile(
-              leading: Icon(_place == null ? Icons.search_rounded : Icons.location_on_rounded, color: C.primary),
+              leading: Icon(_place == null ? Icons.search_rounded : Icons.location_on_rounded, color: C.icon),
               title: Text(_place?.name ?? tr('Search a place, city or country'), maxLines: 1, overflow: TextOverflow.ellipsis, style: _place == null ? TextStyle(color: C.muted) : null),
               subtitle: _place == null ? null : Text(_place!.country, style: TextStyle(color: C.muted, fontSize: 12.5)),
               trailing: _place == null ? null : IconButton(tooltip: tr('Remove'), icon: const Icon(Icons.close_rounded), onPressed: _busy ? null : () => setState(() => _place = null)),
@@ -1209,7 +1209,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
               color: C.bg,
               padding: const EdgeInsets.fromLTRB(16, 6, 4, 6),
               child: Row(children: [
-                Icon(Icons.reply_rounded, size: 16, color: C.muted),
+                Icon(Icons.reply_rounded, size: 16, color: C.iconSoft),
                 const SizedBox(width: 6),
                 Expanded(child: Text(tr('Replying to {name}').replaceAll('{name}', _replyTo!.user), style: TextStyle(fontSize: 12.5, color: C.muted))),
                 IconButton(
@@ -1238,7 +1238,7 @@ class _CommentsSheetState extends State<CommentsSheet> {
                     decoration: InputDecoration(hintText: tr(_replyTo == null ? 'Write a comment...' : 'Write a reply...'), isDense: true),
                   ),
                 ),
-                IconButton(icon: Icon(Icons.send_rounded, color: C.primary), onPressed: () => _send(s)),
+                IconButton(icon: Icon(Icons.send_rounded, color: C.icon), onPressed: () => _send(s)),
               ]),
             ),
           ),

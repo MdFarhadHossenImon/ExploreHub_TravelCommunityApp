@@ -86,7 +86,7 @@ class _AutoScrollToggle extends StatelessWidget {
             builder: (c, on, _) => Column(mainAxisSize: MainAxisSize.min, children: [
               const SizedBox(height: 8),
               SwitchListTile(
-                secondary: Icon(Icons.swipe_up_rounded, color: C.primary),
+                secondary: Icon(Icons.swipe_up_rounded, color: C.icon),
                 title: Text(tr('Auto scroll'), style: const TextStyle(fontWeight: FontWeight.w700)),
                 subtitle: Text(tr('The next video starts when one ends'), style: TextStyle(color: C.muted, fontSize: 12)),
                 value: on,
@@ -182,7 +182,7 @@ class _ReelState extends State<_Reel> {
           right: 4,
           bottom: 30,
           child: Column(children: [
-            action(liked ? Icons.favorite_rounded : Icons.favorite_border_rounded, '${p.likes}', () => s.toggleLike(p), color: liked ? C.danger : Colors.white),
+            action(liked ? Icons.favorite_rounded : Icons.favorite_border_rounded, '${p.likes}', () => s.toggleLike(p), color: liked ? C.glow : Colors.white),
             action(Icons.mode_comment_outlined, '${p.commentCount}', () => go(context, Scaffold(appBar: AppBar(title: Text(tr('Post'))), body: SingleChildScrollView(child: PostCard(p))))),
             action(s.savedPosts.contains(p.id) ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, 'Save', () => s.toggleSavePost(p)),
           ]),

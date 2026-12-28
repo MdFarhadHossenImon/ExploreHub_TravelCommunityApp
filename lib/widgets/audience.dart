@@ -42,10 +42,10 @@ class AudienceButton extends StatelessWidget {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 7),
             child: Row(mainAxisSize: MainAxisSize.min, children: [
-              Icon(audienceIcon(value), size: 16, color: C.primary),
+              Icon(audienceIcon(value), size: 16, color: C.icon),
               const SizedBox(width: 6),
               Text(audienceLabel(value), style: TextStyle(color: C.primary, fontWeight: FontWeight.w700, fontSize: 13)),
-              Icon(Icons.arrow_drop_down_rounded, size: 20, color: C.primary),
+              Icon(Icons.arrow_drop_down_rounded, size: 20, color: C.icon),
             ]),
           ),
         ),
@@ -63,10 +63,10 @@ Future<String?> pickAudience(BuildContext context, String current) => showModalB
           ),
           for (final a in audiences)
             ListTile(
-              leading: CircleAvatar(backgroundColor: C.primary.withOpacity(.12), child: Icon(audienceIcon(a), color: C.primary, size: 20)),
+              leading: CircleAvatar(backgroundColor: C.primary.withOpacity(.12), child: Icon(audienceIcon(a), color: C.icon, size: 20)),
               title: Text(audienceLabel(a), style: const TextStyle(fontWeight: FontWeight.w700)),
               subtitle: Text(audienceHint(a), style: TextStyle(color: C.muted, fontSize: 12)),
-              trailing: a == current ? Icon(Icons.check_circle_rounded, color: C.primary) : Icon(Icons.circle_outlined, color: C.line),
+              trailing: a == current ? Icon(Icons.check_circle_rounded, color: C.icon) : Icon(Icons.circle_outlined, color: C.iconSoft),
               onTap: () => Navigator.pop(c, a),
             ),
           const SizedBox(height: 8),

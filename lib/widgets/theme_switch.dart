@@ -21,7 +21,7 @@ class ThemeSwitch extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 9),
               decoration: BoxDecoration(color: on ? C.primary : Colors.transparent, borderRadius: BorderRadius.circular(12)),
               child: Row(mainAxisAlignment: MainAxisAlignment.center, children: [
-                Icon(icon, size: 17, color: on ? C.on : C.muted),
+                Icon(icon, size: 17, color: on ? C.on : C.iconSoft),
                 const SizedBox(width: 7),
                 Text(tr(label), style: TextStyle(fontWeight: FontWeight.w700, fontSize: 13.5, color: on ? C.on : C.muted)),
               ]),

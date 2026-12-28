@@ -80,7 +80,7 @@ class _PlaceSafetyCardState extends State<PlaceSafetyCard> {
     return Panel(
       child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
         Row(children: [
-          Icon(Icons.shield_rounded, color: C.primary, size: 20),
+          Icon(Icons.shield_rounded, color: C.icon, size: 20),
           const SizedBox(width: 8),
           Expanded(child: Text(tr('How safe is it?'), style: const TextStyle(fontWeight: FontWeight.w800, fontSize: 15))),
           if (s != null)
@@ -166,7 +166,7 @@ class _RateSafetySheetState extends State<_RateSafetySheet> {
               onTap: () => set(i),
               child: Padding(
                 padding: const EdgeInsets.all(3),
-                child: Icon((v ?? 0) >= i ? Icons.shield_rounded : Icons.shield_outlined, color: (v ?? 0) >= i ? safetyColor(v!.toDouble()) : C.muted, size: 26),
+                child: Icon((v ?? 0) >= i ? Icons.shield_rounded : Icons.shield_outlined, color: (v ?? 0) >= i ? C.icon : C.iconSoft, size: 26),
               ),
             ),
         ]),

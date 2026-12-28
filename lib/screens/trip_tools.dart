@@ -218,7 +218,7 @@ class _TripExpensesScreenState extends State<TripExpensesScreen> {
                   for (final s in settle)
                     ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(backgroundColor: C.card, child: Icon(Icons.swap_horiz_rounded, color: C.primary)),
+                      leading: CircleAvatar(backgroundColor: C.card, child: Icon(Icons.swap_horiz_rounded, color: C.icon)),
                       title: Text(_name(members, s.$1) == 'You' ? 'You pay ${_name(members, s.$2)}' : '${_name(members, s.$1)} pays ${_name(members, s.$2) == 'You' ? 'you' : _name(members, s.$2)}'),
                       trailing: Text(money(s.$3), style: const TextStyle(fontWeight: FontWeight.w700)),
                     ),
@@ -238,7 +238,7 @@ class _TripExpensesScreenState extends State<TripExpensesScreen> {
                     onDismissed: (_) => _remove(e),
                     child: ListTile(
                       contentPadding: EdgeInsets.zero,
-                      leading: CircleAvatar(backgroundColor: C.card, child: Icon(Icons.receipt_long_rounded, color: C.primary)),
+                      leading: CircleAvatar(backgroundColor: C.card, child: Icon(Icons.receipt_long_rounded, color: C.icon)),
                       title: Text(e.title, style: const TextStyle(fontWeight: FontWeight.w600)),
                       subtitle: Text('${_name(members, e.paidBy)} paid · split ${e.split.isEmpty ? 'with everyone' : 'between ${e.split.length}'} · ${fmtDate(e.at)}',
                           style: TextStyle(fontSize: 12, color: C.muted)),
@@ -394,7 +394,7 @@ class _TripPackingScreenState extends State<TripPackingScreen> {
                     items: [for (final c in cats) DropdownMenuItem(value: c, child: Text(tr(c), style: const TextStyle(fontSize: 13)))],
                     onChanged: (v) => setState(() => _cat = v ?? 'Other'),
                   ),
-                  IconButton(onPressed: _addOne, icon: Icon(Icons.add_circle_rounded, color: C.primary)),
+                  IconButton(onPressed: _addOne, icon: Icon(Icons.add_circle_rounded, color: C.icon)),
                 ]),
                 if (_items.length < 5)
                   Padding(
@@ -415,7 +415,7 @@ class _TripPackingScreenState extends State<TripPackingScreen> {
                         value: i.done,
                         onChanged: (_) => _toggle(i),
                         title: Text(i.title, style: TextStyle(decoration: i.done ? TextDecoration.lineThrough : null, color: i.done ? C.muted : C.ink)),
-                        secondary: IconButton(tooltip: tr('Remove'), onPressed: () => _remove(i), icon: Icon(Icons.close_rounded, size: 18, color: C.muted)),
+                        secondary: IconButton(tooltip: tr('Remove'), onPressed: () => _remove(i), icon: Icon(Icons.close_rounded, size: 18, color: C.iconSoft)),
                       ),
                   ],
               ]),

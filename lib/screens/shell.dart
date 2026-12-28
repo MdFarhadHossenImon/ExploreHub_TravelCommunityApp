@@ -137,7 +137,7 @@ class _SideRail extends StatelessWidget {
               padding: const EdgeInsets.symmetric(vertical: 10),
               decoration: BoxDecoration(color: on ? C.primary : Colors.transparent, borderRadius: BorderRadius.circular(18)),
               child: Column(children: [
-                Icon(on ? _dests[n].active : _dests[n].icon, color: on ? C.on : C.muted, size: 24),
+                Icon(on ? _dests[n].active : _dests[n].icon, color: on ? C.on : C.iconSoft, size: 24),
                 const SizedBox(height: 4),
                 Text(tr(_dests[n].label), style: TextStyle(fontSize: 10.5, fontWeight: FontWeight.w700, color: on ? C.on : C.muted)),
               ]),
@@ -178,7 +178,7 @@ class _SideRail extends StatelessWidget {
                 width: 46,
                 height: 46,
                 decoration: BoxDecoration(shape: BoxShape.circle, border: Border.all(color: C.primary, width: 1.5)),
-                child: Icon(Icons.add_rounded, color: C.primary),
+                child: Icon(Icons.add_rounded, color: C.icon),
               ),
             ),
           ),
@@ -245,7 +245,7 @@ class _PillBar extends StatelessWidget {
             highlightColor: Colors.transparent,
             onTap: () => shellTab.value = n,
             child: Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-              Icon(on ? _dests[n].active : _dests[n].icon, color: on ? C.primary : C.muted, size: 24),
+              Icon(on ? _dests[n].active : _dests[n].icon, color: on ? C.icon : C.iconSoft, size: 24),
               const SizedBox(height: 3),
               Container(
                 width: on ? 18 : 0,

@@ -249,7 +249,7 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
             return Panel(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Icon(on ? Icons.share_location_rounded : Icons.location_off_rounded, color: on ? C.primary : C.muted),
+                  Icon(on ? Icons.share_location_rounded : Icons.location_off_rounded, color: on ? C.icon : C.iconSoft),
                   const SizedBox(width: 10),
                   Expanded(
                     child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -284,12 +284,12 @@ class _LiveMapScreenState extends State<LiveMapScreen> {
                     ListTile(
                       dense: true,
                       contentPadding: EdgeInsets.zero,
-                      leading: Icon(Icons.person_pin_circle_rounded, color: C.primary),
+                      leading: Icon(Icons.person_pin_circle_rounded, color: C.icon),
                       title: Text(p.name, style: const TextStyle(fontWeight: FontWeight.w700)),
                       subtitle: Text(trf('Updated {0}', [_ago(p.updated)]), style: TextStyle(color: C.muted, fontSize: 11.5)),
                       trailing: IconButton(
                         tooltip: tr('Open in Maps'),
-                        icon: Icon(Icons.directions_rounded, color: C.primary),
+                        icon: Icon(Icons.directions_rounded, color: C.icon),
                         onPressed: () => launchUrl(Uri.parse('https://www.google.com/maps/dir/?api=1&destination=${p.at.latitude},${p.at.longitude}'), mode: LaunchMode.externalApplication),
                       ),
                       onTap: () => _map.move(p.at, 15),
@@ -452,7 +452,7 @@ class _SosScreenState extends State<SosScreen> with SingleTickerProviderStateMix
         Panel(
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(Icons.local_phone_rounded, color: C.danger),
+              Icon(Icons.local_phone_rounded, color: C.icon),
               const SizedBox(width: 8),
               Expanded(
                 child: Text(_country == null ? tr('Emergency numbers') : trf('Emergency numbers in {0}', [_country]),

@@ -77,7 +77,7 @@ class _PlansTab extends StatelessWidget {
         Panel(
           onTap: () => go(context, const CreateTripScreen()),
           child: Row(children: [
-            IconBubble(Icons.add_location_alt_rounded, C.primary, size: 46),
+            const IconBubble(Icons.add_location_alt_rounded, size: 46),
             SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -86,14 +86,14 @@ class _PlansTab extends StatelessWidget {
                 Text(tr('Build a day-by-day itinerary and invite your travel buddies.'), style: TextStyle(color: C.muted, fontSize: 12.5)),
               ]),
             ),
-            Icon(Icons.chevron_right_rounded, color: C.muted),
+            Icon(Icons.chevron_right_rounded, color: C.iconSoft),
           ]),
         ),
         const SizedBox(height: 10),
         Panel(
           onTap: () => go(context, const AiPlannerScreen()),
           child: Row(children: [
-            IconBubble(Icons.auto_awesome_rounded, const Color(0xFF9B7BE0), size: 46),
+            const IconBubble(Icons.auto_awesome_rounded, size: 46),
             const SizedBox(width: 14),
             Expanded(
               child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -102,7 +102,7 @@ class _PlansTab extends StatelessWidget {
                 Text(tr('Days and budget in, a free day-by-day plan out.'), style: TextStyle(color: C.muted, fontSize: 12.5)),
               ]),
             ),
-            Icon(Icons.chevron_right_rounded, color: C.muted),
+            Icon(Icons.chevron_right_rounded, color: C.iconSoft),
           ]),
         ),
         const SizedBox(height: 16),
@@ -165,13 +165,13 @@ class TripCard extends StatelessWidget {
           padding: const EdgeInsets.all(12),
           child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
             Row(children: [
-              Icon(Icons.location_on_rounded, size: 14, color: C.primary),
+              Icon(Icons.location_on_rounded, size: 14, color: C.icon),
               const SizedBox(width: 4),
               Expanded(child: Text('${p.name}, ${p.country}', overflow: TextOverflow.ellipsis, style: const TextStyle(fontSize: 12.5))),
             ]),
             const SizedBox(height: 4),
             Row(children: [
-              Icon(Icons.calendar_month_rounded, size: 14, color: C.primary),
+              Icon(Icons.calendar_month_rounded, size: 14, color: C.icon),
               const SizedBox(width: 4),
               Text('${_short(trip.start)} - ${_short(trip.end)}  ·  ${tr('${trip.days.length} days')}', style: TextStyle(fontSize: 12.5, color: C.muted)),
             ]),
@@ -271,7 +271,7 @@ class _CreateTripScreenState extends State<CreateTripScreen> {
               if (r != null) setState(() => _range = r);
             },
             child: Row(children: [
-              Icon(Icons.date_range_rounded, color: C.primary),
+              Icon(Icons.date_range_rounded, color: C.icon),
               const SizedBox(width: 10),
               Expanded(child: Text('${fmtDate(_range.start)}  to  ${fmtDate(_range.end)}')),
               Text(tr('${_range.duration.inDays + 1} days'), style: TextStyle(color: C.muted)),
@@ -311,7 +311,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
             Wrap(spacing: 8, runSpacing: 8, children: [
               for (final k in const ['sight', 'food', 'hotel', 'flight', 'bus', 'train', 'boat', 'trek'])
                 ChoiceChip(
-                  avatar: Icon(stopIcon(k), size: 16, color: kind == k ? C.on : C.primary),
+                  avatar: Icon(stopIcon(k), size: 16, color: kind == k ? C.on : C.icon),
                   label: Text(k[0].toUpperCase() + k.substring(1)),
                   selected: kind == k,
                   showCheckmark: false,
@@ -359,7 +359,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
             ListTile(
               leading: PersonAvatar(t, showOnline: true),
               title: Text(t.name),
-              trailing: widget.trip.buddies.contains(t.id) ? Icon(Icons.check_circle_rounded, color: C.primary) : Icon(Icons.add_circle_outline_rounded, color: C.muted),
+              trailing: widget.trip.buddies.contains(t.id) ? Icon(Icons.check_circle_rounded, color: C.icon) : Icon(Icons.add_circle_outline_rounded, color: C.iconSoft),
               onTap: () {
                 social.inviteBuddy(widget.trip, t.id);
                 Navigator.pop(c);
@@ -394,7 +394,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
               child: Container(
                 width: 60,
                 decoration: BoxDecoration(borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line)),
-                child: Icon(Icons.add_rounded, color: C.primary),
+                child: Icon(Icons.add_rounded, color: C.icon),
               ),
             );
           }
@@ -439,7 +439,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                       width: 28,
                       height: 28,
                       decoration: BoxDecoration(color: C.tint, shape: BoxShape.circle),
-                      child: Icon(stopIcon(day.stops[i].kind), size: 15, color: C.primary),
+                      child: Icon(stopIcon(day.stops[i].kind), size: 15, color: C.icon),
                     ),
                     if (i < day.stops.length - 1) Expanded(child: Container(width: 2, color: C.line)),
                   ]),
@@ -461,7 +461,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
                         IconButton(
                           tooltip: tr('Remove'),
                           onPressed: () => social.removeStop(t, _day, day.stops[i]),
-                          icon: Icon(Icons.close_rounded, size: 18, color: C.muted),
+                          icon: Icon(Icons.close_rounded, size: 18, color: C.iconSoft),
                         ),
                       ]),
                     ),
@@ -485,7 +485,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
               trailing: IconButton(
                 tooltip: tr('Message'),
                 onPressed: () => go(context, ChatScreen(conversation: social.chatWith(b))),
-                icon: Icon(Icons.chat_bubble_outline_rounded, size: 18, color: C.primary),
+                icon: Icon(Icons.chat_bubble_outline_rounded, size: 18, color: C.icon),
               ),
             ),
           const SizedBox(height: 6),
@@ -501,7 +501,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
           const SizedBox(height: 4),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.receipt_long_rounded, color: C.primary),
+            leading: Icon(Icons.receipt_long_rounded, color: C.icon),
             title: Text(tr('Shared expenses')),
             subtitle: Text(tr('Log costs, see who owes whom'), style: TextStyle(fontSize: 12, color: C.muted)),
             trailing: const Icon(Icons.chevron_right_rounded),
@@ -509,7 +509,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
           ),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.luggage_rounded, color: C.primary),
+            leading: Icon(Icons.luggage_rounded, color: C.icon),
             title: Text(tr('Packing list')),
             subtitle: Text(tr('Shared checklist for the group'), style: TextStyle(fontSize: 12, color: C.muted)),
             trailing: const Icon(Icons.chevron_right_rounded),
@@ -610,7 +610,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
   Widget _row(IconData i, String t) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Row(children: [
-          Icon(i, size: 16, color: C.primary),
+          Icon(i, size: 16, color: C.icon),
           const SizedBox(width: 8),
           Expanded(child: Text(tr(t), style: const TextStyle(fontSize: 13))),
         ]),

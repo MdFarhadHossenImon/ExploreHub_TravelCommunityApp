@@ -336,7 +336,7 @@ class _MeetupDetailScreenState extends State<MeetupDetailScreen> {
           ListTile(
             leading: PersonAvatar(t, radius: 18),
             title: Text(t.name),
-            trailing: Icon(Icons.send_rounded, color: C.primary),
+            trailing: Icon(Icons.send_rounded, color: C.icon),
             onTap: () {
               social.send(social.chatWith(t), 'Join me at "${m.title}" on ${meetupWhen(m.startsAt)}. Open Meetups in ExploreHub: ${Env.webUrl}');
               Navigator.pop(c);
@@ -350,7 +350,7 @@ class _MeetupDetailScreenState extends State<MeetupDetailScreen> {
   Widget _row(IconData i, String t) => Padding(
         padding: const EdgeInsets.only(bottom: 8),
         child: Row(children: [
-          Icon(i, size: 18, color: C.primary),
+          Icon(i, size: 18, color: C.icon),
           const SizedBox(width: 10),
           Expanded(child: Text(tr(t), style: const TextStyle(fontSize: 14))),
         ]),
@@ -425,7 +425,7 @@ class _CreateMeetupScreenState extends State<CreateMeetupScreen> {
               child: _cover != null
                   ? Image.memory(_cover!, fit: BoxFit.cover)
                   : Column(mainAxisAlignment: MainAxisAlignment.center, children: [
-                      Icon(Icons.add_photo_alternate_outlined, size: 36, color: C.primary),
+                      Icon(Icons.add_photo_alternate_outlined, size: 36, color: C.icon),
                       SizedBox(height: 6),
                       Text(tr('Add a cover photo (optional)'), style: TextStyle(color: C.primary)),
                     ]),
@@ -449,7 +449,7 @@ class _CreateMeetupScreenState extends State<CreateMeetupScreen> {
           const SizedBox(height: 12),
           ListTile(
             contentPadding: EdgeInsets.zero,
-            leading: Icon(Icons.schedule_rounded, color: C.primary),
+            leading: Icon(Icons.schedule_rounded, color: C.icon),
             title: Text(meetupWhen(_when)),
             subtitle: Text(tr('Tap to change date and time')),
             onTap: _pickDate,

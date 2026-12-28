@@ -81,7 +81,7 @@ class _SearchScreenState extends State<SearchScreen> {
           onChanged: (_) => setState(() {}),
           decoration: InputDecoration(
             hintText: tr('Search here'),
-            prefixIcon: Icon(Icons.search_rounded, color: C.muted),
+            prefixIcon: Icon(Icons.search_rounded, color: C.iconSoft),
             suffixIcon: _q.text.isEmpty ? null : IconButton(icon: const Icon(Icons.close_rounded), onPressed: () => setState(() => _q.clear())),
             contentPadding: const EdgeInsets.symmetric(vertical: 10),
           ),
@@ -96,7 +96,7 @@ class _SearchScreenState extends State<SearchScreen> {
             padding: const EdgeInsets.all(14),
             decoration: BoxDecoration(color: C.card, borderRadius: BorderRadius.circular(14), border: Border.all(color: C.line)),
             child: Row(children: [
-              Icon(Icons.location_on, color: C.primary, size: 20),
+              Icon(Icons.location_on, color: C.icon, size: 20),
               const SizedBox(width: 8),
               Expanded(
                 child: Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
@@ -147,7 +147,7 @@ class _SearchScreenState extends State<SearchScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(8),
                   child: Row(mainAxisSize: MainAxisSize.min, children: [
-                    Icon(Icons.public_rounded, size: 16, color: C.primary),
+                    Icon(Icons.public_rounded, size: 16, color: C.icon),
                     const SizedBox(width: 4),
                     Text(_region ?? tr('Anywhere'), style: TextStyle(color: C.primary, fontSize: 13)),
                   ]),
@@ -211,12 +211,12 @@ class PlaceCard extends StatelessWidget {
                   Expanded(child: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600, fontSize: 14))),
                   InkWell(
                     onTap: () => context.read<AppState>().toggleSavePlace(p.id),
-                    child: Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, color: C.primary, size: 22),
+                    child: Icon(saved ? Icons.bookmark_rounded : Icons.bookmark_border_rounded, color: C.icon, size: 22),
                   ),
                 ]),
                 RatingText(p.rating),
                 Row(children: [
-                  Icon(Icons.location_on, color: C.primary, size: 13),
+                  Icon(Icons.location_on, color: C.icon, size: 13),
                   const SizedBox(width: 2),
                   Expanded(child: Text(p.where, maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(fontSize: 11, color: C.muted))),
                 ]),

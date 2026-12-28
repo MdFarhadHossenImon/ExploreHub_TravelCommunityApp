@@ -63,7 +63,7 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
     final listed = matchPlaces(places, q);
     Widget head(String t) => Padding(padding: const EdgeInsets.fromLTRB(16, 14, 16, 4), child: Text(tr(t), style: TextStyle(color: C.muted, fontSize: 12.5, fontWeight: FontWeight.w700)));
     Widget tile(TagPlace p) => ListTile(
-          leading: Icon(p.isNew ? Icons.add_location_alt_outlined : Icons.location_on_rounded, color: C.primary),
+          leading: Icon(p.isNew ? Icons.add_location_alt_outlined : Icons.location_on_rounded, color: C.icon),
           title: Text(p.name, maxLines: 1, overflow: TextOverflow.ellipsis, style: const TextStyle(fontWeight: FontWeight.w600)),
           subtitle: Text(p.address, maxLines: 2, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.muted, fontSize: 12.5)),
           onTap: () => Navigator.pop(context, p),
@@ -84,7 +84,7 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
             }),
             decoration: InputDecoration(
               hintText: tr('Search a place, city or country'),
-              prefixIcon: Icon(Icons.search_rounded, color: C.muted),
+              prefixIcon: Icon(Icons.search_rounded, color: C.iconSoft),
               suffixIcon: _q.text.isEmpty
                   ? null
                   : IconButton(
@@ -102,7 +102,7 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
           child: ListView(padding: const EdgeInsets.only(bottom: 24), children: [
             if (q.length >= 2 && _map == null)
               ListTile(
-                leading: _busy ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)) : Icon(Icons.travel_explore_rounded, color: C.primary),
+                leading: _busy ? const SizedBox(width: 24, height: 24, child: CircularProgressIndicator(strokeWidth: 2.5)) : Icon(Icons.travel_explore_rounded, color: C.icon),
                 title: Text('${tr('Search on the map')}: "$q"', maxLines: 1, overflow: TextOverflow.ellipsis, style: TextStyle(color: C.primary, fontWeight: FontWeight.w700)),
                 subtitle: Text(_failed ? tr("The map search didn't answer. Tap to try again.") : tr('Finds any place in the world'), style: TextStyle(color: C.muted, fontSize: 12.5)),
                 onTap: _busy ? null : _searchMap,
@@ -115,7 +115,7 @@ class _PlacePickerScreenState extends State<PlacePickerScreen> {
             ],
             if (q.isNotEmpty)
               ListTile(
-                leading: Icon(Icons.edit_location_alt_outlined, color: C.primary),
+                leading: Icon(Icons.edit_location_alt_outlined, color: C.icon),
                 title: Text(tr('Another place (type it in)')),
                 onTap: _typeIn,
               ),

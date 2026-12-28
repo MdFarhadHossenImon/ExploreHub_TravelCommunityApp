@@ -86,7 +86,7 @@ class _WeatherCardState extends State<WeatherCard> {
               final days = (daily['time'] as List).length;
               return Column(crossAxisAlignment: CrossAxisAlignment.start, children: [
                 Row(children: [
-                  Icon(_wmoIcon(code), size: 34, color: C.primary),
+                  Icon(_wmoIcon(code), size: 34, color: C.icon),
                   const SizedBox(width: 10),
                   Text('${(cur['temperature_2m'] as num).round()}°C', style: const TextStyle(fontSize: 26, fontWeight: FontWeight.w700)),
                   const SizedBox(width: 10),
@@ -105,7 +105,7 @@ class _WeatherCardState extends State<WeatherCard> {
                       child: Column(children: [
                         Text(i == 0 ? tr('Today') : _wd[DateTime.parse(daily['time'][i] as String).weekday - 1], style: TextStyle(fontSize: 11.5, color: C.muted)),
                         const SizedBox(height: 4),
-                        Icon(_wmoIcon((daily['weather_code'][i] as num).toInt()), size: 20, color: C.primary),
+                        Icon(_wmoIcon((daily['weather_code'][i] as num).toInt()), size: 20, color: C.icon),
                         const SizedBox(height: 4),
                         Text('${(daily['temperature_2m_max'][i] as num).round()}° / ${(daily['temperature_2m_min'][i] as num).round()}°', style: const TextStyle(fontSize: 11.5)),
                         if (daily['precipitation_probability_max'][i] != null)
@@ -175,7 +175,7 @@ class _EssentialsCardState extends State<EssentialsCard> {
         : Padding(
             padding: const EdgeInsets.only(bottom: 10),
             child: Row(crossAxisAlignment: CrossAxisAlignment.start, children: [
-              Icon(icon, size: 18, color: C.primary),
+              Icon(icon, size: 18, color: C.icon),
               const SizedBox(width: 10),
               SizedBox(width: 92, child: Text(tr(label), style: TextStyle(fontSize: 12.5, color: C.muted))),
               Expanded(child: Text(tr(value), style: const TextStyle(fontSize: 13, fontWeight: FontWeight.w500))),
