@@ -40,6 +40,10 @@ import 'package:explorehub/screens/live_sos.dart';
 import 'package:explorehub/data/mock_data.dart';
 import 'package:explorehub/data/social.dart';
 import 'package:explorehub/data/agencies.dart';
+import 'package:explorehub/data/models.dart';
+import 'package:explorehub/data/place_requests.dart';
+import 'package:explorehub/screens/place_picker.dart';
+import 'package:explorehub/screens/place_requests.dart';
 import 'package:explorehub/screens/agencies.dart';
 
 Future<void> _fonts() async {
@@ -78,6 +82,9 @@ void main() {
     'profile': () => const ProfileScreen(),
     'edit-profile': () => const EditProfileScreen(),
     'create-post': () => const CreatePostScreen(),
+    'place-picker': () => const PlacePickerScreen(),
+    'place-review': () => const PlaceReviewScreen(PlaceRequest({'id': 'x', 'name': 'Bichanakandi', 'country': 'Bangladesh', 'address': 'Bichanakandi, Gowainghat, Sylhet, Bangladesh', 'lat': 25.17, 'lng': 91.88}, [('a', 'gallery-1'), ('b', 'gallery-2')], 2)),
+    'approved-place': () => PlaceDetailScreen(place: Place.fromRow(const {'id': 'user-1', 'name': 'Bichanakandi', 'location': 'Sylhet', 'country': 'Bangladesh', 'category': 'Nature', 'hub': 'Bichanakandi', 'rating': 0, 'reviews': 0, 'price': 0, 'about': '', 'season': '', 'last_mode': 'car', 'last_detail': '', 'last_duration': '', 'facilities': <String>[], 'lat': 25.17, 'lng': 91.88, 'popularity': 1})),
     'stays': () => const StaysScreen(),
     'bookings': () => const Scaffold(body: BookingsScreen()),
     'place': () => PlaceDetailScreen(place: places.first),

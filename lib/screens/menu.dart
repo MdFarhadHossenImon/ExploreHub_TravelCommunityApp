@@ -27,6 +27,7 @@ import 'groups.dart';
 import 'meetups.dart';
 import 'messages.dart';
 import 'notifications.dart';
+import 'place_requests.dart';
 import 'profile.dart';
 import 'shell.dart';
 import 'traveler_profile.dart';
@@ -47,6 +48,8 @@ class MenuScreen extends StatelessWidget {
             ? 3
             : 2;
     final items = <(IconData, Color, String, String?, VoidCallback)>[
+      if (s.placeRequests != null)
+        (Icons.add_location_alt_rounded, const Color(0xFF12A594), 'Place requests', s.placeRequests == 0 ? null : '${s.placeRequests} new', () => go(context, const PlaceRequestsScreen())),
       (Icons.explore_rounded, wayloColor, 'Waylo', 'Ask me anything', () => go(context, const WayloScreen())),
       (Icons.people_alt_rounded, const Color(0xFF6FB7E9), 'Travel buddies', social.incoming.isEmpty ? null : '${social.incoming.length} new', () => go(context, const FriendsScreen())),
       (Icons.chat_bubble_rounded, const Color(0xFFB68CF0), 'Messages', social.unreadChats == 0 ? null : '${social.unreadChats} unread', () => go(context, const MessagesScreen())),

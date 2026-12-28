@@ -5,6 +5,7 @@ import 'package:provider/provider.dart';
 
 import '../core/theme.dart';
 import '../data/backend.dart';
+import '../data/mock_data.dart';
 import '../data/models.dart';
 import '../data/social.dart';
 import '../state/app_state.dart';
@@ -16,6 +17,8 @@ import 'community.dart';
 import 'friends.dart';
 import 'groups.dart';
 import 'meetups.dart';
+import 'place_detail.dart';
+import 'place_requests.dart';
 import 'traveler_profile.dart';
 import 'trips.dart';
 
@@ -46,6 +49,8 @@ import 'trips.dart';
       return (Icons.sos_rounded, const Color(0xFFE5484D));
     case 'live':
       return (Icons.share_location_rounded, const Color(0xFF12A594));
+    case 'place':
+      return (Icons.add_location_alt_rounded, const Color(0xFF12A594));
     default:
       return (Icons.notifications_rounded, C.primary);
   }
@@ -96,6 +101,17 @@ Future<void> openNotification(BuildContext context, AppNotification n) async {
         if (!context.mounted) return;
         final m = social.meetups.where((x) => x.id == id);
         go(context, m.isNotEmpty ? MeetupDetailScreen(meetup: m.first) : const MeetupsScreen());
+        return;
+      case 'place_request':
+        go(context, const PlaceRequestsScreen());
+        return;
+      case 'place':
+        if (id == null) return; // declined: the notification says it all
+        if (places.every((p) => p.id != id)) await app.pullRefresh();
+        if (!context.mounted) return;
+        final p = places.where((p) => p.id == id);
+        if (p.isEmpty) break;
+        go(context, PlaceDetailScreen(place: p.first));
         return;
       case 'booking':
         final b = app.bookings.where((x) => x.id == id);

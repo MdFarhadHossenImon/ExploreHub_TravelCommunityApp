@@ -11,6 +11,7 @@ import 'package:supabase_flutter/supabase_flutter.dart';
 
 import '../core/env.dart';
 import 'models.dart';
+import 'place_requests.dart';
 import 'social.dart';
 
 /// Turns any error into a message a traveler can read.
@@ -306,23 +307,24 @@ class Backend {
   static Future<void> createPost({
     required String caption,
     String mediaUrl = '',
-    String? placeId,
+    TagPlace? place,
     bool isVideo = false,
     String? sharedPostId,
-    String? locationName,
-    String? locationCountry,
     String audience = 'public',
   }) async {
     await _c.from('posts').insert({
       'audience': audience,
       'caption': caption,
       'media_url': mediaUrl,
-      'place_id': placeId,
+      'place_id': place?.placeId,
       'is_video': isVideo,
       if (sharedPostId != null) 'shared_post_id': sharedPostId,
-      if (placeId == null && locationName != null && locationCountry != null) ...{
-        'location_name': locationName,
-        'location_country': locationCountry,
+      if (place != null && place.isNew) ...{
+        'location_name': place.name,
+        'location_country': place.country,
+        'location_address': place.address,
+        'location_lat': place.lat,
+        'location_lng': place.lng,
       },
     });
   }
